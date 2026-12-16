@@ -37,7 +37,7 @@ und „Luka“ bleiben getrennt bewertbar. Herkunft, Sprache und Jahrgang werden
 lassen sich noch nicht ergänzen.
 
 | Länge  | Buchstaben | Typische Silbenzahl | Beispiele                                   |
-|--------|------------|---------------------|---------------------------------------------|
+| ------ | ---------- | ------------------- | ------------------------------------------- |
 | Kurz   | 2–4        | 1–2                 | Mia, Jan, Leo, Tom, Lia, Noah               |
 | Mittel | 5–7        | 2–3                 | Lukas, David, Hannah, Jonas                 |
 | Lang   | ab 8       | 3–4                 | Alexander, Magdalena, Maximilian, Valentina |
@@ -84,7 +84,7 @@ Beide Personen spielen zuerst unabhängig und tauschen danach ihre Auswahllinks.
 nebeneinander und verändert sie nicht:
 
 | Bewertung                             | Darstellung                          |
-|---------------------------------------|--------------------------------------|
+| ------------------------------------- | ------------------------------------ |
 | Ja / Ja                               | Gemeinsamer Favorit                  |
 | Ja / Unentschieden                    | Einseitiger Favorit ohne Gegenstimme |
 | Ja / Nein                             | Konflikt                             |
@@ -127,6 +127,9 @@ Nein“.
 **Noch offen:** Wann wird eine Arena-Wertung übernommen und was passiert mit unberührten Namen? Bleibt der unterlegene
 Name bei einer Einzelwahl im Duel offen oder erhält er ein Nein?
 
+**Antwort:** Im Arena Mode müssen alle Namen eine Wertung bekommen, bevor ein Button "Weiter" nicht mehr disabled
+sondern aktiv ist. Der unterlegene Name bei einer Einzelwahl im Duel erhält ein "Nein".
+
 **Frage: Wie wechselt die App zwischen den Modi?**
 
 **Antwort:** Die App wechselt automatisch. Sind für einen Modus zu wenige Namen offen, überspringt sie ihn und zeigt den
@@ -135,6 +138,9 @@ nur deren Häufigkeit in `app.config.ts` einstellbar. Weitere Einstellungen für
 
 **Noch offen:** Wie viele Namen braucht eine Arena mindestens, welche Häufigkeiten gelten standardmäßig und welche
 Einstellungen sollen später für einzelne Modi verfügbar sein?
+
+**Antwort:** Eine Arena benötigt mindestens 6 offene Namen. Die Häufigkeiten sind derzeit auf 45 % Arena, 35 % Duel und
+20 % Swipe eingestellt. Weitere Einstellungen für die einzelnen Modi werden später ergänzt.
 
 ### 🤝 Zusammenführen und gemeinsame Shortlist
 
