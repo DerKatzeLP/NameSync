@@ -10,7 +10,7 @@
   </section>
 
   <template v-if="page === 'privacy'">
-    <section v-for="topic in topics" :key="topic" class="space-y-2">
+    <section v-for="topic in topics" class="space-y-2" :key="topic">
       <h3 class="font-semibold">{{ t(`legal.privacy.${topic}`) }}</h3>
       <p>{{ t(`legal.privacy.${topic}Text`) }}</p>
       <p v-if="topic === 'rights'">

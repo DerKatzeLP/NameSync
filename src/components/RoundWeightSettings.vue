@@ -10,26 +10,26 @@
         </div>
         <input
           :id="`weight-${mode}`"
-          :value="draft[mode]"
-          :aria-valuetext="`${draft[mode]} %`"
+          @input="adjust(mode, $event)"
           class="min-h-11 w-full accent-garden"
           type="range"
+          step="1"
           min="0"
           max="100"
-          step="1"
-          @input="adjust(mode, $event)"
+          :value="draft[mode]"
+          :aria-valuetext="`${draft[mode]} %`"
         />
       </div>
       <p class="text-sm font-medium" aria-live="polite">{{ t('settings.total') }}</p>
     </fieldset>
-    <AppNotice v-if="store.error" tone="error" role="alert">
+    <AppNotice v-if="store.error" role="alert" tone="error">
       {{ t(`settings.${store.error}`) }}
     </AppNotice>
     <div class="flex flex-wrap gap-2">
       <AppButton @click="draft = { ...appConfig.roundWeights }">{{
         t('settings.defaults')
       }}</AppButton>
-      <AppButton tone="primary" type="submit">{{ t('settings.save') }}</AppButton>
+      <AppButton type="submit" tone="primary">{{ t('settings.save') }}</AppButton>
     </div>
   </form>
 </template>

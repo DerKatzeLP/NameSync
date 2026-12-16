@@ -1,5 +1,5 @@
 <template>
-  <AppCard as="article" class="space-y-5 p-5 wrap-anywhere sm:p-8">
+  <AppCard class="space-y-5 p-5 wrap-anywhere sm:p-8" as="article">
     <h2 class="page-title">{{ t(`legal.${page}.title`) }}</h2>
     <LegalContent :page="page" />
   </AppCard>
