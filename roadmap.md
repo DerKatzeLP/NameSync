@@ -7,12 +7,12 @@ Die Anforderungen stehen im [Produktkonzept](NameSync.md). Diese Roadmap hält d
 | 0. Projektbasis                   | ✅ Erledigt      | Vue, Build, Tests, Build-Infos und Precommit                                                            |
 | 1. Lokale Namensrunde             | ✅ Umgesetzt     | Start, Pflichtfilter, Swipe und Buttons, bearbeitbare Ergebnisliste, Fortsetzen und Reset mit Countdown |
 | 2. Auswahl teilen und vergleichen | ✅ Umgesetzt     | Versionierte Fragmentlinks, getrennte Kopie, Vergleichsfilter und teilbarer Vergleich                   |
-| SPA-Routing                       | ✅ Umgesetzt     | Vue Router mit Web History, Direktrouten und statischer NGINX-Fallback                                  |
-| 3. Offline-PWA                    | ✅ Umgesetzt     | Manifest, versionierter App-Cache, Offline-Links und kontrollierte Aktualisierung                       |
-| 4. UI-Komponenten und Design      | ✅ Umgesetzt     | [Namensgarten](docs/design.md): zentrale Tailwind-Tokens, Cards, Buttons, Tiles und Hinweise            |
-| 5. Testabdeckung und Abnahme      | ✅ Automatisiert | Vitest mit Mindestabdeckung und Playwright in [`E2E/`](E2E/)                                            |
-| 6. Spielmodi und Moduswechsel     | ✅ Umgesetzt     | Arena, Duel und Swipe mit gewichteter Auswahl unter den verfügbaren Modi                                |
-| 7. Veröffentlichung               | ⬜ Offen         | Rechtstexte, DNS, HTTPS und manuelle Abnahme auf `namesync.david-fischer.dev`                           |
+| 3. SPA-Routing                    | ✅ Umgesetzt     | Vue Router mit Web History, Direktrouten und statischer NGINX-Fallback                                  |
+| 4. Offline-PWA                    | ✅ Umgesetzt     | Manifest, versionierter App-Cache, Offline-Links und kontrollierte Aktualisierung                       |
+| 5. UI-Komponenten und Design      | ✅ Umgesetzt     | [Namensgarten](docs/design.md): zentrale Tailwind-Tokens, Cards, Buttons, Tiles und Hinweise            |
+| 6. Testabdeckung und Abnahme      | ✅ Automatisiert | Vitest mit Mindestabdeckung und Playwright in [`E2E/`](E2E/)                                            |
+| 7. Spielmodi und Moduswechsel     | ✅ Umgesetzt     | Arena, Duel und Swipe mit gewichteter Auswahl unter den verfügbaren Modi                                |
+| 8. Veröffentlichung               | ⬜ Offen         | Rechtstexte, DNS, HTTPS und manuelle Abnahme auf `namesync.david-fischer.dev`                           |
 
 ## 🧪 Automatisierte Abnahme
 
