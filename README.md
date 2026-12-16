@@ -77,6 +77,11 @@ Die sichtbaren Texte liegen in [`src/locales/legal.locale.json`](src/locales/leg
 importiert. Vor dem öffentlichen Release die freigegebene Anschrift und einen erreichbaren Kontakt ergänzen,
 den Datenschutztext mit dem Produktivbetrieb abgleichen und erst dann den Entwurfshinweis entfernen.
 
+## 🎨 UI-Design
+
+Das [Designsystem „Namensgarten“](docs/design.md) dokumentiert das Tailwind-Farbschema, die gemeinsamen Komponenten
+und die Regeln für eine mobile und tastaturfreundliche Bedienung.
+
 ## 🌍 Übersetzungen
 
 Die Texte liegen thematisch getrennt als `*.locale.json` in [`src/locales/`](src/locales/). Jede Datei enthält

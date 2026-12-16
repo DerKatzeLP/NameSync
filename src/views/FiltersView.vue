@@ -1,70 +1,80 @@
 <template>
-  <h1 class="text-3xl font-bold">{{ t(editing ? 'app.editFilters' : 'app.newRound') }}</h1>
-  <p>{{ t('app.step', { step }) }}</p>
-  <form class="space-y-5" @submit.prevent="advance">
-    <fieldset v-if="step === 1">
-      <legend class="mb-2 font-semibold">{{ t('app.gender') }}</legend>
-      <div class="flex flex-wrap gap-3">
-        <label v-for="gender in genders" :key="gender" class="action">
-          <input
-            :checked="draft?.gender === gender"
-            name="gender"
-            type="radio"
-            @change="draft = makeFilters(demoCatalog, gender)"
-          />
-          {{ t(`app.genders.${gender}`) }}
-        </label>
-      </div>
-    </fieldset>
-    <fieldset v-else-if="step === 2 && draft">
-      <legend class="mb-2 font-semibold">{{ t('app.letters') }}</legend>
-      <div class="mb-3 flex gap-3">
-        <button class="action" type="button" @click="draft.letters = [...letters]">
-          {{ t('app.all') }}
-        </button>
-        <button class="action" type="button" @click="draft.letters = []">
-          {{ t('app.none') }}
-        </button>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <label v-for="letter in letters" :key="letter" class="action">
-          <input v-model="draft.letters" :value="letter" type="checkbox" /> {{ letter }}
-        </label>
-      </div>
-    </fieldset>
-    <template v-else-if="draft">
-      <fieldset>
-        <legend class="mb-2 font-semibold">{{ t('app.length') }}</legend>
+  <h1 class="page-title">{{ t(editing ? 'app.editFilters' : 'app.newRound') }}</h1>
+  <div class="space-y-2">
+    <p id="filter-step" class="text-sm font-semibold text-garden">{{ t('app.step', { step }) }}</p>
+    <progress
+      :value="step"
+      aria-labelledby="filter-step"
+      class="block h-2 w-full accent-garden"
+      max="3"
+    />
+  </div>
+  <AppCard>
+    <form class="space-y-5 p-4 sm:p-6" @submit.prevent="advance">
+      <fieldset v-if="step === 1">
+        <legend class="mb-2 font-semibold">{{ t('app.gender') }}</legend>
         <div class="flex flex-wrap gap-3">
-          <label v-for="length in lengths" :key="length" class="action">
-            <input v-model="draft.lengths" :value="length" type="checkbox" />
-            {{ t(`app.lengths.${length}`) }}
-          </label>
+          <ChoiceTile v-for="gender in genders" :key="gender">
+            <input
+              :checked="draft?.gender === gender"
+              name="gender"
+              type="radio"
+              @change="draft = makeFilters(demoCatalog, gender)"
+            />
+            {{ t(`app.genders.${gender}`) }}
+          </ChoiceTile>
         </div>
       </fieldset>
-      <label class="block">
-        {{ t('app.hyphen') }}
-        <select v-model="draft.hyphen" class="action ml-2">
-          <option v-for="option in hyphenOptions" :key="option" :value="option">
-            {{ t(`app.hyphens.${option}`) }}
-          </option>
-        </select>
-      </label>
-    </template>
-    <p v-if="draft" aria-live="polite">{{ t('app.hits', { count: hitCount }) }}</p>
-    <p v-if="step === 3 && hitCount === 0">{{ t('app.noHits') }}</p>
-    <p v-if="step === 3 && !editing && store.ownSelection">{{ t('app.replaceRound') }}</p>
-    <div class="flex flex-wrap gap-3">
-      <button class="action" type="button" @click="back">{{ t('app.back') }}</button>
-      <button
-        :disabled="!draft || (step === 3 && hitCount === 0)"
-        class="action primary"
-        type="submit"
-      >
-        {{ t(step < 3 ? 'app.next' : editing ? 'app.apply' : 'app.startRound') }}
-      </button>
-    </div>
-  </form>
+      <fieldset v-else-if="step === 2 && draft">
+        <legend class="mb-2 font-semibold">{{ t('app.letters') }}</legend>
+        <div class="mb-3 flex gap-3">
+          <AppButton @click="draft.letters = [...letters]">
+            {{ t('app.all') }}
+          </AppButton>
+          <AppButton @click="draft.letters = []">
+            {{ t('app.none') }}
+          </AppButton>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <ChoiceTile v-for="letter in letters" :key="letter">
+            <input v-model="draft.letters" :value="letter" type="checkbox" /> {{ letter }}
+          </ChoiceTile>
+        </div>
+      </fieldset>
+      <template v-else-if="draft">
+        <fieldset>
+          <legend class="mb-2 font-semibold">{{ t('app.length') }}</legend>
+          <div class="flex flex-wrap gap-3">
+            <ChoiceTile v-for="length in lengths" :key="length">
+              <input v-model="draft.lengths" :value="length" type="checkbox" />
+              {{ t(`app.lengths.${length}`) }}
+            </ChoiceTile>
+          </div>
+        </fieldset>
+        <label class="block">
+          {{ t('app.hyphen') }}
+          <select v-model="draft.hyphen" class="app-field ml-2">
+            <option v-for="option in hyphenOptions" :key="option" :value="option">
+              {{ t(`app.hyphens.${option}`) }}
+            </option>
+          </select>
+        </label>
+      </template>
+      <p v-if="draft" aria-live="polite">{{ t('app.hits', { count: hitCount }) }}</p>
+      <p v-if="step === 3 && hitCount === 0">{{ t('app.noHits') }}</p>
+      <p v-if="step === 3 && !editing && store.ownSelection">{{ t('app.replaceRound') }}</p>
+      <div class="flex flex-wrap gap-3">
+        <AppButton @click="back">{{ t('app.back') }}</AppButton>
+        <AppButton
+          :disabled="!draft || (step === 3 && hitCount === 0)"
+          tone="primary"
+          type="submit"
+        >
+          {{ t(step < 3 ? 'app.next' : editing ? 'app.apply' : 'app.startRound') }}
+        </AppButton>
+      </div>
+    </form>
+  </AppCard>
 </template>
 
 <script lang="ts" setup>
@@ -72,6 +82,9 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { demoCatalog } from '@/catalog/demo'
+import AppButton from '@/components/ui/AppButton.vue'
+import AppCard from '@/components/ui/AppCard.vue'
+import ChoiceTile from '@/components/ui/ChoiceTile.vue'
 import {
   availableLetters,
   type Filters,

@@ -1,25 +1,24 @@
 <template>
-  <div class="space-y-2">
+  <AppCard class="space-y-2 p-4">
     <label class="block font-medium">
       {{ label }}
-      <input
-        ref="field"
-        :value="url"
-        class="mt-1 block w-full rounded-lg border border-slate-400 p-2"
-        readonly
-        type="text"
-      />
+      <input ref="field" :value="url" class="app-field mt-1 block w-full" readonly type="text" />
     </label>
-    <button class="rounded-lg border border-slate-400 px-3 py-2" @click="copy">
+    <AppButton @click="copy">
+      <i aria-hidden="true" class="pi pi-copy"></i>
       {{ t('links.copy') }}
-    </button>
-    <p aria-live="polite">{{ feedback ? t(`links.${feedback}`) : '' }}</p>
-  </div>
+    </AppButton>
+    <p aria-live="polite" class="text-sm text-muted">
+      {{ feedback ? t(`links.${feedback}`) : '' }}
+    </p>
+  </AppCard>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import { ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import AppButton from '@/components/ui/AppButton.vue'
+import AppCard from '@/components/ui/AppCard.vue'
 
 const props = defineProps<{ label: string; url: string }>()
 const { t } = useI18n()

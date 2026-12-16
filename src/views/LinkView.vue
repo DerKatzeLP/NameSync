@@ -1,16 +1,20 @@
 <template>
   <template v-if="mode === 'import'">
-    <h1 class="text-3xl font-bold">{{ t('links.open') }}</h1>
-    <form class="space-y-3" @submit.prevent="open">
-      <label class="block">
-        {{ t('links.input') }}
-        <input v-model="input" class="link-input" required type="text" />
-      </label>
-      <button class="link-action" type="submit">{{ t('links.open') }}</button>
-    </form>
-    <section
+    <h1 class="page-title">{{ t('links.open') }}</h1>
+    <AppCard class="p-4 sm:p-5">
+      <form class="space-y-3" @submit.prevent="open">
+        <label class="block">
+          {{ t('links.input') }}
+          <input v-model="input" class="app-field mt-1 block w-full" required type="text" />
+        </label>
+        <AppButton tone="primary" type="submit">{{ t('links.open') }}</AppButton>
+      </form>
+    </AppCard>
+    <AppCard
       v-if="payload?.kind === 'selection'"
-      class="space-y-3 rounded-xl border border-slate-300 p-4"
+      as="section"
+      class="space-y-3 p-4 sm:p-5"
+      tone="leaf"
     >
       <h2 class="text-xl font-semibold">{{ t('links.imported') }}</h2>
       <p>
@@ -22,45 +26,46 @@
         }}
       </p>
       <p>{{ t('links.copyNotice') }}</p>
-      <button class="link-action" @click="edit(payload.selection)">
-        {{ t('links.editCopy') }}
-      </button>
-      <button
-        v-if="own"
-        class="link-action ml-2"
-        @click="show({ kind: 'comparison', left: own, right: payload.selection })"
-      >
-        {{ t('links.compareWithOwn') }}
-      </button>
-    </section>
+      <div class="flex flex-wrap gap-3">
+        <AppButton tone="primary" @click="edit(payload.selection)">
+          {{ t('links.editCopy') }}
+        </AppButton>
+        <AppButton
+          v-if="own"
+          @click="show({ kind: 'comparison', left: own, right: payload.selection })"
+        >
+          {{ t('links.compareWithOwn') }}
+        </AppButton>
+      </div>
+    </AppCard>
   </template>
 
   <template v-else>
-    <h1 class="text-3xl font-bold">{{ t('links.compare') }}</h1>
-    <form class="space-y-3" @submit.prevent="compare">
-      <label class="block">
-        {{ t('links.firstLink') }}
-        <input v-model="first" class="link-input" required type="text" />
-      </label>
-      <button
-        v-if="own"
-        class="link-action"
-        type="button"
-        @click="first = makeSelectionUrl({ kind: 'selection', selection: own })"
-      >
-        {{ t('links.useOwn') }}
-      </button>
-      <label class="block">
-        {{ t('links.secondLink') }}
-        <input v-model="second" class="link-input" required type="text" />
-      </label>
-      <button class="link-action" type="submit">{{ t('links.compare') }}</button>
-    </form>
+    <h1 class="page-title">{{ t('links.compare') }}</h1>
+    <AppCard class="p-4 sm:p-5">
+      <form class="space-y-3" @submit.prevent="compare">
+        <label class="block">
+          {{ t('links.firstLink') }}
+          <input v-model="first" class="app-field mt-1 block w-full" required type="text" />
+        </label>
+        <AppButton
+          v-if="own"
+          @click="first = makeSelectionUrl({ kind: 'selection', selection: own })"
+        >
+          {{ t('links.useOwn') }}
+        </AppButton>
+        <label class="block">
+          {{ t('links.secondLink') }}
+          <input v-model="second" class="app-field mt-1 block w-full" required type="text" />
+        </label>
+        <AppButton tone="primary" type="submit">{{ t('links.compare') }}</AppButton>
+      </form>
+    </AppCard>
     <template v-if="payload?.kind === 'comparison'">
       <ShareLink :label="t('links.comparisonUrl')" :url="makeSelectionUrl(payload)" />
       <label class="block">
         {{ t('links.filter') }}
-        <select v-model="filter" class="link-action">
+        <select v-model="filter" class="app-field">
           <option value="all">{{ t('app.all') }}</option>
           <option value="same">{{ t('links.same') }}</option>
           <option value="outside">{{ t('links.outside') }}</option>
@@ -71,9 +76,15 @@
       </label>
       <p v-if="rows.length === 0" role="status">{{ t('app.noResults') }}</p>
       <ul v-else class="space-y-2">
-        <li v-for="row in rows" :key="row.entry.id" class="rounded-lg border border-slate-300 p-3">
+        <AppCard
+          v-for="row in rows"
+          :key="row.entry.id"
+          :tone="row.group === 'favorite' ? 'leaf' : 'paper'"
+          as="li"
+          class="p-4"
+        >
           <p class="font-semibold">{{ row.entry.name }}</p>
-          <p class="text-sm text-slate-700">{{ t(`links.groups.${row.group}`) }}</p>
+          <p class="text-sm text-muted">{{ t(`links.groups.${row.group}`) }}</p>
           <dl class="mt-2 grid grid-cols-2 gap-2">
             <div
               v-for="{ side, rating, outside } in [
@@ -87,13 +98,13 @@
               <dd v-if="outside">{{ t('links.outside') }}</dd>
             </div>
           </dl>
-        </li>
+        </AppCard>
       </ul>
     </template>
   </template>
-  <p v-if="error" class="rounded-lg bg-red-50 p-3 text-red-900" role="alert">
+  <AppNotice v-if="error" role="alert" tone="error">
     {{ t(`links.${error}`) }}
-  </p>
+  </AppNotice>
 </template>
 
 <script lang="ts" setup>
@@ -103,6 +114,9 @@ import { useRoute, useRouter } from 'vue-router'
 import { demoCatalog } from '@/catalog/demo'
 import { compareSelections, type ComparisonGroup, groups } from '@/comparison'
 import ShareLink from '@/components/ShareLink.vue'
+import AppButton from '@/components/ui/AppButton.vue'
+import AppCard from '@/components/ui/AppCard.vue'
+import AppNotice from '@/components/ui/AppNotice.vue'
 import type { Selection } from '@/selection'
 import {
   type LinkPayload,
@@ -204,18 +218,3 @@ function compare() {
   })
 }
 </script>
-
-<style scoped>
-.link-input {
-  display: block;
-  width: 100%;
-  margin-top: 0.25rem;
-}
-.link-action,
-.link-input {
-  border: 1px solid #94a3b8;
-  border-radius: 0.5rem;
-  min-height: 44px;
-  padding: 0.5rem 0.75rem;
-}
-</style>

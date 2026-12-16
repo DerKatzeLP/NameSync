@@ -9,8 +9,8 @@ Die Anforderungen stehen im [Produktkonzept](NameSync.md). Diese Roadmap hält d
 | 2. Auswahl teilen und vergleichen | ✅ Umgesetzt mit Demo-Katalog | Versionierte Fragmentlinks, getrennte Kopie, Vergleichsfilter und teilbarer Vergleich                   |
 | SPA-Routing                       | ✅ Umgesetzt                  | Vue Router mit Web History, kompatible Fragmentlinks und statischer NGINX-Fallback                      |
 | 3. Offline-PWA                    | ✅ Umgesetzt                  | Manifest, versionierter App-Cache, Offline-Links und kontrollierte Aktualisierung                       |
-| 4. UI-Komponenten und Design      | ⬜ Als Nächstes               | Wiederverwendbare Cards, Buttons und Tiles; einheitliches Tailwind-Design                               |
-| 5. Testabdeckung und Abnahme      | ⬜ Vor Release verpflichtend  | Unit-, Komponenten- und Playwright-Tests für die vollständigen MVP-Abläufe                              |
+| 4. UI-Komponenten und Design      | ✅ Umgesetzt                  | [Namensgarten](docs/design.md): zentrale Tailwind-Tokens, Cards, Buttons, Tiles und Hinweise            |
+| 5. Testabdeckung und Abnahme      | ⬜ Als Nächstes               | Unit-, Komponenten- und Playwright-Tests für die vollständigen MVP-Abläufe                              |
 | 6. Veröffentlichung               | ⬜ Offen                      | Finaler Katalog, Rechtstexte, DNS und NGINX mit HTTPS für `namesync.david-fischer.dev`                  |
 
 ## 📦 Noch benötigt
@@ -22,17 +22,14 @@ Die Anforderungen stehen im [Produktkonzept](NameSync.md). Diese Roadmap hält d
 
 ## 🛠️ Nächster Umsetzungsschritt
 
-**UI und Design:** Wiederkehrende Oberflächen aus den Views als Cards, Buttons, Tiles und weitere Basiskomponenten
-auslagern. Farben, Typografie, Abstände und Zustände als gemeinsame Tailwind-CSS-Designwerte festlegen. Die App darf
-verspielt und kindlich wirken, soll für Eltern aber klar und ruhig bedienbar bleiben. Kontrast, Tastaturfokus,
-ausreichende Touch-Flächen und reduzierte Bewegung mit einplanen.
-
-**Tests vor Veröffentlichung:** Ausgangsstand laut lokalem Vitest-Lauf: 14 bestandene Tests in 4 Dateien,
+**Tests vor Veröffentlichung:** Historische Baseline vor dem UI-Refactoring laut lokalem Vitest-Lauf: 14 bestandene
+Tests in 4 Dateien,
 37,39 % Zeilen- und 33,15 % Zweigabdeckung. Die 0 % bei Vue-Views, Router und PWA im Vitest-Bericht enthalten
 keine Aussage über Playwright-Abdeckung. Vitest für Katalog, Filter, Linkformat, Vergleich, Speicherfehler und
 Komponentenzustände ausbauen. Playwright soll die vollständigen MVP-Abläufe auf Mobil und Desktop abdecken:
 Filterassistent, Swipe und Buttons, Ergebnisbearbeitung, Reset, Linktausch in getrennten Browserkontexten,
-Direktrouten, Offline-Einstieg, PWA-Update und Erhalt des lokalen Stands. Abdeckungsziele und eine
+Direktrouten, Offline-Einstieg, PWA-Update und Erhalt des lokalen Stands. Dazu Tastaturbedienung, sichtbaren Fokus,
+Kontraste und enge Mobilansichten prüfen. Abdeckungsziele und eine
 verbindliche Release-Prüfung festlegen.
 
 Die Links verwenden versionierte Bitmasken im URL-Fragment. Die endgültigen Linklängen sind mit dem späteren

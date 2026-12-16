@@ -1,31 +1,51 @@
 @import 'tailwindcss';
 
-.action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  border: 1px solid #94a3b8;
-  border-radius: 0.5rem;
-  min-height: 44px;
-  padding: 0.5rem 0.75rem;
+@theme {
+  --color-canvas: #fff8ec;
+  --color-paper: #fffefa;
+  --color-ink: #252e29;
+  --color-muted: #526057;
+  --color-line: #d6ded2;
+  --color-control: #78857b;
+  --color-garden: #285c46;
+  --color-garden-dark: #1d4735;
+  --color-leaf: #e1efe2;
+  --color-peach: #ffe1cb;
+  --color-honey: #fff0c0;
+  --color-honey-ink: #62420f;
+  --color-petal: #fbe5e6;
+  --color-berry: #9b3045;
+  --color-berry-dark: #792135;
+  --color-focus: #255d99;
+  --radius-panel: 1.5rem;
+  --shadow-panel: 0 6px 24px -18px rgb(37 46 41 / 40%);
 }
 
-input.action,
-select.action {
-  display: inline-block;
+@layer base {
+  body {
+    @apply bg-canvas text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    @apply accent-garden;
+  }
 }
 
-.action.primary {
-  color: white;
-  background: #065f46;
-  border-color: #065f46;
-}
+@layer components {
+  .page-title {
+    @apply text-3xl leading-tight font-extrabold tracking-tight text-ink sm:text-4xl;
+  }
 
-.action:disabled {
-  opacity: 0.55;
-}
+  .app-field {
+    @apply min-h-11 max-w-full rounded-xl border border-control bg-paper px-3 py-2 text-ink;
+  }
 
-.action[aria-pressed='true'] {
-  outline: 2px solid #0f172a;
-  outline-offset: 1px;
+  .app-link {
+    @apply inline-flex min-h-11 items-center font-semibold text-garden underline decoration-garden/50 underline-offset-4 hover:decoration-current;
+  }
 }

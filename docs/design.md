@@ -1,0 +1,40 @@
+# 🌱 NameSync-Design: Namensgarten
+
+NameSync soll sich wie ein ruhiges Kartenspiel für Eltern anfühlen: warm und verspielt, ohne kleinteilige
+Dekoration. Namen stehen im Mittelpunkt. Eine salbeifarbene Karte trägt jeweils einen Namen, Apricot begrüßt auf
+der Startseite, und Papierflächen geben Filtern, Vergleichen und Rechtstexten eine klare Struktur.
+
+## 🎨 Tailwind-Farben
+
+Die gemeinsamen Tailwind-v4-Tokens stehen in [`src/assets/main.css`](../src/assets/main.css) unter `@theme`.
+Verwende ihre semantischen Klassen (z. B. `bg-canvas`, `text-ink`) statt eigener Farbwerte in den Views.
+
+| Rolle                                                   | Tailwind-Token                   | Farbe                             |
+| ------------------------------------------------------- | -------------------------------- | --------------------------------- |
+| Creme, App-Hintergrund                                  | `canvas`                         | `#FFF8EC`                         |
+| Papier, neutrale Karten und Eingaben                    | `paper`                          | `#FFFEFA`                         |
+| Haupttext / Begleittext                                 | `ink` / `muted`                  | `#252E29` / `#526057`             |
+| Dezente Linie / sichtbarer Eingaberand                  | `line` / `control`               | `#D6DED2` / `#78857B`             |
+| Salbeigrün, Hauptaktion / Hover                         | `garden` / `garden-dark`         | `#285C46` / `#1D4735`             |
+| Helles Salbei für „Mag ich“                             | `leaf`                           | `#E1EFE2`                         |
+| Apricot für spielerische Akzente                        | `peach`                          | `#FFE1CB`                         |
+| Honig und dunkler Text für „Unentschieden“ und Hinweise | `honey` / `honey-ink`            | `#FFF0C0` / `#62420F`             |
+| Blütenrosa und Beere für „Mag ich nicht“ und Löschen    | `petal` / `berry` / `berry-dark` | `#FBE5E6` / `#9B3045` / `#792135` |
+| Sichtbarer Tastaturfokus                                | `focus`                          | `#255D99`                         |
+
+## 🧩 Komponenten und Bedienung
+
+- **`AppCard`** vereinheitlicht Flächen, Rundung und Schatten. Die Karte bleibt je nach Verwendung ein `section`,
+  `article`, `li`, `details` oder `div`.
+- **`AppButton`** verwendet Links für Navigation und native Buttons für Aktionen. Primäraktionen sind salbeigrün,
+  Bewertungstöne bleiben beschriftet und die destruktive Aktion ist separat gekennzeichnet.
+- **`ChoiceTile`** fasst native Radios und Checkboxen ein. **`AppNotice`** gestaltet Hinweise und Fehler einheitlich,
+  ohne der View ihre Entscheidung über `role="status"` oder `role="alert"` abzunehmen.
+- Eingaben, Links und Überschriften nutzen `app-field`, `app-link` und `page-title`. Karten bleiben auf schmalen
+  Displays einspaltig; Aktionen dürfen umbrechen. Bewertung ist auch ohne Wischgeste möglich.
+- Die Schrift bleibt lokal (Systemschrift), Bedienelemente sind mindestens 44 px hoch und Tastaturfokus bleibt
+  sichtbar. Auswahlzustände haben Beschriftungen bzw. native Zustände; Farbe ist nicht der einzige Hinweis.
+  Optionale Farbtransitionen respektieren `prefers-reduced-motion`.
+
+HTML-Theme-Farbe, PWA-Manifest und App-Icon greifen Salbei und Creme bzw. Apricot auf und werden bei einer Änderung
+dieser Markenfarben mitgepflegt.

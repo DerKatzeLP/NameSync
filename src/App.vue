@@ -1,17 +1,25 @@
 <template>
-  <header class="mx-auto flex max-w-2xl items-center justify-between gap-3 px-5 py-4">
-    <RouterLink :to="{ name: 'home' }" class="text-lg font-bold text-emerald-800">
-      <i aria-hidden="true" class="pi pi-heart mr-1"></i> NameSync
+  <header class="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-2 px-5 py-4">
+    <RouterLink
+      :to="{ name: 'home' }"
+      class="inline-flex min-h-11 items-center gap-2 rounded-xl text-lg font-extrabold text-garden"
+    >
+      <i
+        aria-hidden="true"
+        class="pi pi-heart grid size-9 place-items-center rounded-full bg-peach"
+      ></i>
+      NameSync
     </RouterLink>
-    <nav :aria-label="t('app.navigation')" class="flex items-center gap-4">
-      <RouterLink :to="{ name: 'about' }" class="underline">{{ t('aboutView.title') }}</RouterLink>
-      <button
+    <nav :aria-label="t('app.navigation')" class="flex items-center gap-2 text-sm sm:gap-4">
+      <RouterLink :to="{ name: 'about' }" class="app-link">{{ t('aboutView.title') }}</RouterLink>
+      <AppButton
         v-if="store.ownSelection && !store.isCopy"
         :aria-label="t('app.settings')"
+        tone="quiet"
         @click="openSettings"
       >
         <i aria-hidden="true" class="pi pi-cog text-xl"></i>
-      </button>
+      </AppButton>
     </nav>
   </header>
 
@@ -19,10 +27,10 @@
 
   <main class="mx-auto max-w-2xl space-y-5 px-5 pb-10 pt-4">
     <template v-if="route.name !== 'about' && !route.meta.legal">
-      <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-950">{{ t('app.demo') }}</p>
-      <p v-if="store.storageError" class="rounded-lg bg-red-50 p-3 text-red-900" role="alert">
+      <AppNotice tone="warning">{{ t('app.demo') }}</AppNotice>
+      <AppNotice v-if="store.storageError" role="alert" tone="error">
         {{ t(`app.${store.storageError}`) }}
-      </p>
+      </AppNotice>
     </template>
     <RouterView v-slot="{ Component }">
       <component :is="Component" :key="route.path" />
@@ -32,12 +40,12 @@
   <footer class="mx-auto max-w-2xl px-5 pb-6">
     <nav
       :aria-label="t('legal.navigation')"
-      class="flex flex-wrap gap-4 border-t border-slate-200 pt-4 text-sm"
+      class="flex flex-wrap gap-x-4 border-t border-line pt-2 text-sm"
     >
-      <RouterLink :to="{ name: 'imprint' }" class="underline">{{
+      <RouterLink :to="{ name: 'imprint' }" class="app-link">{{
         t('legal.imprint.title')
       }}</RouterLink>
-      <RouterLink :to="{ name: 'privacy' }" class="underline">{{
+      <RouterLink :to="{ name: 'privacy' }" class="app-link">{{
         t('legal.privacy.title')
       }}</RouterLink>
     </nav>
@@ -46,33 +54,29 @@
   <dialog
     ref="settings"
     aria-labelledby="settings-title"
-    class="m-auto w-[min(90%,30rem)] rounded-xl p-5 backdrop:bg-black/40"
+    class="m-auto w-[min(90%,30rem)] rounded-panel border border-line bg-paper p-5 text-ink shadow-panel backdrop:bg-ink/50"
     @close="closeSettings"
   >
     <h2 id="settings-title" class="mb-3 text-xl font-semibold">
       {{ t(resetStep ? 'app.reset' : 'app.settings') }}
     </h2>
     <p v-if="resetStep" class="mb-4">{{ t('app.resetDescription') }}</p>
-    <p
+    <AppNotice
       v-if="resetStep && store.storageError === 'resetError'"
-      class="mb-4 text-red-900"
+      class="mb-4"
       role="alert"
+      tone="error"
     >
       {{ t('app.resetError') }}
-    </p>
+    </AppNotice>
     <div class="flex flex-wrap gap-3">
-      <button autofocus class="action bg-slate-100" @click="settings?.close()">
+      <AppButton autofocus @click="settings?.close()">
         {{ t('app.cancel') }}
-      </button>
-      <button v-if="!resetStep" class="action" @click="confirmReset">{{ t('app.reset') }}</button>
-      <button
-        v-else
-        :disabled="remaining > 0"
-        class="action bg-red-700 text-white"
-        @click="removeSelection"
-      >
+      </AppButton>
+      <AppButton v-if="!resetStep" @click="confirmReset">{{ t('app.reset') }}</AppButton>
+      <AppButton v-else :disabled="remaining > 0" tone="danger" @click="removeSelection">
         {{ remaining > 0 ? t('app.deleteWait', { seconds: remaining }) : t('app.delete') }}
-      </button>
+      </AppButton>
     </div>
   </dialog>
 </template>
@@ -84,6 +88,8 @@ import { useI18n } from 'vue-i18n'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { appConfig } from '@/app.config'
 import PwaStatus from '@/components/PwaStatus.vue'
+import AppButton from '@/components/ui/AppButton.vue'
+import AppNotice from '@/components/ui/AppNotice.vue'
 import { useSelectionStore } from '@/stores/selection'
 
 const { t } = useI18n()
