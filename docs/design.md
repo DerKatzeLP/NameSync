@@ -30,8 +30,12 @@ Verwende ihre semantischen Klassen (z. B. `bg-canvas`, `text-ink`) statt eigener
   Bewertungstöne bleiben beschriftet und die destruktive Aktion ist separat gekennzeichnet.
 - **`ChoiceTile`** fasst native Radios und Checkboxen ein. **`AppNotice`** gestaltet Hinweise und Fehler einheitlich,
   ohne der View ihre Entscheidung über `role="status"` oder `role="alert"` abzunehmen.
+- Im Anfangsbuchstabenfilter stehen quadratische 44-Pixel-Kacheln mit 8 Pixel Abstand in einem Raster. Je nach
+  verfügbarer Breite passt das Raster die Spaltenzahl an, nicht die Kachelgröße.
 - Eingaben, Links und Überschriften nutzen `app-field`, `app-link` und `page-title`. Karten bleiben auf schmalen
   Displays einspaltig; Aktionen dürfen umbrechen. Bewertung ist auch ohne Wischgeste möglich.
+- Der Footer mit den Rechtshinweisen bleibt am unteren Bildschirmrand sichtbar. Lange Ansichten scrollen
+  weiterhin, und der Footer behält am Seitenende seinen Platz im Layout.
 - Die Schrift bleibt lokal (Systemschrift), Bedienelemente sind mindestens 44 px hoch und Tastaturfokus bleibt
   sichtbar. Auswahlzustände haben Beschriftungen bzw. native Zustände; Farbe ist nicht der einzige Hinweis.
   Optionale Farbtransitionen respektieren `prefers-reduced-motion`.

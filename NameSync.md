@@ -17,8 +17,9 @@ Für jede **neue Runde** ist der Filterassistent verpflichtend. Beim Fortsetzen 
 gespeicherten Filter wiederhergestellt.
 
 1. **Geschlecht:** Genau eine Kategorie auswählen: männlich, weiblich oder unisex.
-2. **Anfangsbuchstaben:** Buchstaben einzeln oder gesammelt über „Alle“ und „Keiner“ auswählen. Umlaute und Buchstaben
-   mit Akzenten werden separat geführt: „Émile“ steht unter É, nicht unter E.
+2. **Anfangsbuchstaben:** A–Z, Ä, Ö, Ü und ẞ stehen auch ohne Treffer im Katalog zur Auswahl. Weitere Initialen aus
+   dem Katalog werden ergänzt. Buchstaben lassen sich einzeln oder über „Alle“ und „Keiner“ auswählen.
+   „Émile“ steht unter É, nicht unter E.
 3. **Besonderheiten:** Nach Namenslänge und Bindestrich filtern. Weitere Merkmale wie „klassisch“, „modern“ oder
    „selten“ gehören nicht zum MVP.
 
@@ -33,7 +34,7 @@ und „Luka“ bleiben getrennt bewertbar. Herkunft, Sprache und Jahrgang werden
 lassen sich noch nicht ergänzen.
 
 | Länge  | Buchstaben | Typische Silbenzahl | Beispiele                                   |
-|--------|------------|---------------------|---------------------------------------------|
+| ------ | ---------- | ------------------- | ------------------------------------------- |
 | Kurz   | 2–4        | 1–2                 | Mia, Jan, Leo, Tom, Lia, Noah               |
 | Mittel | 5–7        | 2–3                 | Lukas, David, Hannah, Jonas                 |
 | Lang   | ab 8       | 3–4                 | Alexander, Magdalena, Maximilian, Valentina |
@@ -45,8 +46,9 @@ separates Merkmal.
 
 Im MVP gibt es nur **Swipe**. Die App zeigt offene Namen aus dem aktuellen Filter in zufälliger Reihenfolge an. Auf der
 Karte steht nur der Name. Nach rechts wischen oder „Mag ich“ setzt die Bewertung auf **Ja**; nach links wischen oder
-„Mag ich nicht“ setzt sie auf **Nein**. Beschriftete Buttons bieten dieselbe Bedienung ohne Gesten und ohne
-Farberkennung. Anschließend erscheint der nächste offene Name.
+„Mag ich nicht“ setzt sie auf **Nein**. Die Karte folgt der Geste und zeigt die Richtung als Text. Eine kurze Geste
+springt ohne Bewertung zurück. Beschriftete Buttons bieten dieselbe Bedienung ohne Gesten und ohne Farberkennung.
+Anschließend erscheint der nächste offene Name. Bei aktivierter Bewegungsreduktion bleibt die Karte beim Ziehen still.
 
 Es gibt kein Rundenziel: Der Zwischenstand ist jederzeit erreichbar, und die Auswahl lässt sich später fortsetzen. Jeder
 Name hat pro Auswahlstand genau einen Status: **Mag ich**, **Unentschieden** oder **Mag ich nicht**. Unentschieden ist
@@ -79,7 +81,7 @@ Beide Personen spielen zuerst unabhängig und tauschen danach ihre Auswahllinks.
 nebeneinander und verändert sie nicht:
 
 | Bewertung                             | Darstellung                          |
-|---------------------------------------|--------------------------------------|
+| ------------------------------------- | ------------------------------------ |
 | Ja / Ja                               | Gemeinsamer Favorit                  |
 | Ja / Unentschieden                    | Einseitiger Favorit ohne Gegenstimme |
 | Ja / Nein                             | Konflikt                             |

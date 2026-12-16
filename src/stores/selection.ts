@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { appConfig } from '@/app.config'
 import { demoCatalog } from '@/catalog/demo'
 import {
-  availableLetters,
+  filterLetters,
   type Filters,
   genders,
   hyphenOptions,
@@ -35,7 +35,7 @@ export function decodeSavedSelection(raw: string): Selection {
   if (!gender || !hyphen || !Array.isArray(filters.letters) || !Array.isArray(filters.lengths)) {
     throw new Error('Invalid filters')
   }
-  const validLetters = availableLetters(demoCatalog, gender)
+  const validLetters = filterLetters(demoCatalog, gender)
   const letters = filters.letters.map((letter: unknown) => findChoice(validLetters, letter))
   const selectedLengths = filters.lengths.map((length: unknown) => findChoice(lengths, length))
   const hasValue = <T>(value: T | undefined): value is T => value !== undefined

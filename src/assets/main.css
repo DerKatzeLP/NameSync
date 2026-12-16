@@ -22,6 +22,10 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+  }
+
   body {
     @apply bg-canvas text-ink antialiased;
   }

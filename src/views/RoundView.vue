@@ -16,22 +16,8 @@
 
   <template v-if="mode === 'play'">
     <h1 class="page-title">{{ t('app.playTitle') }}</h1>
-    <AppCard
-      v-if="store.current"
-      class="grid min-h-48 touch-pan-y place-items-center p-6 text-center select-none sm:min-h-60"
-      tone="leaf"
-      @pointercancel="gesture = null"
-      @pointerdown="startSwipe"
-      @pointerup="endSwipe"
-    >
-      <p
-        aria-live="polite"
-        class="text-4xl font-extrabold break-words text-garden-dark sm:text-5xl"
-      >
-        {{ store.current.name }}
-      </p>
-    </AppCard>
-    <p v-else role="status">{{ t('app.noOpen') }}</p>
+    <SwipeCard :entry="store.current" @vote="store.rate" />
+    <p v-if="!store.current" role="status">{{ t('app.noOpen') }}</p>
     <div v-if="store.current" class="flex justify-center gap-3">
       <AppButton tone="no" @click="rateCurrent('no')">
         <i aria-hidden="true" class="pi pi-arrow-left"></i>
@@ -95,8 +81,8 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { appConfig } from '@/app.config'
 import ShareLink from '@/components/ShareLink.vue'
+import SwipeCard from '@/components/SwipeCard.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppCard from '@/components/ui/AppCard.vue'
 import AppNotice from '@/components/ui/AppNotice.vue'
@@ -113,7 +99,6 @@ const nextRoute = computed(() => {
 })
 const search = ref('')
 const status = ref<Rating | 'all'>('all')
-let gesture: { id: number; x: number; y: number; nameId: string } | null = null
 const normalized = (text: string) => text.normalize('NFC').toLocaleLowerCase('de')
 const resultRows = computed(() =>
   store.filtered
@@ -127,27 +112,5 @@ const resultRows = computed(() =>
 
 function rateCurrent(rating: Rating) {
   if (store.current) store.rate(store.current.id, rating)
-}
-
-function startSwipe(event: PointerEvent) {
-  if (event.pointerType === 'mouse' || !event.isPrimary || !store.current) return
-  gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, nameId: store.current.id }
-  if (event.currentTarget instanceof HTMLElement)
-    event.currentTarget.setPointerCapture(event.pointerId)
-}
-
-function endSwipe(event: PointerEvent) {
-  if (!gesture || event.pointerId !== gesture.id) return
-  const { x, y, nameId } = gesture
-  gesture = null
-  const dx = event.clientX - x
-  const dy = event.clientY - y
-  if (
-    store.current?.id === nameId &&
-    Math.abs(dx) >= appConfig.swipeDistance &&
-    Math.abs(dx) > Math.abs(dy)
-  ) {
-    rateCurrent(dx > 0 ? 'yes' : 'no')
-  }
 }
 </script>

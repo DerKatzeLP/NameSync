@@ -1,5 +1,5 @@
 <template>
-  <AppCard as="article" class="space-y-5 p-5 sm:p-8">
+  <AppCard as="article" class="space-y-5 p-5 wrap-anywhere sm:p-8">
     <h1 class="page-title">{{ t(`legal.${page}.title`) }}</h1>
     <AppNotice tone="warning">{{ t('legal.draft') }}</AppNotice>
 

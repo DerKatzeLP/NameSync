@@ -2,6 +2,7 @@ export const genders = ['female', 'male', 'unisex'] as const
 export const lengths = ['short', 'medium', 'long'] as const
 export const hyphenOptions = ['any', 'with', 'without'] as const
 export const ratings = ['yes', 'open', 'no'] as const
+const germanInitials = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜẞ']
 
 export type Gender = (typeof genders)[number]
 export type NameLength = (typeof lengths)[number]
@@ -27,13 +28,18 @@ export interface Selection {
 }
 
 export function initial(name: string) {
-  return (Array.from(name.normalize('NFC'))[0] ?? '').toLocaleUpperCase('de')
+  const first = Array.from(name.normalize('NFC'))[0] ?? ''
+  return first === 'ß' ? 'ẞ' : first.toLocaleUpperCase('de')
 }
 
 export function availableLetters(catalog: NameEntry[], gender: Gender) {
   return [
     ...new Set(catalog.filter((entry) => entry.gender === gender).map(({ name }) => initial(name))),
   ].sort((a, b) => a.localeCompare(b, 'de'))
+}
+
+export function filterLetters(catalog: NameEntry[], gender: Gender) {
+  return [...new Set([...germanInitials, ...availableLetters(catalog, gender)].filter(Boolean))]
 }
 
 export function nameLength(name: string): NameLength {
@@ -54,7 +60,7 @@ export function matches(entry: NameEntry, filters: Filters) {
 export function makeFilters(catalog: NameEntry[], gender: Gender): Filters {
   return {
     gender,
-    letters: availableLetters(catalog, gender),
+    letters: filterLetters(catalog, gender),
     lengths: [...lengths],
     hyphen: 'any',
   }

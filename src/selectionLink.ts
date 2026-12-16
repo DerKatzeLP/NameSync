@@ -2,6 +2,7 @@ import { appConfig } from '@/app.config'
 import { demoCatalog } from '@/catalog/demo'
 import {
   availableLetters,
+  filterLetters,
   genders,
   hyphenOptions,
   lengths,
@@ -22,24 +23,28 @@ export class SelectionLinkError extends Error {
 }
 
 const prefix = '#ns='
-const formatVersion = '1'
+const formatVersion = '2'
 // The roster and its order are part of the catalog version, not the UI sort order.
 const ids = demoCatalog.map(({ id }) => id).sort()
-const lettersByGender = genders.map((gender) => availableLetters(demoCatalog, gender).sort())
-const byteLength =
-  1 +
-  Math.ceil((Math.max(...lettersByGender.map((letters) => letters.length)) + 2 * ids.length) / 8)
-const encodedLength = Math.ceil((byteLength * 8) / 6)
+function makeLayout(initials: typeof filterLetters) {
+  const display = genders.map((gender) => initials(demoCatalog, gender))
+  const wire = display.map((letters) => [...letters].sort())
+  const byteLength =
+    1 + Math.ceil((Math.max(...wire.map((letters) => letters.length)) + 2 * ids.length) / 8)
+  return { display, wire, byteLength }
+}
+const legacyLayout = makeLayout(availableLetters)
+const currentLayout = makeLayout(filterLetters)
 
 function invalid(): never {
   throw new SelectionLinkError('invalidLink')
 }
 
-function encode(selection: Selection) {
+function encode(selection: Selection, layout = currentLayout) {
   const { filters, votes } = selection
   const gender = genders.indexOf(filters.gender)
-  const letters = lettersByGender[gender]!
-  const bytes = new Uint8Array(byteLength)
+  const letters = layout.wire[gender]!
+  const bytes = new Uint8Array(layout.byteLength)
   bytes[0] =
     gender |
     (hyphenOptions.indexOf(filters.hyphen) << 2) |
@@ -66,7 +71,8 @@ function encode(selection: Selection) {
     .replace(/=+$/, '')
 }
 
-function decode(encoded: string): Selection {
+function decode(encoded: string, layout: typeof currentLayout): Selection {
+  const encodedLength = Math.ceil((layout.byteLength * 8) / 6)
   if (encoded.length !== encodedLength || !/^[A-Za-z0-9_-]+$/.test(encoded)) invalid()
   const bytes = atob(encoded.replaceAll('-', '+').replaceAll('_', '/'))
   const header = bytes.charCodeAt(0)
@@ -76,13 +82,11 @@ function decode(encoded: string): Selection {
   if (!gender || !hyphen) invalid()
 
   const getBit = (offset: number) => (bytes.charCodeAt(1 + (offset >> 3)) >> (offset % 8)) & 1
-  const letters = lettersByGender[genderIndex]!
+  const letters = layout.wire[genderIndex]!
   const filters = {
     gender,
     hyphen,
-    letters: availableLetters(demoCatalog, gender).filter((letter) =>
-      getBit(letters.indexOf(letter)),
-    ),
+    letters: layout.display[genderIndex]!.filter((letter) => getBit(letters.indexOf(letter))),
     lengths: lengths.filter((_, index) => header & (1 << (index + 4))),
   }
   // A selection can only be created from a nonempty filtered pool.
@@ -97,7 +101,7 @@ function decode(encoded: string): Selection {
   })
   const result = { filters, votes }
   // Reject reserved bits and noncanonical Base64 padding bits.
-  if (encode(result) !== encoded) invalid()
+  if (encode(result, layout) !== encoded) invalid()
   return result
 }
 
@@ -124,13 +128,14 @@ export function readSelectionLink(input: string): LinkPayload {
   if (!fragment.startsWith(prefix)) invalid()
   const [version, catalog, left, right, ...rest] = fragment.slice(prefix.length).split('.')
   if (!version || !catalog || !left || rest.length) invalid()
-  if (version !== formatVersion || catalog !== appConfig.catalogVersion) {
+  if ((version !== '1' && version !== formatVersion) || catalog !== appConfig.catalogVersion) {
     throw new SelectionLinkError('unsupportedLink')
   }
-  const selection = decode(left)
+  const layout = version === '1' ? legacyLayout : currentLayout
+  const selection = decode(left, layout)
   return right === undefined
     ? { kind: 'selection', selection }
-    : { kind: 'comparison', left: selection, right: decode(right) }
+    : { kind: 'comparison', left: selection, right: decode(right, layout) }
 }
 
 export function makeSelectionUrl(payload: LinkPayload) {

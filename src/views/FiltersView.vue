@@ -27,7 +27,7 @@
       </fieldset>
       <fieldset v-else-if="step === 2 && draft">
         <legend class="mb-2 font-semibold">{{ t('app.letters') }}</legend>
-        <div class="mb-3 flex gap-3">
+        <div class="mb-3 grid grid-cols-2 gap-2 sm:w-fit">
           <AppButton @click="draft.letters = [...letters]">
             {{ t('app.all') }}
           </AppButton>
@@ -35,8 +35,8 @@
             {{ t('app.none') }}
           </AppButton>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <ChoiceTile v-for="letter in letters" :key="letter">
+        <div class="grid grid-cols-[repeat(auto-fill,2.75rem)] gap-2">
+          <ChoiceTile v-for="letter in letters" :key="letter" compact>
             <input v-model="draft.letters" :value="letter" type="checkbox" /> {{ letter }}
           </ChoiceTile>
         </div>
@@ -86,7 +86,7 @@ import AppButton from '@/components/ui/AppButton.vue'
 import AppCard from '@/components/ui/AppCard.vue'
 import ChoiceTile from '@/components/ui/ChoiceTile.vue'
 import {
-  availableLetters,
+  filterLetters,
   type Filters,
   genders,
   hyphenOptions,
@@ -107,9 +107,7 @@ const draft = ref<Filters | undefined>(
 )
 const play = props.copy ? 'copy-play' : 'play'
 
-const letters = computed(() =>
-  draft.value ? availableLetters(demoCatalog, draft.value.gender) : [],
-)
+const letters = computed(() => (draft.value ? filterLetters(demoCatalog, draft.value.gender) : []))
 const hitCount = computed(() => {
   const filters = draft.value
   return filters ? demoCatalog.filter((entry) => matches(entry, filters)).length : 0

@@ -1,13 +1,17 @@
 <template>
-  <header class="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-2 px-5 py-4">
+  <header
+    class="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-2 px-5 py-4"
+  >
     <RouterLink
       :to="{ name: 'home' }"
       class="inline-flex min-h-11 items-center gap-2 rounded-xl text-lg font-extrabold text-garden"
     >
-      <i
+      <span
         aria-hidden="true"
-        class="pi pi-heart grid size-9 place-items-center rounded-full bg-peach"
-      ></i>
+        class="grid size-9 shrink-0 place-items-center rounded-full bg-peach"
+      >
+        <i class="pi pi-heart leading-none"></i>
+      </span>
       NameSync
     </RouterLink>
     <nav :aria-label="t('app.navigation')" class="flex items-center gap-2 text-sm sm:gap-4">
@@ -25,7 +29,7 @@
 
   <PwaStatus />
 
-  <main class="mx-auto max-w-2xl space-y-5 px-5 pb-10 pt-4">
+  <main class="mx-auto w-full max-w-2xl flex-1 space-y-5 px-5 pb-10 pt-4">
     <template v-if="route.name !== 'about' && !route.meta.legal">
       <AppNotice tone="warning">{{ t('app.demo') }}</AppNotice>
       <AppNotice v-if="store.storageError" role="alert" tone="error">
@@ -37,10 +41,12 @@
     </RouterView>
   </main>
 
-  <footer class="mx-auto max-w-2xl px-5 pb-6">
+  <footer
+    class="sticky bottom-0 z-10 w-full shrink-0 bg-canvas pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+  >
     <nav
       :aria-label="t('legal.navigation')"
-      class="flex flex-wrap gap-x-4 border-t border-line pt-2 text-sm"
+      class="mx-auto flex justify-around max-w-2xl flex-wrap gap-x-4 border-t border-line px-5 pt-2 text-sm"
     >
       <RouterLink :to="{ name: 'imprint' }" class="app-link">{{
         t('legal.imprint.title')

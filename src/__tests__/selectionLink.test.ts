@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { demoCatalog } from '@/catalog/demo'
 import { compareSelections } from '@/comparison'
-import { makeFilters, type Selection } from '@/selection'
+import { filterLetters, makeFilters, type Selection } from '@/selection'
 import { readSelectionLink, selectionFragment } from '@/selectionLink'
 
 const left: Selection = {
@@ -16,10 +16,22 @@ const right: Selection = {
 describe('Auswahllinks', () => {
   it('stellt Filter und frühere Bewertungen außerhalb der Filter wieder her', () => {
     const fragment = selectionFragment({ kind: 'selection', selection: left })
-    expect(fragment).toMatch(/^#ns=1\.demo-1\.[A-Za-z0-9_-]+$/)
+    expect(fragment).toMatch(/^#ns=2\.demo-1\.[A-Za-z0-9_-]+$/)
     expect(readSelectionLink(`https://example.org/namesync/${fragment}`)).toEqual({
       kind: 'selection',
       selection: left,
+    })
+  })
+
+  it('erhält Buchstaben ohne Treffer und liest bestehende Links aus Version 1', () => {
+    expect(readSelectionLink('#ns=1.demo-1.cUEAIAQACAAA')).toEqual({
+      kind: 'selection',
+      selection: left,
+    })
+    const selection = { ...left, filters: { ...left.filters, letters: ['A', 'X', 'Ö', 'ẞ', 'É'] } }
+    expect(readSelectionLink(selectionFragment({ kind: 'selection', selection }))).toEqual({
+      kind: 'selection',
+      selection,
     })
   })
 
@@ -38,10 +50,7 @@ describe('Auswahllinks', () => {
     const empty = selectionFragment({ kind: 'selection', selection: hyphenated })
     const encoded = empty.split('.').at(-1)!
     const bytes = [...atob(encoded.replaceAll('-', '+').replaceAll('_', '/'))]
-    const letters = new Set(
-      demoCatalog.filter(({ gender }) => gender === 'male').map(({ name }) => name[0]),
-    )
-    const offset = letters.size
+    const offset = filterLetters(demoCatalog, 'male').length
     for (const bit of [offset, offset + 1]) {
       const index = 1 + (bit >> 3)
       bytes[index] = String.fromCharCode(bytes[index]!.charCodeAt(0) | (1 << (bit % 8)))
