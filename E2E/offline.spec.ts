@@ -23,7 +23,7 @@ test('setzt eine Runde offline fort und öffnet Auswahl und Vergleich auf direkt
     await page.getByRole('button', { name: 'Runde starten' }).click()
     await page.getByRole('button', { name: 'Mag ich', exact: true }).click()
     await page.reload()
-    await expect(page.getByText('1 bewertet · 0 offen')).toBeVisible()
+    await expect(page.getByText('1 / 0', { exact: true })).toBeVisible()
     await page.getByRole('link', { name: 'Ergebnisse' }).click()
     const shared = await page.getByRole('textbox', { name: 'Auswahl teilen' }).inputValue()
 

@@ -24,6 +24,12 @@
       },
       "intro": "Wähle aus, welche Namen du entdecken möchtest, und markiere deine Favoriten.",
       "length": "Namenslänge",
+      "lengthHintNote": "Für den Filter zählt nur die Buchstabenanzahl. Die Silbenzahl dient zur Orientierung.",
+      "lengthHints": {
+        "long": "Ab 8 Buchstaben, typischerweise 3–4 Silben. Beispiele: Alexander, Magdalena, Maximilian, Valentina.",
+        "medium": "5–7 Buchstaben, typischerweise 2–3 Silben. Beispiele: Lukas, David, Hannah, Jonas.",
+        "short": "2–4 Buchstaben, typischerweise 1–2 Silben. Beispiele: Mia, Jan, Leo, Tom, Lia, Noah."
+      },
       "lengths": {
         "long": "Lang",
         "medium": "Mittel",

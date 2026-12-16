@@ -13,6 +13,18 @@ test('filtert, bewertet, setzt fort und löscht mit Countdown', async ({ page })
   await next.click()
   await page.getByRole('button', { name: 'Keiner', exact: true }).click()
   await next.click()
+  await expect(
+    page.getByRole('checkbox', { name: 'Kurz', exact: true }),
+  ).toHaveAccessibleDescription(/2–4 Buchstaben.*1–2 Silben.*Mia/)
+  await expect(
+    page.getByRole('checkbox', { name: 'Mittel', exact: true }),
+  ).toHaveAccessibleDescription(/5–7 Buchstaben.*2–3 Silben.*Lukas/)
+  await expect(
+    page.getByRole('checkbox', { name: 'Lang', exact: true }),
+  ).toHaveAccessibleDescription(/Ab 8 Buchstaben.*3–4 Silben.*Alexander/)
+  await expect(
+    page.getByText('Für den Filter zählt nur die Buchstabenanzahl.', { exact: false }),
+  ).toHaveCSS('font-style', 'italic')
   await expect(page.getByRole('button', { name: 'Runde starten' })).toBeDisabled()
   await page.getByRole('button', { name: 'Zurück' }).click()
   await page.getByRole('checkbox', { name: 'Y', exact: true }).check()
@@ -20,18 +32,18 @@ test('filtert, bewertet, setzt fort und löscht mit Countdown', async ({ page })
   await page.getByRole('button', { name: 'Runde starten' }).click()
   await expect(page.getByText('Yannick', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Mag ich', exact: true }).click()
-  await expect(page.getByText('1 bewertet · 0 offen')).toBeVisible()
+  await expect(page.getByText('1 / 0', { exact: true })).toBeVisible()
 
   await page.reload()
   await expect(page).toHaveURL(/\/runde$/)
-  await expect(page.getByText('1 bewertet · 0 offen')).toBeVisible()
+  await expect(page.getByText('1 / 0', { exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Ergebnisse' }).click()
   await page.getByRole('searchbox', { name: 'Name suchen' }).fill('xyz')
   await expect(page.getByText('Keine Namen gefunden.')).toBeVisible()
   await page.getByRole('searchbox', { name: 'Name suchen' }).fill('Yan')
   await page.getByText('Yannick', { exact: true }).click()
   await page.getByRole('button', { name: 'Unentschieden' }).click()
-  await expect(page.getByText('0 bewertet · 1 offen')).toBeVisible()
+  await expect(page.getByText('0 / 1', { exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Einstellungen' }).click()
   await page.getByRole('button', { name: 'Auswahl zurücksetzen' }).click()

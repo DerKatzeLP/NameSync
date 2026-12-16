@@ -26,7 +26,7 @@ test('wechselt nach Arena und Duel zum letzten Swipe und bewahrt bestätigte Sti
   await expect(first.getByRole('button', { name: /Nein/ })).toBeVisible()
   for (let i = 1; i < 10; i++)
     await tiles.nth(i).getByRole('button', { name: 'Ja', exact: true }).click()
-  await expect(page.getByText('0 bewertet · 13 offen')).toBeVisible()
+  await expect(page.getByText('0 / 13', { exact: true })).toBeVisible()
   await expect(next).toBeEnabled()
   await next.click()
 
@@ -34,10 +34,10 @@ test('wechselt nach Arena und Duel zum letzten Swipe und bewahrt bestätigte Sti
   const winner = await duel.getByRole('button').nth(0).innerText()
   const loser = await duel.getByRole('button').nth(1).innerText()
   await duel.getByRole('button', { name: winner, exact: true }).click()
-  await expect(page.getByText('12 bewertet · 1 offen')).toBeVisible()
+  await expect(page.getByText('12 / 1', { exact: true })).toBeVisible()
   await expect(page.getByText('Swipe', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Mag ich', exact: true }).click()
-  await expect(page.getByText('13 bewertet · 0 offen')).toBeVisible()
+  await expect(page.getByText('13 / 0', { exact: true })).toBeVisible()
 
   await page.reload()
   await page.getByRole('link', { name: 'Ergebnisse' }).click()

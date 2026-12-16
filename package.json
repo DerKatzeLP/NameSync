@@ -11,6 +11,7 @@
     "dev": "vite",
     "format": "prettier --write src/",
     "preview": "vite preview",
+    "robust-precommit full": "bash scripts/robustPrecommit.sh --update --e2e",
     "robust-precommit update": "bash scripts/robustPrecommit.sh --update",
     "robust-precommit": "bash scripts/robustPrecommit.sh",
     "test": "vitest run --coverage",

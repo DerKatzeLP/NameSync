@@ -1,10 +1,10 @@
 <template>
   <AppNotice v-if="copy">{{ t('links.copyNotice') }}</AppNotice>
   <div class="flex flex-wrap gap-3 items-center justify-center mb-4">
-    <AppButton :to="{ name: nextRoute }" size="small">
+    <AppButton size="small" :to="{ name: nextRoute }">
       {{ t(mode === 'play' ? 'app.results' : 'app.resume') }}
     </AppButton>
-    <AppButton :to="{ name: copy ? 'copy-filters' : 'edit-filters' }" size="small">{{
+    <AppButton size="small" :to="{ name: copy ? 'copy-filters' : 'edit-filters' }">{{
       t('app.editFilters')
     }}</AppButton>
     <p>
@@ -16,7 +16,7 @@
 
   <template v-if="mode === 'play'">
     <h2 class="page-title">{{ t('app.playTitle') }}</h2>
-    <p v-if="round" aria-live="polite" class="text-sm font-semibold text-garden mb-4! text-center">
+    <p v-if="round" class="text-sm font-semibold text-garden mb-4! text-center" aria-live="polite">
       {{ t(`round.${round.mode}`) }}
     </p>
     <ArenaRound
@@ -34,13 +34,13 @@
     <div v-else-if="round?.mode === 'swipe'" class="space-y-3 max-sm:mt-auto sm:space-y-5">
       <SwipeCard :entry="swipeEntry" @vote="rateSwipe" />
       <div class="flex justify-center gap-3">
-        <AppButton tone="yes" @click="rateCurrent('yes')">
-          <i aria-hidden="true" class="pi pi-arrow-left"></i>
+        <AppButton @click="rateCurrent('yes')" tone="yes">
+          <i class="pi pi-arrow-left" aria-hidden="true"></i>
           {{ t('app.ratings.yes') }}
         </AppButton>
-        <AppButton tone="no" @click="rateCurrent('no')">
+        <AppButton @click="rateCurrent('no')" tone="no">
           {{ t('app.ratings.no') }}
-          <i aria-hidden="true" class="pi pi-arrow-right"></i>
+          <i class="pi pi-arrow-right" aria-hidden="true"></i>
         </AppButton>
       </div>
     </div>
@@ -76,17 +76,17 @@
         <span>{{ entry.name }}</span>
         <span class="text-sm text-muted"
           >{{ t(`app.ratings.${store.rating(entry.id)}`) }}
-          <i aria-hidden="true" class="pi pi-chevron-down ml-2"></i>
+          <i class="pi pi-chevron-down ml-2" aria-hidden="true"></i>
         </span>
       </summary>
       <div class="flex flex-wrap gap-2 border-t border-line p-3">
         <AppButton
           v-for="rating in ratings"
+          @click="store.rate(entry.id, rating)"
+          class="flex-1"
           :key="rating"
           :aria-pressed="store.rating(entry.id) === rating"
           :tone="rating"
-          class="flex-1"
-          @click="store.rate(entry.id, rating)"
         >
           {{ t(`app.ratings.${rating}`) }}
         </AppButton>

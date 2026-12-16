@@ -12,7 +12,9 @@ Die Anforderungen stehen im [Produktkonzept](NameSync.md). Diese Roadmap hält d
 | 5. UI-Komponenten und Design      | ✅ Umgesetzt     | [Namensgarten](docs/design.md): zentrale Tailwind-Tokens, Cards, Buttons, Tiles und Hinweise            |
 | 6. Testabdeckung und Abnahme      | ✅ Automatisiert | Vitest mit Mindestabdeckung und Playwright in [`E2E/`](E2E/)                                            |
 | 7. Spielmodi und Moduswechsel     | ✅ Umgesetzt     | Arena, Duel und Swipe mit gewichteter Auswahl unter den verfügbaren Modi                                |
-| 8. Veröffentlichung               | ⬜ Offen         | Rechtstexte, DNS, HTTPS und manuelle Abnahme auf `namesync.david-fischer.dev`                           |
+| 8. Issues melden                  | ⬜ Offen         | In Github unter [Issues](https://github.com/DerKatzeLP/NameSync/issues)                                 |
+| 9. Spielmodus Gewichtung          | ⬜ Offen         | roundWeights in Einstellungen selbst festlegen können (Summe immer 100%)                                |
+| 10. Veröffentlichung              | ⬜ Offen         | Rechtstexte, DNS, HTTPS und manuelle Abnahme auf `namesync.david-fischer.dev`                           |
 
 ## 🧪 Automatisierte Abnahme
 

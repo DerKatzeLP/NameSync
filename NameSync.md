@@ -42,8 +42,8 @@ lassen sich noch nicht ergänzen.
 | Mittel | 5–7        | 2–3                 | Lukas, David, Hannah, Jonas                 |
 | Lang   | ab 8       | 3–4                 | Alexander, Magdalena, Maximilian, Valentina |
 
-Für den Längenfilter zählt die Zahl der Buchstaben; Silbenzahlen dienen nur der Orientierung und der Bindestrich ist ein
-separates Merkmal.
+Die Längenauswahl zeigt diese Angaben als kursiven Hinweis. Für den Filter zählt nur die Buchstabenanzahl;
+Silbenzahlen dienen zur Orientierung und der Bindestrich ist ein separates Merkmal.
 
 ## 2. 👆 MVP: Spielmodi und bearbeitbare Ergebnisse
 
