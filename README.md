@@ -101,8 +101,9 @@ betragen 98 % für Zeilen, 92 % für Zweige, 96 % für Anweisungen und 96 % für
 `coverage/lcov.info`.
 
 `npm run test:e2e` startet den Produktionsbuild in der Vorschau und führt die Playwright-Tests aus [`E2E/`](E2E/)
-für Desktop-Chromium und ein mobiles Chromium-Profil aus. Einmalig Chromium mit `npx playwright install chromium`
-installieren. Vor dem Release `npm run test:release` ausführen. Für die Bereitstellung danach einen neuen
+für Desktop-Chromium und ein mobiles Chromium-Profil aus. Je Umgebung und Playwright-Version den passenden
+Headless-Browser mit `npm run test:e2e:install` bereitstellen. Vor dem Release `npm run test:release` ausführen.
+Für die Bereitstellung danach einen neuen
 Produktionsbuild mit den echten Build-Metadaten erzeugen; Playwright baut mit festen Testwerten.
 
 ## 🧪 Lokale Precommit-Prüfung
@@ -113,6 +114,9 @@ Mit Node.js/npm, Bash und GNU Coreutils (unter Windows am besten innerhalb von W
 Das Skript ist kein automatischer Git-Hook.
 
 Das Skript startet beide Organizer, die Formatierung, Unit-Tests mit Coverage, den Build inklusive Typprüfung und
-die Playwright-Tests. Installiere für die E2E-Tests einmalig Chromium mit `npx playwright install chromium`.
+die Playwright-Tests. Vor den E2E-Tests installiert es bei Bedarf die passende Chromium Headless Shell. Der Audit
+läuft separat mit `better-npm-audit` über `npm run test:audit` gegen die öffentliche npm-Registry; `npm ci` verwendet
+weiterhin die lokal
+konfigurierte Registry. Audit-Fehler werden nicht ignoriert.
 Die Organizer und Prettier können Quelldateien ändern; prüfe diese Änderungen vor dem Commit. Pro Lauf gibt es ein
 eigenes Log-Verzeichnis unter `logs/`.

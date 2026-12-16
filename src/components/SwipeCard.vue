@@ -117,8 +117,8 @@ function finish(event: PointerEvent) {
 }
 
 .swipe-leave-to {
-  transform: translateX(var(--swipe-exit)) rotate(var(--swipe-angle));
   opacity: 0;
+  transform: translateX(var(--swipe-exit)) rotate(var(--swipe-angle));
 }
 
 @media (prefers-reduced-motion: reduce) {

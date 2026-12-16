@@ -79,7 +79,11 @@ test('aktiviert ein Worker-Update erst nach Bestätigung und behält den Spielst
         async () => (await caches.keys()).filter((key) => key.startsWith('namesync:')).length,
       ),
     ).toBe(2)
-    await update.click()
+    await Promise.all([
+      page.waitForEvent('framenavigated', (frame) => frame === page.mainFrame()),
+      update.click(),
+    ])
+    await expect(page.getByText('1 bewertet · 0 offen')).toBeVisible()
     await expect
       .poll(() =>
         page.evaluate(async () =>
@@ -88,7 +92,6 @@ test('aktiviert ein Worker-Update erst nach Bestätigung und behält den Spielst
       )
       .toEqual([expect.stringMatching(/-update-test$/)])
     await expect(update).toHaveCount(0)
-    await expect(page.getByText('1 bewertet · 0 offen')).toBeVisible()
   } finally {
     await page.close()
     server.closeAllConnections()

@@ -47,7 +47,7 @@ if [[ -d src ]]; then
         "npm run format"
         "npm test"
         "npm run build"
-        "npm run test:e2e"
+        "npm run test:e2e:install && npm run test:e2e"
     )
     STEP_TIMEOUTS+=(300 300 300 300 300 600)
 else
@@ -55,7 +55,7 @@ else
 fi
 
 STEP_LABELS+=("npm-audit")
-STEP_COMMANDS+=("npm audit")
+STEP_COMMANDS+=("npm run test:audit")
 STEP_TIMEOUTS+=(120)
 
 # Status-Array: sammelt Ergebnis jedes Schritts
