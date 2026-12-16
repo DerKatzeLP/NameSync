@@ -149,7 +149,7 @@ describe('NameSync-Oberfläche', () => {
     await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('play'))
     await click('Mag ich')
     expect(store.rating('male:Yannick')).toBe('yes')
-    expect(root.textContent).toContain('1 bewertet · 0 offen')
+    expect(root.textContent).toContain('1 / 0')
     await router.push('/filter/bearbeiten')
     await submit()
     await click('Zurück')

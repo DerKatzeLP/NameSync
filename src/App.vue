@@ -66,6 +66,7 @@
       {{ t(resetStep ? 'app.reset' : 'app.settings') }}
     </h2>
     <p v-if="resetStep" class="mb-4">{{ t('app.resetDescription') }}</p>
+    <p v-else class="mb-4">{{ t('app.description') }}</p>
     <AppNotice
       v-if="resetStep && store.storageError === 'resetError'"
       class="mb-4"
