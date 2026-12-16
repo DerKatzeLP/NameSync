@@ -7,20 +7,98 @@ des Offline-Caches auch ohne Netz. Sie verarbeitet Bewertungen lokal, ohne Konto
 🚧 Der MVP ist umgesetzt, aber noch nicht veröffentlicht. Das [Produktkonzept](NameSync.md) beschreibt die Funktionen
 und den [Post-MVP](NameSync.md#5-post-mvp); die [Roadmap](roadmap.md) hält die offenen Release-Schritte fest.
 
-## ℹ️ Start und Build-Informationen
+## 🚀 Lokal starten
 
-Die Referenzumgebung für Entwicklung und Tests ist **Node.js 24.22.1** mit **npm 12.2.3**. Mit nvm wählt
-`nvm use` die in [`.nvmrc`](.nvmrc) hinterlegte Node-Version aus. Die npm-Version lässt sich mit `npm -v` prüfen.
-Die global installierten Pakete `@eslint/js` und `corepack` sind keine Projektvoraussetzungen.
+Die Referenzumgebung ist **Node.js 24.22.1** mit **npm 12.2.3**. Mit nvm (unter Windows z. B. in WSL) im
+Projektverzeichnis:
 
-Installiere die Abhängigkeiten mit `npm ci` und starte die App mit `npm run dev`. Über „Neue Runde“ gelangst du zum
-Filterassistenten; „Über NameSync“ öffnet die Build-Informationen. Lege bei Bedarf eine lokale `.env` auf Basis von
-[`.env.example`](.env.example) an, ohne eine vorhandene `.env` zu überschreiben. `VITE_VERSION` setzt die angezeigte
-Version; `VITE_DATE` ist der
-Referenzzeitpunkt als ISO-Zeitstempel mit Zeitzone. Die Ansicht zeigt ihn in Berliner Zeit an.
+```sh
+nvm install
+nvm use
+npm ci
+npm run dev
+```
 
-Nach Änderungen den Dev-Server neu starten bzw. mit `npm run build` neu bauen. Vite gibt aus der Umgebung nur
-diese beiden Werte an die App weiter. Sie sind öffentlich; Zugangsdaten gehören nicht in Client-Variablen.
+[`.nvmrc`](.nvmrc) legt die Node-Version fest; `npm -v` zeigt die installierte npm-Version. Ein Backend, eine
+Datenbank, globale npm-Pakete oder eine `.env` sind zum Starten nicht nötig. Öffne die von Vite ausgegebene Adresse,
+standardmäßig `http://localhost:5173`.
+
+Für einen **produktionsnahen Test**, insbesondere für den Service Worker und den Offline-Cache:
+
+```sh
+npm run build
+npm run preview
+```
+
+`build` prüft die Typen und erstellt `dist/`. `preview` öffnet den vorhandenen Build, standardmäßig auf
+`http://localhost:4173`. Im Dev-Server ist der Service Worker nicht aktiv. Für Tests auf einem echten Smartphone
+im selben Netz kannst du Vite mit `npm run dev -- --host 0.0.0.0` starten und die LAN-Adresse des Rechners
+öffnen. Das eignet sich für Layout und Bedienung; für die Offline-PWA ist auf dem Smartphone HTTPS nötig.
+
+## 💛 NameSync benutzen
+
+1. **Neue Runde:** Eine aktive Namenskategorie wählen, Anfangsbuchstaben und Namensmerkmale festlegen. Die
+   Trefferzahl aktualisiert sich direkt; ohne Treffer lässt sich die Runde nicht starten.
+2. **Bewerten:** Die App wählt einen verfügbaren Modus. Bei **Swipe** bedeutet links „Mag ich“, rechts
+   „Mag ich nicht“; alternativ die Buttons antippen. Bei **Duel** gewinnt ein Name, oder du bewertest beide
+   gleich. In der **Arena** alle gezeigten Namen mit Ja oder Nein markieren und mit „Weiter“ bestätigen.
+3. **Ergebnisse ansehen oder fortsetzen:** Namen suchen, nach Bewertung filtern und Entscheidungen ändern.
+   „Unentschieden“ macht einen Namen wieder offen. „Auswahl fortsetzen“ lädt den eigenen Stand in demselben
+   Browser. Eine neue Runde ersetzt diesen Stand.
+4. **Teilen und vergleichen:** Den Auswahllink unter „Ergebnisse“ kopieren und der anderen Person senden.
+   Über „Link öffnen“ einen fremden Stand laden oder über „Auswahlen vergleichen“ zwei Links gegenüberstellen.
+   Eine getrennte Kopie überschreibt den eigenen Stand nicht; Änderungen daran lassen sich als neuer Link sichern.
+
+Das Zahnrad setzt den eigenen lokalen Stand nach einem Countdown zurück. Bereits versandte Links bleiben gültig.
+Nach Einrichtung des Offline-Caches kannst du auf demselben Gerät auch ohne Netz bewerten, fortsetzen und
+vorhandene Links öffnen.
+
+## ⚙️ Konfiguration
+
+### Spielregeln und Daten
+
+Die Einstellungen stehen zentral in [`src/app.config.ts`](src/app.config.ts):
+
+| Einstellung         | Standard                                      | Wirkung                                                                                                                                                                                               |
+| ------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `features.genders`  | `female: true`, `male: true`, `unisex: false` | Steuert die verfügbaren Namenskategorien. Die Unisex-Beispielliste bleibt im Katalog, damit Feature-Flags keine Bitpositionen in Auswahllinks verschieben.                                            |
+| `roundWeights`      | Arena `45`, Duel `35`, Swipe `20`             | Relative Gewichte unter den gerade verfügbaren Modi. Arena ist ab 6 offenen Namen verfügbar, Duel ab 2, Swipe ab 1.                                                                                   |
+| `swipeDistance`     | `60`                                          | Mindestdistanz in CSS-Pixeln für eine horizontale Wischwertung.                                                                                                                                       |
+| `resetDelaySeconds` | `5`                                           | Wartezeit, bis „Löschen“ im Reset-Dialog aktiv wird.                                                                                                                                                  |
+| `catalogVersion`    | `names-1`                                     | Kennzeichnet den Katalog in lokalen Spielständen und Auswahllinks. Wenn Änderungen am Katalog das Linkformat beeinflussen, die Version anheben, damit alte Bitpositionen nicht falsch gelesen werden. |
+| `storageKey`        | `namesync.selection.v1`                       | Schlüssel für den eigenen Spielstand in `localStorage`. Bei einer Änderung findet die App den bisherigen Eintrag nicht mehr unter dem neuen Schlüssel.                                                |
+
+Die [Namenslisten und ihre Quellen](src/catalog/SOURCES.md) werden über [`src/catalog/index.ts`](src/catalog/index.ts)
+eingebunden. Quellen und Lizenz sind auch in der App unter „Über NameSync“ verlinkt.
+
+### Build-Informationen
+
+Optional eine lokale `.env` nach [`.env.example`](.env.example) anlegen, ohne eine vorhandene Datei zu
+überschreiben. Das Info-Symbol in der Kopfzeile öffnet „Über NameSync“ mit diesen Werten:
+
+| Variable       | Beispiel               | Wirkung                                                                         |
+| -------------- | ---------------------- | ------------------------------------------------------------------------------- |
+| `VITE_VERSION` | `0.7.0`                | Angezeigte Version, unabhängig von der Version in `package.json`.               |
+| `VITE_DATE`    | `2026-01-15T12:30:45Z` | Referenzzeitpunkt als ISO-Zeitstempel mit Zeitzone; angezeigt in Berliner Zeit. |
+
+Nach Änderungen den Dev-Server neu starten oder den Produktionsbuild neu erstellen. Beide Werte sind öffentlich;
+Zugangsdaten gehören nicht in Client-Variablen.
+
+## 🛠️ Am Code arbeiten
+
+NameSync nutzt Vue 3, Vue Router, Pinia, TypeScript und Tailwind CSS. Die wichtigsten Einstiegspunkte:
+
+| Pfad                                                                                                     | Aufgabe                                                                                                                             |
+| -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| [`src/App.vue`](src/App.vue), [`src/router.ts`](src/router.ts), [`src/views/`](src/views/)               | App-Rahmen, Navigation und Seiten                                                                                                   |
+| [`src/round.ts`](src/round.ts), [`src/stores/selection.ts`](src/stores/selection.ts)                     | Moduswahl, Wertung und lokaler Spielstand                                                                                           |
+| [`src/selectionLink.ts`](src/selectionLink.ts), [`src/comparison.ts`](src/comparison.ts)                 | Auswahllinks und Vergleich                                                                                                          |
+| [`src/components/ui/`](src/components/ui/), [`src/assets/main.css`](src/assets/main.css)                 | Gemeinsame Komponenten und Tailwind-Tokens; siehe [Designsystem „Namensgarten“](docs/design.md)                                     |
+| [`src/locales/`](src/locales/), [`src/i18n.ts`](src/i18n.ts)                                             | Deutsche UI-Texte als `*.locale.json`, gruppiert nach Sprache und Namensraum; ein Namensraum pro Sprache darf nur einmal vorkommen. |
+| [`scripts/pwa-build.ts`](scripts/pwa-build.ts), [`scripts/service-worker.js`](scripts/service-worker.js) | Offline-Cache und Aktualisierung des Produktionsbuilds                                                                              |
+
+`npm run type-check` prüft die Typen, `npm run format` formatiert `src/`. Die Organizer und die übrigen
+Prüfbefehle sind unten beschrieben.
 
 ## 🌐 Statisch mit NGINX hosten
 
@@ -49,32 +127,13 @@ App und Katalog für Offline-Aufrufe im Browser verfügbar. Aktualisierungen las
 laden“ aktivieren; der lokal gespeicherte Auswahlstand bleibt erhalten, eine ungespeicherte Kopie nicht. `sw.js`
 nicht mit `immutable` ausliefern und `dist/` bei einem Deployment vollständig veröffentlichen.
 
-## 📚 Namenskatalog und Rechtstexte
-
-Die App lädt die [Namenslisten](src/catalog/SOURCES.md) über [`src/catalog/index.ts`](src/catalog/index.ts). Die
-Feature-Flags unter
-`appConfig.features.genders` in [`src/app.config.ts`](src/app.config.ts) aktivieren für den MVP `female` und `male`;
-`unisex` ist deaktiviert. Die Unisex-Beispielliste bleibt im Katalog, damit sich durch Umschalten der Flags keine
-Bitpositionen in den Auswahllinks ändern.
-Quellen und Lizenz sind auch unter „Über NameSync“ verlinkt.
+## 📄 Rechtstexte
 
 Impressum (`/impressum`) und Datenschutzhinweise (`/datenschutz`) sind im App-Footer als Entwürfe verlinkt.
 Die sichtbaren Texte liegen in [`src/locales/legal.locale.json`](src/locales/legal.locale.json). Die
 [Impressumsnotizen](docs/impressum.md) und der [Datenschutzentwurf](docs/datenschutz.md) werden nicht in den App-Build
 importiert. Vor dem öffentlichen Release die freigegebene Anschrift und einen erreichbaren Kontakt ergänzen,
 den Datenschutztext mit dem Produktivbetrieb abgleichen und erst dann den Entwurfshinweis entfernen.
-
-## 🎨 UI-Design
-
-Das [Designsystem „Namensgarten“](docs/design.md) dokumentiert das Tailwind-Farbschema, die gemeinsamen Komponenten
-und die Regeln für eine mobile und tastaturfreundliche Bedienung.
-
-## 🌍 Übersetzungen
-
-Die Texte liegen thematisch getrennt als `*.locale.json` in [`src/locales/`](src/locales/). Jede Datei enthält
-zuerst die Sprache und darunter ihren Namensraum, z. B. `de` → `aboutView` → `title`. [`src/i18n.ts`](src/i18n.ts)
-lädt alle passenden Dateien automatisch. Jeder Namensraum darf pro Sprache nur einmal vorkommen.
-Deutsch ist derzeit die einzige Sprache und zugleich die Rückfallsprache.
 
 ## 🧪 Tests und Release-Prüfung
 
@@ -92,7 +151,7 @@ danach neu bauen, da Playwright feste Build-Testwerte verwendet.
 Das Skript benötigt Bash und GNU Coreutils (unter Windows z. B. in WSL). Es ist kein automatischer Git-Hook.
 
 | Aufruf                                       | Verhalten                                                                                                                                 |
-|----------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run robust-precommit`                   | `npm ci`, Organizer, Formatierung, Vitest mit Coverage, Build inklusive Typprüfung und Audit. Kein Chromium-Download und kein Playwright. |
 | `npm run robust-precommit -- --e2e`          | Zusätzlich Chromium bei Bedarf bereitstellen und Playwright ausführen.                                                                    |
 | `npm run robust-precommit -- --update --e2e` | Abhängigkeiten mit `npm update` statt `npm ci` aktualisieren und Playwright ausführen. `--update` allein aktiviert Playwright nicht.      |
