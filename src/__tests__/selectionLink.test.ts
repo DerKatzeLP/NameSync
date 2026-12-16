@@ -49,6 +49,36 @@ describe('Auswahllinks', () => {
     expect(readSelectionLink(selectionFragment(payload))).toEqual(payload)
   })
 
+  it.each([
+    'kein Link',
+    'https://example.org/#andere-anwendung',
+    'ftp://example.org/#ns=2.names-1.a',
+  ])('weist fremde oder ungültige Eingaben ab: %s', (input) => {
+    expect(() => readSelectionLink(input)).toThrow('invalidLink')
+  })
+
+  it.each([
+    ['unbekannte Namenskategorie', 0b00000011],
+    ['unbekannter Bindestrichfilter', 0b00001100],
+    ['reserviertes Bit', 0b10000000],
+  ])('weist beschädigte Link-Header ab: %s', (_label, mask) => {
+    const fragment = selectionFragment({ kind: 'selection', selection: left })
+    const encoded = fragment.split('.').at(-1)!
+    const decoded = atob(encoded.replaceAll('-', '+').replaceAll('_', '/'))
+    const corrupted = btoa(String.fromCharCode(decoded.charCodeAt(0) | mask) + decoded.slice(1))
+      .replaceAll('+', '-')
+      .replaceAll('/', '_')
+      .replace(/=+$/, '')
+    expect(() => readSelectionLink(fragment.replace(encoded, corrupted))).toThrow('invalidLink')
+  })
+
+  it('weist Auswahlen ohne Treffer selbst bei korrekt kodiertem Link ab', () => {
+    const selection = { ...left, filters: { ...left.filters, letters: [] } }
+    expect(() => readSelectionLink(selectionFragment({ kind: 'selection', selection }))).toThrow(
+      'invalidLink',
+    )
+  })
+
   it('weist falsche Versionen, ungültige Daten und widersprüchliche Bewertungen ab', () => {
     const fragment = selectionFragment({ kind: 'selection', selection: left })
     expect(() => readSelectionLink(fragment.replace('names-1', 'names-9'))).toThrow(
@@ -71,6 +101,15 @@ describe('Auswahllinks', () => {
       .replaceAll('/', '_')
       .replace(/=+$/, '')
     expect(() => readSelectionLink(empty.replace(encoded, conflicting))).toThrow('invalidLink')
+  })
+
+  it('unterscheidet gemeinsame Ablehnung von Ablehnung ohne Gegenstimme', () => {
+    const neither = { ...left, votes: { 'male:Yannick': 'no' } } satisfies Selection
+    const abstained = { ...right, votes: {} }
+    const row = (other: Selection) =>
+      compareSelections(catalog, neither, other).find(({ entry }) => entry.id === 'male:Yannick')
+    expect(row(neither)).toMatchObject({ group: 'rejected', same: true })
+    expect(row(abstained)).toMatchObject({ group: 'rejected', same: false, b: 'open' })
   })
 })
 

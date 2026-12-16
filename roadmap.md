@@ -22,7 +22,7 @@ Die Anforderungen stehen im [Produktkonzept](NameSync.md). Diese Roadmap hält d
 
 ## 🛠️ Nächster Umsetzungsschritt
 
-**Automatisierte MVP-Abnahme:** 31 Vitest-Tests mit 97,58 % Zeilen-, 89,81 % Zweig-, 95,05 % Anweisungs- und
+**Automatisierte MVP-Abnahme:** 47 Vitest-Tests mit 98,10 % Zeilen-, 93,21 % Zweig-, 97,00 % Anweisungs- und
 97,12 % Funktionsabdeckung. `npm run test:release` prüft Typen, Mindestabdeckung und die Playwright-Suite am
 Produktionsbuild. Sie deckt u. a. Filter, Swipe, Ergebnisbearbeitung, Reset, Linktausch in getrennten Browserkontexten,
 Direktrouten, schmale Ansichten mit Tastaturfokus, Offline-Einstieg und das PWA-Update ab.

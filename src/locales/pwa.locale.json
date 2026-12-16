@@ -3,10 +3,10 @@
     "pwa": {
       "offline": "Du bist offline. NameSync ist weiterhin verfügbar.",
       "offlineNotReady": "Du bist offline. NameSync konnte noch nicht vollständig für die Offline-Nutzung geladen werden.",
-      "updateAvailable": "Eine neue Version ist verfügbar. Dein gespeicherter Stand bleibt beim Neuladen erhalten; ungespeicherte Änderungen in einer getrennten Kopie gehen verloren.",
       "update": "Aktualisieren und neu laden",
-      "updating": "Wird aktualisiert …",
-      "updateFailed": "Das Update konnte nicht aktiviert werden. Versuche es erneut, sobald es wieder verfügbar ist."
+      "updateAvailable": "Eine neue Version ist verfügbar. Dein gespeicherter Stand bleibt beim Neuladen erhalten; ungespeicherte Änderungen in einer getrennten Kopie gehen verloren.",
+      "updateFailed": "Das Update konnte nicht aktiviert werden. Versuche es erneut, sobald es wieder verfügbar ist.",
+      "updating": "Wird aktualisiert …"
     }
   }
 }

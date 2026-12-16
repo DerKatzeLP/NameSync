@@ -97,7 +97,7 @@ Deutsch ist derzeit die einzige Sprache und zugleich die Rückfallsprache.
 ## 🧪 Tests und Release-Prüfung
 
 `npm test` führt Vitest inklusive Komponenten- und Coverage-Tests aus. Die Mindestwerte in `vitest.config.ts`
-betragen 97 % für Zeilen, 88 % für Zweige, 94 % für Anweisungen und 96 % für Funktionen. Der LCOV-Bericht liegt in
+betragen 98 % für Zeilen, 92 % für Zweige, 96 % für Anweisungen und 96 % für Funktionen. Der LCOV-Bericht liegt in
 `coverage/lcov.info`.
 
 `npm run test:e2e` startet den Produktionsbuild in der Vorschau und führt die Playwright-Tests aus [`E2E/`](E2E/)

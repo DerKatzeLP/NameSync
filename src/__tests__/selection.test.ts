@@ -4,10 +4,24 @@ import { appConfig } from '@/app.config'
 import { catalog } from '@/catalog'
 import male from '@/catalog/male.json'
 import female from '@/catalog/female.json'
-import { availableLetters, makeFilters, matches, nameLength, shuffled } from '@/selection'
+import {
+  availableLetters,
+  filterLetters,
+  initial,
+  makeFilters,
+  matches,
+  nameLength,
+  shuffled,
+} from '@/selection'
 import { decodeSavedSelection, useSelectionStore } from '@/stores/selection'
 
 describe('Namensfilter', () => {
+  it('unterscheidet ẞ von S und lässt leere Initialen nicht in die Auswahl', () => {
+    expect(initial('ß')).toBe('ẞ')
+    expect(initial('')).toBe('')
+    expect(filterLetters([{ id: 'empty', name: '', gender: 'male' }], 'male')).not.toContain('')
+    expect(nameLength('123')).toBe('short')
+  })
   it('unterscheidet E und É und behandelt kanonisch gleiche Schreibweisen gleich', () => {
     const filters = { ...makeFilters(catalog, 'male'), letters: ['É'] }
     expect(availableLetters([{ id: 'x', name: 'Émile', gender: 'male' }], 'male')).toContain('É')
@@ -114,5 +128,65 @@ describe('Lokaler Auswahlstand', () => {
         }),
       ),
     ).toThrow()
+  })
+
+  it.each([
+    [{ filters: null, votes: {} }, 'Invalid selection'],
+    [
+      { filters: { ...makeFilters(catalog, 'male'), gender: 'unknown' }, votes: {} },
+      'Invalid filters',
+    ],
+    [
+      { filters: { ...makeFilters(catalog, 'male'), letters: ['?'] }, votes: {} },
+      'Invalid filter values',
+    ],
+    [
+      { filters: { ...makeFilters(catalog, 'male'), lengths: ['unknown'] }, votes: {} },
+      'Invalid filter values',
+    ],
+    [{ filters: makeFilters(catalog, 'male'), votes: { 'male:Yannick': 'open' } }, 'Invalid vote'],
+  ])('weist einen ungültigen lokalen Datensatz ab (%s)', (selection, error) => {
+    expect(() =>
+      decodeSavedSelection(JSON.stringify({ catalog: appConfig.catalogVersion, selection })),
+    ).toThrow(error)
+  })
+
+  it('hält bei einem Speicherfehler den Stand im Arbeitsspeicher und speichert beim nächsten Erfolg', () => {
+    const store = useSelectionStore()
+    const save = vi.spyOn(localStorage, 'setItem')
+    try {
+      expect(store.filtered).toEqual([])
+      store.rate('male:Yannick', 'yes')
+      expect(store.selection).toBeNull()
+      save.mockImplementationOnce(() => {
+        throw new Error('Storage full')
+      })
+      store.configure({ ...makeFilters(catalog, 'male'), letters: ['Y'] }, false)
+      expect(store.storageError).toBe('saveError')
+      expect(store.current?.id).toBe('male:Yannick')
+      store.rate('male:Zacharias', 'no')
+      expect(store.rating('male:Zacharias')).toBe('open')
+      store.rate('male:Yannick', 'yes')
+      expect(store.storageError).toBeNull()
+      expect(decodeSavedSelection(localStorage.getItem(appConfig.storageKey)!).votes).toEqual({
+        'male:Yannick': 'yes',
+      })
+    } finally {
+      save.mockRestore()
+    }
+  })
+
+  it('verhindert das Löschen des eigenen Stands aus einer getrennten Kopie', () => {
+    const store = useSelectionStore()
+    const filters = makeFilters(catalog, 'male')
+    store.configure(filters, false)
+    expect(() => store.openCopy({ filters: makeFilters(catalog, 'unisex'), votes: {} })).toThrow(
+      'Disabled gender',
+    )
+    store.openCopy({ filters, votes: { 'male:Yannick': 'no' } })
+    expect(store.reset()).toBe(false)
+    store.closeCopy()
+    expect(store.rating('male:Yannick')).toBe('open')
+    expect(localStorage.getItem(appConfig.storageKey)).not.toBeNull()
   })
 })
