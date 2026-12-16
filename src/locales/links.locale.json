@@ -1,0 +1,36 @@
+{
+  "de": {
+    "links": {
+      "compare": "Auswahlen vergleichen",
+      "compareWithOwn": "Mit meiner Auswahl vergleichen",
+      "comparisonUrl": "Vergleich teilen",
+      "copied": "Link kopiert.",
+      "copy": "Link kopieren",
+      "copyManually": "Automatisches Kopieren nicht möglich. Kopiere den markierten Link manuell.",
+      "copyNotice": "Änderungen in dieser Kopie werden nicht im eigenen Stand gespeichert. Teile den neuen Link, um sie zu behalten.",
+      "editCopy": "Getrennte Kopie bearbeiten",
+      "filter": "Vergleich filtern",
+      "first": "Person 1",
+      "firstLink": "Link für Person 1",
+      "groups": {
+        "bothOpen": "Beidseitig offen",
+        "conflict": "Ja/Nein-Konflikt",
+        "favorite": "Gemeinsamer Favorit",
+        "oneSided": "Einseitiger Favorit",
+        "rejected": "Ablehnung"
+      },
+      "imported": "Geteilte Auswahl",
+      "importSummary": "Geschlecht: {category} · {votes} Bewertungen im Stand",
+      "input": "Auswahl- oder Vergleichslink",
+      "invalidLink": "Dieser NameSync-Link ist ungültig oder unvollständig.",
+      "open": "Link öffnen",
+      "outside": "Außerhalb der Filter",
+      "same": "Nur gleich gewählt",
+      "second": "Person 2",
+      "secondLink": "Link für Person 2",
+      "selectionUrl": "Auswahl teilen",
+      "unsupportedLink": "Die Format- oder Katalogversion dieses Links wird nicht unterstützt.",
+      "useOwn": "Meine Auswahl verwenden"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "de": {
+    "app": {
+      "all": "Alle",
+      "apply": "Filter übernehmen",
+      "back": "Zurück",
+      "cancel": "Abbrechen",
+      "delete": "Löschen",
+      "deleteWait": "Löschen ({seconds} s)",
+      "demo": "Demo-Katalog: Die vollständigen Namenslisten folgen.",
+      "editFilters": "Filter ändern",
+      "gender": "Geschlecht",
+      "genders": {
+        "female": "Weiblich",
+        "male": "Männlich",
+        "unisex": "Unisex"
+      },
+      "hits": "{count} passende Namen",
+      "hyphen": "Bindestrich",
+      "hyphens": {
+        "any": "Egal",
+        "with": "Mit Bindestrich",
+        "without": "Ohne Bindestrich"
+      },
+      "intro": "Wähle aus, welche Namen du entdecken möchtest, und markiere deine Favoriten.",
+      "length": "Namenslänge",
+      "lengths": {
+        "long": "Lang",
+        "medium": "Mittel",
+        "short": "Kurz"
+      },
+      "letters": "Anfangsbuchstaben",
+      "navigation": "Hauptnavigation",
+      "newRound": "Neue Runde",
+      "next": "Weiter",
+      "noHits": "Keine Treffer. Ändere deine Filter, um die Runde zu starten.",
+      "none": "Keiner",
+      "noOpen": "Im aktuellen Filter sind keine Namen mehr offen.",
+      "noResults": "Keine Namen gefunden.",
+      "playTitle": "Namen bewerten",
+      "progress": "{rated} bewertet · {open} offen",
+      "ratings": {
+        "no": "Mag ich nicht",
+        "open": "Unentschieden",
+        "yes": "Mag ich"
+      },
+      "replaceRound": "Beim Start der neuen Runde wird dein bisheriger lokaler Stand ersetzt.",
+      "reset": "Auswahl zurücksetzen",
+      "resetDescription": "Bewertungen, Filter, Fortschritt und der lokal gespeicherte Stand werden gelöscht. Bereits geteilte Links bleiben gültig.",
+      "resetError": "Der gespeicherte Stand konnte nicht gelöscht werden.",
+      "restoreError": "Der gespeicherte Stand konnte nicht geladen werden.",
+      "results": "Ergebnisse",
+      "resume": "Auswahl fortsetzen",
+      "saveError": "Die Auswahl konnte nicht im Browser gespeichert werden.",
+      "search": "Name suchen",
+      "settings": "Einstellungen",
+      "startRound": "Runde starten",
+      "status": "Bewertung",
+      "step": "Schritt {step} von 3",
+      "title": "Gemeinsam einen Vornamen finden"
+    }
+  }
+}

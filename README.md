@@ -50,6 +50,13 @@ Damit funktionieren auch direkte Aufrufe und Neuladen auf `/ueber`, `/ergebnisse
 Kein Proxy oder Anwendungsserver ist nötig. Die Auswahldaten stehen weiterhin im `#ns=…`-Fragment und erreichen NGINX
 nicht.
 
+## 🌍 Übersetzungen
+
+Die Texte liegen thematisch getrennt als `*.locale.json` in [`src/locales/`](src/locales/). Jede Datei enthält
+zuerst die Sprache und darunter ihren Namensraum, z. B. `de` → `aboutView` → `title`. [`src/i18n.ts`](src/i18n.ts)
+lädt alle passenden Dateien automatisch. Jeder Namensraum darf pro Sprache nur einmal vorkommen.
+Deutsch ist derzeit die einzige Sprache und zugleich die Rückfallsprache.
+
 ## 🧪 Lokale Precommit-Prüfung
 
 Mit Node.js/npm, Bash und GNU Coreutils (unter Windows am besten innerhalb von WSL) startest du die Prüfung per
