@@ -8,6 +8,8 @@ export type Gender = (typeof genders)[number]
 export type NameLength = (typeof lengths)[number]
 export type Hyphen = (typeof hyphenOptions)[number]
 export type Rating = (typeof ratings)[number]
+export type Vote = Exclude<Rating, 'open'>
+export type RoundVote = { id: string; value: Vote }
 
 export interface NameEntry {
   id: string
@@ -24,7 +26,7 @@ export interface Filters {
 
 export interface Selection {
   filters: Filters
-  votes: Partial<Record<string, Exclude<Rating, 'open'>>>
+  votes: Partial<Record<string, Vote>>
 }
 
 export function initial(name: string) {

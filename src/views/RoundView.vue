@@ -16,16 +16,31 @@
 
   <template v-if="mode === 'play'">
     <h1 class="page-title">{{ t('app.playTitle') }}</h1>
-    <SwipeCard :entry="store.current" @vote="store.rate" />
-    <p v-if="!store.current" role="status">{{ t('app.noOpen') }}</p>
-    <div v-if="store.current" class="flex justify-center gap-3">
-      <AppButton @click="rateCurrent('no')" tone="no">
-        <i class="pi pi-arrow-left" aria-hidden="true"></i>
+    <p v-if="round" aria-live="polite" class="text-sm font-semibold text-garden">
+      {{ t(`round.${round.mode}`) }}
+    </p>
+    <SwipeCard :entry="swipeEntry" @vote="rateSwipe" />
+    <ArenaRound
+      v-if="round?.mode === 'arena'"
+      :key="roundId"
+      :entries="round.entries"
+      @confirm="complete"
+    />
+    <DuelRound
+      v-else-if="round?.mode === 'duel'"
+      :key="roundId"
+      :entries="round.entries"
+      @confirm="complete"
+    />
+    <p v-else-if="!round" role="status">{{ t('app.noOpen') }}</p>
+    <div v-else class="flex justify-center gap-3">
+      <AppButton tone="no" @click="rateCurrent('no')">
+        <i aria-hidden="true" class="pi pi-arrow-left"></i>
         {{ t('app.ratings.no') }}
       </AppButton>
-      <AppButton @click="rateCurrent('yes')" tone="yes">
+      <AppButton tone="yes" @click="rateCurrent('yes')">
         {{ t('app.ratings.yes') }}
-        <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        <i aria-hidden="true" class="pi pi-arrow-right"></i>
       </AppButton>
     </div>
   </template>
@@ -59,17 +74,17 @@
         <span>{{ entry.name }}</span>
         <span class="text-sm text-muted"
           >{{ t(`app.ratings.${store.rating(entry.id)}`) }}
-          <i class="pi pi-chevron-down ml-2" aria-hidden="true"></i>
+          <i aria-hidden="true" class="pi pi-chevron-down ml-2"></i>
         </span>
       </summary>
       <div class="flex flex-wrap gap-2 border-t border-line p-3">
         <AppButton
           v-for="rating in ratings"
-          @click="store.rate(entry.id, rating)"
-          class="flex-1"
           :key="rating"
           :aria-pressed="store.rating(entry.id) === rating"
           :tone="rating"
+          class="flex-1"
+          @click="store.rate(entry.id, rating)"
         >
           {{ t(`app.ratings.${rating}`) }}
         </AppButton>
@@ -79,20 +94,29 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import ArenaRound from '@/components/ArenaRound.vue'
+import DuelRound from '@/components/DuelRound.vue'
 import ShareLink from '@/components/ShareLink.vue'
 import SwipeCard from '@/components/SwipeCard.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppCard from '@/components/ui/AppCard.vue'
 import AppNotice from '@/components/ui/AppNotice.vue'
-import { type Rating, ratings } from '@/selection'
+import { drawRound } from '@/round'
+import { type Rating, ratings, type RoundVote, type Vote } from '@/selection'
 import { makeSelectionUrl } from '@/selectionLink'
 import { useSelectionStore } from '@/stores/selection'
 
 const props = defineProps<{ mode: 'play' | 'results'; copy?: boolean }>()
 const { t } = useI18n()
 const store = useSelectionStore()
+const round = shallowRef<ReturnType<typeof drawRound>>(null)
+const roundId = ref(0)
+const swipeEntry = computed(() =>
+  round.value?.mode === 'swipe' ? round.value.entries[0] : undefined,
+)
+watch(() => store.selection, nextRound, { immediate: true })
 const nextRoute = computed(() => {
   const target = props.mode === 'play' ? 'results' : 'play'
   return props.copy ? `copy-${target}` : target
@@ -110,7 +134,21 @@ const resultRows = computed(() =>
     .sort((a, b) => a.name.localeCompare(b.name, 'de')),
 )
 
-function rateCurrent(rating: Rating) {
-  if (store.current) store.rate(store.current.id, rating)
+function nextRound() {
+  if (props.mode !== 'play') return
+  round.value = drawRound(store.openEntries)
+  roundId.value++
+}
+
+function complete(votes: RoundVote[]) {
+  if (store.rateRound(votes)) nextRound()
+}
+
+function rateSwipe(id: string, value: Vote) {
+  if (swipeEntry.value?.id === id) complete([{ id, value }])
+}
+
+function rateCurrent(value: Vote) {
+  if (swipeEntry.value) rateSwipe(swipeEntry.value.id, value)
 }
 </script>

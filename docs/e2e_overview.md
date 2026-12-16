@@ -1,13 +1,17 @@
 # 🎭 Playwright-Abdeckung
 
-Die Suite in [`E2E/`](../E2E/) enthält **10 Szenarien in 9 Dateien**. Playwright führt jedes Szenario sowohl in
-Desktop-Chromium als auch mit dem mobilen Pixel-5-Profil aus: **20 Testfälle** am lokal bereitgestellten
+Die Suite in [`E2E/`](../E2E/) enthält **11 Szenarien in 10 Dateien**. Playwright führt jedes Szenario sowohl in
+Desktop-Chromium als auch mit dem mobilen Pixel-5-Profil aus: **22 Testfälle** am lokal bereitgestellten
 Produktionsbuild.
 
 ## ✅ Automatisiert geprüft
 
+Der [Moduswechsel-Test](../E2E/roundModes.spec.ts) spielt Arena, Duel und Swipe mit 13 offenen Namen durch.
+Er prüft, dass Arena-Wertungen erst bei „Weiter“ gespeichert werden, eine Einzelwahl im Duel beide Namen bewertet
+und am Ende automatisch Swipe erscheint. Die Duel-Wertungen bleiben nach dem Neuladen sichtbar.
+
 | Bereich                                                     | Was der Test prüft                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-|-------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [About und Navigation](../E2E/about.spec.ts)                | „Über NameSync“ öffnet `/ueber`. Die Testversion und der maschinenlesbare Build-Zeitstempel werden angezeigt; `12:30:45 UTC` erscheint in Berliner Ortszeit als `13:30:45`. Neuladen bleibt auf der About-Seite, Browser-Zurück führt zum Start.                                                                                                                                                                                                                  |
 | [Footer und Scrollen](../E2E/design.spec.ts)                | Bei 320 px Breite bleibt der Footer auf der kurzen Startseite und der langen Datenschutzseite am unteren Bildschirmrand. Der Datenschutztext ist bis zum Ende erreichbar und erzeugt keinen horizontalen Überlauf.                                                                                                                                                                                                                                                |
 | [Mobiles Layout und Tastatur](../E2E/design.spec.ts)        | Bei 320 px Breite stimmen Hintergrundfarbe und sichtbarer Tastaturfokus. „Neue Runde“ ist mindestens 44 px hoch und per Enter bedienbar. Die native Geschlechtsauswahl zeigt ihren gewählten Zustand. Das Buchstabenraster enthält mindestens 30 Kacheln à 44 × 44 px mit 8 px Abstand; Q, X, Ä, Ö, Ü und ẞ sind auswählbar.                                                                                                                                      |

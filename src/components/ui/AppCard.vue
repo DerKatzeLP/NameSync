@@ -1,5 +1,5 @@
 <template>
-  <component :class="tones[tone]" :is="as" class="rounded-panel border shadow-panel">
+  <component :is="as" :class="tones[tone]" class="rounded-panel border shadow-panel">
     <slot />
   </component>
 </template>
@@ -9,6 +9,7 @@ const tones = {
   paper: 'border-line bg-paper',
   leaf: 'border-garden/20 bg-leaf',
   peach: 'border-berry/15 bg-peach',
+  petal: 'border-berry/30 bg-petal',
 } as const
 
 withDefaults(

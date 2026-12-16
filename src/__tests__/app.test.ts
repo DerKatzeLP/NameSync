@@ -20,10 +20,10 @@ let store: ReturnType<typeof useSelectionStore>
 let root: HTMLDivElement
 let unmount: (() => void) | undefined
 
-async function render(path = '/', seed = false) {
+async function render(path = '/', seed = false, letters = filters.letters) {
   const pinia = createPinia()
   store = useSelectionStore(pinia)
-  if (seed) store.configure(filters, false)
+  if (seed) store.configure({ ...filters, letters }, false)
   router = createAppRouter(pinia, createMemoryHistory())
   await router.push(path)
   root = document.createElement('div')
@@ -90,6 +90,44 @@ afterEach(() => {
 })
 
 describe('NameSync-Oberfläche', () => {
+  it('übernimmt Arena-Wertungen gesammelt und wechselt zu Duel und Swipe', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    await render('/runde', true, ['E'])
+    const arena = find('section[aria-label=Arena]')
+    const cards = [...arena.querySelectorAll('section')]
+    expect(cards).toHaveLength(10)
+    expect(button('Weiter').disabled).toBe(true)
+    cards[0]!.querySelectorAll('button')[1]!.click()
+    await nextTick()
+    cards[0]!.querySelector('button')!.click()
+    await nextTick()
+    expect(cards[0]!.querySelector('button')?.textContent).toContain('Ja')
+    for (const card of cards.slice(1)) card.querySelector('button')!.click()
+    await nextTick()
+    expect(store.openCount).toBe(13)
+    await click('Weiter')
+    expect(store.openCount).toBe(3)
+    await click('Beide Nein')
+    expect(store.openCount).toBe(1)
+    await click('Mag ich')
+    expect(store.openCount).toBe(0)
+  })
+
+  it.each(['Beide Ja', 'Einzelwahl'])('wertet Duel: %s', async (choice) => {
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    await render('/runde', true, ['Y', 'Z'])
+    const duel = find('section[aria-label=Duel]')
+    if (choice === 'Beide Ja') await click(choice)
+    else {
+      const name = duel.querySelector('button')!.textContent!.trim()
+      await click(name)
+    }
+    expect(store.openCount).toBe(0)
+    expect(Object.values(store.selection!.votes).sort()).toEqual(
+      choice === 'Beide Ja' ? ['yes', 'yes'] : ['no', 'yes'],
+    )
+  })
+
   it('lässt nur passende Filter zu und übernimmt Änderungen ohne alte Stimmen zu löschen', async () => {
     await render('/filter')
     expect(button('Weiter').disabled).toBe(true)

@@ -10,6 +10,7 @@ import {
   lengths,
   matches,
   type Rating,
+  type RoundVote,
   type Selection,
   shuffled,
   voteFor,
@@ -69,11 +70,15 @@ export const useSelectionStore = defineStore('selection', () => {
   const filtered = computed(() =>
     selection.value ? catalog.filter((entry) => matches(entry, selection.value!.filters)) : [],
   )
-  const openCount = computed(() => filtered.value.filter(({ id }) => rating(id) === 'open').length)
-  const current = computed(() => {
-    const id = queue.value.find((id) => rating(id) === 'open')
-    return id ? filtered.value.find((entry) => entry.id === id) : undefined
+  const openEntries = computed(() => {
+    const byId = new Map(filtered.value.map((entry) => [entry.id, entry]))
+    return queue.value.flatMap((id) => {
+      const entry = byId.get(id)
+      return entry && rating(id) === 'open' ? [entry] : []
+    })
   })
+  const openCount = computed(() => openEntries.value.length)
+  const current = computed(() => openEntries.value[0])
 
   function rating(id: string) {
     return voteFor(id, selection.value)
@@ -151,6 +156,16 @@ export const useSelectionStore = defineStore('selection', () => {
     save()
   }
 
+  function rateRound(votes: RoundVote[]) {
+    const active = selection.value
+    if (!active || votes.length === 0) return false
+    const openIds = new Set(openEntries.value.map(({ id }) => id))
+    if (!votes.every(({ id }) => openIds.delete(id))) return false
+    for (const { id, value } of votes) active.votes[id] = value
+    save()
+    return true
+  }
+
   function reset() {
     if (isCopy.value) return false
     try {
@@ -172,6 +187,7 @@ export const useSelectionStore = defineStore('selection', () => {
     isCopy,
     storageError,
     filtered,
+    openEntries,
     openCount,
     current,
     rating,
@@ -180,6 +196,7 @@ export const useSelectionStore = defineStore('selection', () => {
     openCopy,
     closeCopy,
     rate,
+    rateRound,
     reset,
   }
 })

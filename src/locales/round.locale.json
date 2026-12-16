@@ -1,0 +1,16 @@
+{
+  "de": {
+    "round": {
+      "arena": "Arena",
+      "arenaInstructions": "Bewerte jeden Namen mit Ja oder Nein. Du kannst deine Wahl bis „Weiter“ ändern.",
+      "bothNo": "Beide Nein",
+      "bothYes": "Beide Ja",
+      "duel": "Duel",
+      "duelInstructions": "Tippe auf deinen Favoriten oder bewerte beide Namen gleich.",
+      "no": "Nein",
+      "swipe": "Swipe",
+      "switchVote": "{name}: {vote}. Bewertung wechseln.",
+      "yes": "Ja"
+    }
+  }
+}

@@ -5,6 +5,11 @@ export const appConfig = {
   catalogVersion: 'names-1',
   resetDelaySeconds: 5,
   swipeDistance: 60,
+  roundWeights: {
+    arena: 45,
+    duel: 35,
+    swipe: 20,
+  },
   features: {
     genders: {
       unisex: false,

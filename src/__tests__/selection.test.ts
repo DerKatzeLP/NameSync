@@ -70,6 +70,27 @@ describe('Lokaler Auswahlstand', () => {
     })
   })
 
+  it('speichert einen Durchgang einmal und lehnt unbekannte, doppelte oder erledigte Namen ohne Teilwertung ab', () => {
+    const store = useSelectionStore()
+    const yes = { id: 'male:Yannick', value: 'yes' } as const
+    const no = { id: 'male:Zacharias', value: 'no' } as const
+    expect(store.rateRound([yes])).toBe(false)
+    store.configure({ ...makeFilters(catalog, 'male'), letters: ['Y', 'Z'] }, false)
+    const save = vi.spyOn(localStorage, 'setItem')
+    try {
+      expect(store.rateRound([])).toBe(false)
+      expect(store.rateRound([yes, yes])).toBe(false)
+      expect(store.rateRound([yes, { ...no, id: 'excluded' }])).toBe(false)
+      expect(store.selection?.votes).toEqual({})
+      expect(store.rateRound([yes, no])).toBe(true)
+      expect(store.rateRound([yes, no])).toBe(false)
+      expect(save).toHaveBeenCalledOnce()
+      expect(store.selection?.votes).toEqual({ 'male:Yannick': 'yes', 'male:Zacharias': 'no' })
+    } finally {
+      save.mockRestore()
+    }
+  })
+
   it('startet oder lädt keinen Spielstand mit deaktivierter Namenskategorie', () => {
     const store = useSelectionStore()
     const filters = makeFilters(catalog, 'unisex')

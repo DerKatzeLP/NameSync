@@ -45,13 +45,30 @@ lassen sich noch nicht ergänzen.
 Für den Längenfilter zählt die Zahl der Buchstaben; Silbenzahlen dienen nur der Orientierung und der Bindestrich ist ein
 separates Merkmal.
 
-## 2. 👆 MVP: Swipe und bearbeitbare Ergebnisse
+## 2. 👆 MVP: Spielmodi und bearbeitbare Ergebnisse
 
-Im MVP gibt es nur **Swipe**. Die App zeigt offene Namen aus dem aktuellen Filter in zufälliger Reihenfolge an. Auf der
-Karte steht nur der Name. Nach rechts wischen oder „Mag ich“ setzt die Bewertung auf **Ja**; nach links wischen oder
+Die App spielt mit offenen Namen aus dem aktuellen Filter. Sie mischt die Namen und zieht für jeden Durchgang einen
+verfügbaren Modus. Die Standardgewichte stehen in [`app.config.ts`](src/app.config.ts): 45 % für Arena, 35 % für Duel
+und 20 % für Swipe. Nicht verfügbare Modi werden übersprungen; bei einem offenen Namen folgt immer Swipe.
+
+### Swipe
+
+Auf der Karte steht nur der Name. Nach rechts wischen oder „Mag ich“ setzt die Bewertung auf **Ja**; nach links wischen
+oder
 „Mag ich nicht“ setzt sie auf **Nein**. Die Karte folgt der Geste und zeigt die Richtung als Text. Eine kurze Geste
 springt ohne Bewertung zurück. Beschriftete Buttons bieten dieselbe Bedienung ohne Gesten und ohne Farberkennung.
 Anschließend erscheint der nächste offene Name. Bei aktivierter Bewegungsreduktion bleibt die Karte beim Ziehen still.
+
+### Arena und Duel
+
+**Arena** ist ab sechs offenen Namen verfügbar und zeigt bis zu zehn auf einmal. Pro Name wird Ja oder Nein gewählt.
+Ein erneuter Klick wechselt die Bewertung. Erst wenn alle gezeigten Namen bewertet sind, ist „Weiter“ aktiv und
+übernimmt alle Wertungen gemeinsam.
+
+**Duel** ist ab zwei offenen Namen verfügbar und zeigt genau zwei. Die Einzelwahl setzt den gewählten Namen auf Ja
+und den anderen auf Nein. „Beide Ja“ und „Beide Nein“ bewerten beide Namen gleich.
+
+### Ergebnisse
 
 Es gibt kein Rundenziel: Der Zwischenstand ist jederzeit erreichbar, und die Auswahl lässt sich später fortsetzen. Jeder
 Name hat pro Auswahlstand genau einen Status: **Mag ich**, **Unentschieden** oder **Mag ich nicht**. Unentschieden ist
@@ -115,32 +132,9 @@ Der Countdown beträgt derzeit **5 Sekunden** (siehe [`app.config.ts`](src/app.c
 
 ## 5. Post-MVP
 
-### 🎮 Spielmodi und automatischer Wechsel
+### 🎮 Weitere Einstellungen für Spielmodi
 
-**Frage: Wie werden Arena und Duel gewertet?**
-
-**Antwort:** In der Arena werden bis zu zehn offene Namen gezeigt. Jeder Name startet mit zwei anklickbaren Bereichen
-für „Ja“ und „Nein“. Nach der Wahl nimmt die gesamte Namensschaltfläche die Farbe der Entscheidung an; ein weiterer
-Klick wechselt zum jeweils anderen Zustand. Im Duel stehen zwei Namen zur Wahl, zusätzlich gibt es „Beide Ja“ und „Beide
-Nein“.
-
-**Noch offen:** Wann wird eine Arena-Wertung übernommen und was passiert mit unberührten Namen? Bleibt der unterlegene
-Name bei einer Einzelwahl im Duel offen oder erhält er ein Nein?
-
-**Antwort:** Im Arena Mode müssen alle Namen eine Wertung bekommen, bevor ein Button "Weiter" nicht mehr disabled
-sondern aktiv ist. Der unterlegene Name bei einer Einzelwahl im Duel erhält ein "Nein".
-
-**Frage: Wie wechselt die App zwischen den Modi?**
-
-**Antwort:** Die App wechselt automatisch. Sind für einen Modus zu wenige Namen offen, überspringt sie ihn und zeigt den
-nächsten verfügbaren Modus. Bei genau einem offenen Namen folgt Swipe. In der ersten Ausbaustufe mit mehreren Modi ist
-nur deren Häufigkeit in `app.config.ts` einstellbar. Weitere Einstellungen für die einzelnen Modi folgen später.
-
-**Noch offen:** Wie viele Namen braucht eine Arena mindestens, welche Häufigkeiten gelten standardmäßig und welche
-Einstellungen sollen später für einzelne Modi verfügbar sein?
-
-**Antwort:** Eine Arena benötigt mindestens 6 offene Namen. Die Häufigkeiten sind derzeit auf 45 % Arena, 35 % Duel und
-20 % Swipe eingestellt. Weitere Einstellungen für die einzelnen Modi werden später ergänzt.
+Die Häufigkeiten sind zentral konfigurierbar. Weitere Einstellungen für die einzelnen Modi folgen später.
 
 ### 🤝 Zusammenführen und gemeinsame Shortlist
 
