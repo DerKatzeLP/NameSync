@@ -14,6 +14,8 @@ mit
 Playwright. Die [package.json](package.json) enthält außerdem Vue I18n, VueUse, Tailwind CSS, PrimeIcons und Chart.js
 für optionale Diagramme. Für die beiden Organizer von `@derkatzelp` sind `npm run css-organize` und
 `npm run tmp-organize` vorgesehen.
+Der Template-Organizer hängt `vueFolderPath` an die Projektwurzel an: In `config.tmporg.json` deshalb `/src` statt
+`./src` verwenden.
 
 📖 Das [Produktkonzept](NameSync.md) beschreibt den MVP. Weitere Spielmodi, die gemeinsame Shortlist und offene Fragen
 stehen unter [Post-MVP](NameSync.md#5-post-mvp).
