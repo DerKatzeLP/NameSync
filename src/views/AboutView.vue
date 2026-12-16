@@ -21,6 +21,16 @@
           </a>
         </li>
         <li>
+          <a class="app-link" href="https://www.vornamen-weltweit.de/maedchennamen">
+            {{ t('aboutView.femaleFullSource') }}
+          </a>
+        </li>
+        <li>
+          <a class="app-link" href="https://www.vornamen-weltweit.de/jungennamen">
+            {{ t('aboutView.maleFullSource') }}
+          </a>
+        </li>
+        <li>
           <a class="app-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.de"
             >CC BY-SA 4.0</a
           >

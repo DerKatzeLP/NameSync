@@ -21,7 +21,7 @@
         "rejected": "Ablehnung"
       },
       "imported": "Geteilte Auswahl",
-      "importSummary": "Geschlecht: {category} · {votes} Bewertungen im Stand",
+      "importSummary": "Geschlecht: {category} · {nameList} · {votes} Bewertungen im Stand",
       "input": "Auswahl- oder Vergleichslink",
       "invalidLink": "Dieser NameSync-Link ist ungültig oder unvollständig.",
       "open": "Link öffnen",

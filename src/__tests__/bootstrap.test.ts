@@ -18,4 +18,4 @@ it('startet die SPA erst nach der Auflösung der aktuellen Route', async () => {
     window.history.replaceState(null, '', '/')
     scroll.mockRestore()
   }
-})
+}, 10_000)

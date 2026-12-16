@@ -2,14 +2,17 @@
   "de": {
     "aboutView": {
       "buildTitle": "Build-Informationen",
-      "catalogCredit": "Die weiblichen und männlichen Namenslisten stammen von Wiktionary-Mitwirkenden und stehen unter CC BY-SA 4.0. Die Einträge wurden extrahiert, als Unicode normalisiert und bei identischer Schreibweise zusammengefasst.",
+      "catalogCredit": "Die gängigen Listen stammen von Wiktionary-Mitwirkenden und stehen unter CC BY-SA 4.0. Die vollständigen Listen wurden von vornamen-weltweit.de übernommen. Einträge mit identischer Schreibweise werden zusammengefasst.",
       "catalogTitle": "Quellen des Namenskatalogs",
       "date": "Stand (Berliner Zeit)",
       "description": "Findet gemeinsam einen Vornamen, der euch beiden gefällt.",
+      "femaleFullSource": "Alle Mädchennamen · vornamen-weltweit.de",
       "femaleSource": "Weibliche Vornamen · Wiktionary-Revision 9853581",
       "invalidDate": "Ungültiges Build-Datum",
+      "maleFullSource": "Alle Jungennamen · vornamen-weltweit.de",
       "maleSource": "Männliche Vornamen · Wiktionary-Revision 10775947",
       "status": "NameSync verwendet die importierten Wiktionary-Listen für weibliche und männliche Namen. Nach dem ersten vollständigen Laden funktioniert NameSync auch offline.",
+      "status": "NameSync bietet eine gängige und eine vollständige Liste für weibliche und männliche Namen. Nach dem ersten vollständigen Laden funktioniert NameSync auch offline.",
       "title": "Über NameSync",
       "unavailable": "Nicht angegeben",
       "version": "Version"

@@ -1,11 +1,12 @@
 import { appConfig, isGenderEnabled } from '@/app.config'
-import { catalog } from '@/catalog'
+import { catalog, catalogFor } from '@/catalog'
 import {
   filterLetters,
   genders,
   hyphenOptions,
   lengths,
   matches,
+  nameLists,
   type Selection,
 } from '@/selection'
 
@@ -22,23 +23,29 @@ export class SelectionLinkError extends Error {
 }
 
 const prefix = '#ns='
-const formatVersion = '2'
+const formatVersion = '3'
 // The roster and its order are part of the catalog version, not the UI sort order.
 const ids = catalog.map(({ id }) => id).sort()
-function makeLayout() {
-  const display = genders.map((gender) => filterLetters(catalog, gender))
+
+function makeLayout(roster: string[], display: string[][]) {
   const wire = display.map((letters) => [...letters].sort())
   const byteLength =
-    1 + Math.ceil((Math.max(...wire.map((letters) => letters.length)) + 2 * ids.length) / 8)
-  return { display, wire, byteLength }
+    1 + Math.ceil((Math.max(...wire.map((letters) => letters.length)) + 2 * roster.length) / 8)
+  return { wire, roster, byteLength }
 }
-const currentLayout = makeLayout()
+const currentDisplay = genders.map((gender) => [
+  ...new Set([
+    ...filterLetters(catalog, gender, 'common'),
+    ...filterLetters(catalog, gender, 'all'),
+  ]),
+])
+const currentLayout = makeLayout(ids, currentDisplay)
 
 function invalid(): never {
   throw new SelectionLinkError('invalidLink')
 }
 
-function encode(selection: Selection, layout = currentLayout) {
+function encode(selection: Selection, layout = currentLayout, includeNameList = true) {
   const { filters, votes } = selection
   const gender = genders.indexOf(filters.gender)
   const letters = layout.wire[gender]!
@@ -46,6 +53,7 @@ function encode(selection: Selection, layout = currentLayout) {
   bytes[0] =
     gender |
     (hyphenOptions.indexOf(filters.hyphen) << 2) |
+    (includeNameList && filters.nameList === 'all' ? 1 << 7 : 0) |
     lengths.reduce(
       (bits, length, index) => bits | (Number(filters.lengths.includes(length)) << (index + 4)),
       0,
@@ -59,7 +67,7 @@ function encode(selection: Selection, layout = currentLayout) {
   letters.forEach((letter, index) => {
     if (filters.letters.includes(letter)) setBit(index)
   })
-  ids.forEach((id, index) => {
+  layout.roster.forEach((id, index) => {
     if (votes[id]) setBit(letters.length + index * 2 + Number(votes[id] === 'no'))
   })
 
@@ -69,28 +77,32 @@ function encode(selection: Selection, layout = currentLayout) {
     .replace(/=+$/, '')
 }
 
-function decode(encoded: string, layout: typeof currentLayout): Selection {
+function decode(encoded: string, layout: typeof currentLayout, includeNameList = true): Selection {
   const encodedLength = Math.ceil((layout.byteLength * 8) / 6)
   if (encoded.length !== encodedLength || !/^[A-Za-z0-9_-]+$/.test(encoded)) invalid()
   const bytes = atob(encoded.replaceAll('-', '+').replaceAll('_', '/'))
   const header = bytes.charCodeAt(0)
   const genderIndex = header & 3
   const gender = genders[genderIndex]
+  const nameList = includeNameList && header & (1 << 7) ? nameLists[1] : nameLists[0]
   const hyphen = hyphenOptions[(header >> 2) & 3]
   if (!gender || !hyphen) invalid()
 
   const getBit = (offset: number) => (bytes.charCodeAt(1 + (offset >> 3)) >> (offset % 8)) & 1
   const letters = layout.wire[genderIndex]!
-  const filters = {
+  const filters: Selection['filters'] = {
     gender,
+    nameList,
     hyphen,
-    letters: layout.display[genderIndex]!.filter((letter) => getBit(letters.indexOf(letter))),
+    letters: filterLetters(catalogFor(nameList), gender, nameList).filter((letter) =>
+      getBit(letters.indexOf(letter)),
+    ),
     lengths: lengths.filter((_, index) => header & (1 << (index + 4))),
   }
   // A selection can only be created from a nonempty filtered pool.
-  if (!catalog.some((entry) => matches(entry, filters))) invalid()
+  if (!catalogFor(nameList).some((entry) => matches(entry, filters))) invalid()
   const votes: Selection['votes'] = {}
-  ids.forEach((id, index) => {
+  layout.roster.forEach((id, index) => {
     const bit = letters.length + index * 2
     const yes = getBit(bit)
     const no = getBit(bit + 1)
@@ -99,7 +111,7 @@ function decode(encoded: string, layout: typeof currentLayout): Selection {
   })
   const result = { filters, votes }
   // Reject reserved bits and noncanonical Base64 padding bits.
-  if (encode(result, layout) !== encoded) invalid()
+  if (encode(result, layout, includeNameList) !== encoded) invalid()
   if (!isGenderEnabled(gender)) throw new SelectionLinkError('disabledGenderLink')
   return result
 }

@@ -9,6 +9,7 @@ import {
   hyphenOptions,
   lengths,
   matches,
+  nameLists,
   type Rating,
   type RoundVote,
   type Selection,
@@ -32,12 +33,19 @@ export function decodeSavedSelection(raw: string): Selection {
   const { filters, votes } = data.selection
   if (!isRecord(filters) || !isRecord(votes)) throw new Error('Invalid selection')
   const gender = findChoice(genders, filters.gender)
+  const nameList = findChoice(nameLists, filters.nameList)
   const hyphen = findChoice(hyphenOptions, filters.hyphen)
-  if (!gender || !hyphen || !Array.isArray(filters.letters) || !Array.isArray(filters.lengths)) {
+  if (
+    !gender ||
+    !nameList ||
+    !hyphen ||
+    !Array.isArray(filters.letters) ||
+    !Array.isArray(filters.lengths)
+  ) {
     throw new Error('Invalid filters')
   }
   if (!isGenderEnabled(gender)) throw new Error('Disabled gender')
-  const validLetters = filterLetters(catalog, gender)
+  const validLetters = filterLetters(catalog, gender, nameList)
   const letters = filters.letters.map((letter: unknown) => findChoice(validLetters, letter))
   const selectedLengths = filters.lengths.map((length: unknown) => findChoice(lengths, length))
   const hasValue = <T>(value: T | undefined): value is T => value !== undefined
@@ -56,7 +64,7 @@ export function decodeSavedSelection(raw: string): Selection {
     validatedVotes[id] = vote
   }
   return {
-    filters: { gender, hyphen, letters: acceptedLetters, lengths: acceptedLengths },
+    filters: { gender, nameList, hyphen, letters: acceptedLetters, lengths: acceptedLengths },
     votes: validatedVotes,
   }
 }

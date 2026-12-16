@@ -28,7 +28,7 @@ describe('Auswahllinks', () => {
 
   it('stellt Filter und frühere Bewertungen außerhalb der Filter wieder her', () => {
     const fragment = selectionFragment({ kind: 'selection', selection: left })
-    expect(fragment).toMatch(/^#ns=2\.names-1\.[A-Za-z0-9_-]+$/)
+    expect(fragment).toMatch(/^#ns=3\.names-2\.[A-Za-z0-9_-]+$/)
     expect(readSelectionLink(`https://example.org/namesync/${fragment}`)).toEqual({
       kind: 'selection',
       selection: left,
@@ -49,6 +49,17 @@ describe('Auswahllinks', () => {
     expect(readSelectionLink(selectionFragment(payload))).toEqual(payload)
   })
 
+  it('teilt und lädt die Auswahl des vollständigen Katalogs', () => {
+    const selection: Selection = {
+      filters: makeFilters(catalog, 'male', 'all'),
+      votes: { 'male:Zeno': 'yes' },
+    }
+    expect(readSelectionLink(selectionFragment({ kind: 'selection', selection }))).toEqual({
+      kind: 'selection',
+      selection,
+    })
+  })
+
   it.each([
     'kein Link',
     'https://example.org/#andere-anwendung',
@@ -60,7 +71,6 @@ describe('Auswahllinks', () => {
   it.each([
     ['unbekannte Namenskategorie', 0b00000011],
     ['unbekannter Bindestrichfilter', 0b00001100],
-    ['reserviertes Bit', 0b10000000],
   ])('weist beschädigte Link-Header ab: %s', (_label, mask) => {
     const fragment = selectionFragment({ kind: 'selection', selection: left })
     const encoded = fragment.split('.').at(-1)!
@@ -81,7 +91,7 @@ describe('Auswahllinks', () => {
 
   it('weist falsche Versionen, ungültige Daten und widersprüchliche Bewertungen ab', () => {
     const fragment = selectionFragment({ kind: 'selection', selection: left })
-    expect(() => readSelectionLink(fragment.replace('names-1', 'names-9'))).toThrow(
+    expect(() => readSelectionLink(fragment.replace('names-2', 'names-9'))).toThrow(
       'unsupportedLink',
     )
     expect(() => readSelectionLink(`${fragment}.`)).toThrow('invalidLink')

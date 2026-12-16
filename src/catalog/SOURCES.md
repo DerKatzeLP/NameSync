@@ -11,9 +11,17 @@ Beim Import wurde eine exakte Dublette entfernt.
 von
 den [Wiktionary-Mitwirkenden](https://de.wiktionary.org/w/index.php?title=Verzeichnis%3ADeutsch%2FNamen%2FWeibliche_Vornamen&action=history).
 
-Beide Listen stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Die Listeneinträge
-der Buchstabenabschnitte wurden von HTML befreit, nach Unicode NFC normalisiert und als JSON gespeichert. Die
-Einträge sind nicht redaktionell verifiziert. Die Lizenzangabe betrifft die importierten Daten, nicht den App-Code.
+[`male_full.json`](male_full.json) enthält die 1.342 Einträge aus den paginierten
+[Jungennamen-Seiten](https://www.vornamen-weltweit.de/jungennamen) (Seiten 1–27),
+[`female_full.json`](female_full.json) die 1.396 Einträge aus den paginierten
+[Mädchennamen-Seiten](https://www.vornamen-weltweit.de/maedchennamen) (Seiten 1–28).
+Die Listen wurden am 16. Dezember 2026 abgerufen; Einträge folgen der jeweiligen Seitenauswahl.
 
-Beide Listen werden über [`index.ts`](index.ts) geladen. Die Quellen und die Lizenz sind in der App unter
+Die beiden Wiktionary-Listen stehen unter
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Ihre Listeneinträge wurden von HTML
+befreit, nach Unicode NFC normalisiert und als JSON gespeichert. Die vollständigen Listen stammen von
+vornamen-weltweit.de; für diese Daten wird hier keine Lizenzangabe gemacht. Die Einträge sind nicht redaktionell
+verifiziert.
+
+Die Listen werden über [`index.ts`](index.ts) geladen. Quellen und Lizenzangabe sind in der App unter
 „Über NameSync“ verlinkt. Unisex ist im MVP deaktiviert; `index.ts` enthält dafür weiterhin eine Beispielliste.

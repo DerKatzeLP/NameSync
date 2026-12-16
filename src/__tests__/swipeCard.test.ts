@@ -11,7 +11,12 @@ it.each([
 ] as const)(
   'wertet Wischrichtung %i und ignoriert vertikale oder abgebrochene Gesten',
   async (sign, rating, label) => {
-    const entry = shallowRef<NameEntry>({ id: 'first', name: 'Yannick', gender: 'male' })
+    const entry = shallowRef<NameEntry>({
+      id: 'first',
+      name: 'Yannick',
+      gender: 'male',
+      catalogs: ['common', 'all'],
+    })
     const vote = vi.fn()
     const root = document.createElement('div')
     document.body.append(root)

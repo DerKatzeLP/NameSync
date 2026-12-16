@@ -3,7 +3,12 @@ import { arenaVotes, drawRound, duelVotes } from '@/round'
 import type { NameEntry } from '@/selection'
 
 const entries = (count: number): NameEntry[] =>
-  Array.from({ length: count }, (_, i) => ({ id: `${i}`, name: `${i}`, gender: 'male' }))
+  Array.from({ length: count }, (_, i) => ({
+    id: `${i}`,
+    name: `${i}`,
+    gender: 'male',
+    catalogs: ['common', 'all'],
+  }))
 
 it.each([
   [0, undefined, 0],

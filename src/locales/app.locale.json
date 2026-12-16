@@ -35,6 +35,11 @@
         "short": "Kurz"
       },
       "letters": "Anfangsbuchstaben",
+      "nameList": "Namensumfang",
+      "nameLists": {
+        "all": "Alle Namen",
+        "common": "Gängige Namen"
+      },
       "navigation": "Hauptnavigation",
       "newRound": "Neue Runde",
       "next": "Weiter",
