@@ -4,28 +4,38 @@ NameSync ist eine geplante Webapp für Paare auf Vornamensuche. Beide filtern un
 tauschen ihre Auswahlstände per Link und finden im Vergleich gemeinsame Favoriten. Auch das Vergleichsergebnis lässt
 sich als Link teilen.
 
-🚧 **Projektstand:** Konzeptphase; die App ist noch nicht implementiert. Der MVP ist eine deutschsprachige,
-offlinefähige PWA für Smartphone und Desktop. Die App-Dateien werden statisch über NGINX ausgeliefert; Bewertungen
+🚧 **Projektstand:** Die About-Ansicht ist verfügbar; Namensauswahl, Vergleich und Offline-PWA sind noch geplant.
+Der MVP ist eine deutschsprachige, offlinefähige PWA für Smartphone und Desktop. Die App-Dateien werden statisch
+über NGINX ausgeliefert; Bewertungen
 und Vergleiche bleiben auf dem Gerät – ohne Konto, Backend, externe Dienste oder Tracking.
 
 🛠️ **Technik:** Vue 3, Vite, TypeScript und Pinia; lokale Speicherung im Browser, Unit-Tests mit Vitest und E2E-Tests
 mit
 Playwright. Die [package.json](package.json) enthält außerdem Vue I18n, VueUse, Tailwind CSS, PrimeIcons und Chart.js
 für optionale Diagramme. Für die beiden Organizer von `@derkatzelp` sind `npm run css-organize` und
-`npm run tmp-organize` vorgesehen. App-Einstieg und Toolkonfiguration folgen mit der Implementierung.
+`npm run tmp-organize` vorgesehen.
 
 📖 Das [Produktkonzept](NameSync.md) beschreibt den MVP. Weitere Spielmodi, die gemeinsame Shortlist und offene Fragen
 stehen unter [Post-MVP](NameSync.md#5-post-mvp).
 
+## ℹ️ Start und Build-Informationen
+
+Installiere die Abhängigkeiten mit `npm ci` und starte die App mit `npm run dev`. Aktuell öffnet sich direkt die
+About-Ansicht. Lege bei Bedarf eine lokale `.env` auf Basis von [`.env.example`](.env.example) an, ohne eine
+vorhandene `.env` zu überschreiben. `VITE_VERSION` setzt die angezeigte Version; `VITE_DATE` ist der
+Referenzzeitpunkt als ISO-Zeitstempel mit Zeitzone. Die Ansicht zeigt ihn in Berliner Zeit an.
+
+Nach Änderungen den Dev-Server neu starten bzw. mit `npm run build` neu bauen. Vite gibt aus der Umgebung nur
+diese beiden Werte an die App weiter. Sie sind öffentlich; Zugangsdaten gehören nicht in Client-Variablen.
+
 ## 🧪 Lokale Precommit-Prüfung
 
 Mit Node.js/npm, Bash und GNU Coreutils (unter Windows am besten innerhalb von WSL) startest du die Prüfung per
-`npm run robust-precommit`. Der Standardlauf
-installiert aus der Lockdatei mit `npm ci`; nur `npm run robust-precommit -- --update` aktualisiert Abhängigkeiten.
+`npm run robust-precommit`. Der Standardlauf installiert aus der Lockdatei mit `npm ci`; nur
+`npm run robust-precommit -- --update` aktualisiert Abhängigkeiten.
 Das Skript ist kein automatischer Git-Hook.
 
-Solange `src/` fehlt, laufen nur Installation und npm-Audit. Sobald App und Testkonfiguration vorhanden sind,
-startet das Skript außerdem beide Organizer, die Formatierung, Unit-Tests mit Coverage, Build inklusive Typprüfung
-und Playwright-Tests. Für die E2E-Tests müssen die Playwright-Browser installiert sein. Die Organizer und Prettier
-können Quelldateien ändern; prüfe diese Änderungen vor dem Commit. Pro Lauf gibt es ein eigenes Log-Verzeichnis unter
-`logs/`.
+Das Skript startet beide Organizer, die Formatierung, Unit-Tests mit Coverage, den Build inklusive Typprüfung und
+die Playwright-Tests. Installiere für die E2E-Tests einmalig Chromium mit `npx playwright install chromium`.
+Die Organizer und Prettier können Quelldateien ändern; prüfe diese Änderungen vor dem Commit. Pro Lauf gibt es ein
+eigenes Log-Verzeichnis unter `logs/`.
