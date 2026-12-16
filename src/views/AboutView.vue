@@ -1,13 +1,13 @@
 <template>
-  <AppCard class="space-y-3 p-5 sm:p-8" as="section">
+  <AppCard as="section" class="space-y-3 p-5 sm:p-8">
     <p class="inline-grid size-12 place-items-center rounded-full bg-peach text-garden">
-      <i class="pi pi-heart text-2xl" aria-hidden="true"></i>
+      <i aria-hidden="true" class="pi pi-heart text-2xl"></i>
     </p>
     <h2 class="page-title">{{ t('aboutView.title') }}</h2>
     <p class="text-lg text-muted">{{ t('aboutView.description') }}</p>
     <p class="text-muted">{{ t('aboutView.status') }}</p>
 
-    <AppCard class="mt-5 p-5" aria-labelledby="build-title" as="section" tone="leaf">
+    <AppCard aria-labelledby="build-title" as="section" class="mt-5 p-5" tone="leaf">
       <h2 id="build-title" class="text-xl font-semibold">
         {{ t('aboutView.buildTitle') }}
       </h2>
@@ -26,8 +26,7 @@
         </div>
       </dl>
     </AppCard>
-    <AppCard class="mt-5 space-y-2 p-5 wrap-anywhere" as="section">
-      <h2 class="text-xl font-semibold">{{ t('aboutView.catalogTitle') }}</h2>
+    <AppCollapser :title="t('aboutView.catalogTitle')" class="mt-5">
       <p>{{ t('aboutView.catalogCredit') }}</p>
       <ul>
         <li>
@@ -46,13 +45,21 @@
           >
         </li>
       </ul>
-    </AppCard>
+    </AppCollapser>
+    <AppCollapser :title="t('legal.imprint.title')">
+      <LegalContent page="imprint" />
+    </AppCollapser>
+    <AppCollapser :title="t('legal.privacy.title')">
+      <LegalContent page="privacy" />
+    </AppCollapser>
   </AppCard>
 </template>
 
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n'
+import LegalContent from '@/components/LegalContent.vue'
 import AppCard from '@/components/ui/AppCard.vue'
+import AppCollapser from '@/components/ui/AppCollapser.vue'
 import { getBuildDate } from '@/buildMetadata'
 
 const { t } = useI18n()

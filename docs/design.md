@@ -35,12 +35,12 @@ Verwende ihre semantischen Klassen (z. B. `bg-canvas`, `text-ink`) statt eigener
 - Eingaben, Links und Überschriften nutzen `app-field`, `app-link` und `page-title`. Karten bleiben auf schmalen
   Displays einspaltig; Aktionen dürfen umbrechen. Bewertung ist auch ohne Wischgeste möglich.
 - Unterhalb von `sm` stehen die Namenskarte und Bewertungsbuttons bei Swipe sowie die Namens- und Bewertungsbuttons
-  bei Duel knapp über dem Footer. Arena und das Layout auf breiteren Bildschirmen bleiben unverändert.
+  bei Duel knapp über dem unteren Bildschirmrand. Arena und das Layout auf breiteren Bildschirmen bleiben unverändert.
 - Die Schriftgrößen für `h1` bis `h6` stehen zentral in `main.css`: mobil `text-3xl`, `text-2xl`, `text-xl`, `text-lg`
   und für `h5`/`h6` `text-base`. Ab `sm` wachsen `h1` und `h2` um eine Stufe. `page-title` behält seine eigene
   Größe; kompakte Überschriften wie die Namen in der Arena können die Basisgröße gezielt überschreiben.
-- Der Footer mit den Rechtshinweisen bleibt am unteren Bildschirmrand sichtbar. Lange Ansichten scrollen
-  weiterhin, und der Footer behält am Seitenende seinen Platz im Layout.
+- Während des Spiels ist der Footer ausgeblendet. Auf anderen Seiten bleibt er am unteren Rand sichtbar und behält
+  am Seitenende seinen Platz im Layout. „Über NameSync“ bietet Quellen und Rechtshinweise als eingeklappte Bereiche.
 - Links sind appweit ohne Unterstreichung. Der sichtbare Tastaturfokus bleibt erhalten.
 - Die App verwendet Systemschriften. Buttons, Auswahlkacheln und Eingabefelder sind für Touch mindestens 44 px hoch.
   `AppButton` mit `size="small"` verwendet kleinere Schrift und weniger Innenabstand. Bei einem präzisen Zeiger

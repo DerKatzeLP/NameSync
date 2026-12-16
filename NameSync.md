@@ -11,8 +11,9 @@ und kein Tracking. Der eigene NGINX-Server liefert nur die statischen Dateien de
 
 Der Startbildschirm bietet eine neue Runde, das Fortsetzen des lokal gespeicherten Stands, das Öffnen eines Links und
 den Vergleich zweier Auswahlstände. Sobald ein eigener Stand vorliegt, ist das Zurücksetzen über das Zahnrad
-erreichbar. Impressum und Datenschutzhinweise sind im Footer verlinkt; der Freigabestatus steht in
-der [Roadmap](roadmap.md).
+erreichbar. Impressum und Datenschutzhinweise sind außerhalb der Spielrunde im Footer verlinkt. Während des Spiels
+sind sie über das Info-Symbol erreichbar und dort wie die Namensquellen standardmäßig eingeklappt.
+Der Freigabestatus steht in der [Roadmap](roadmap.md).
 
 Für jede **neue Runde** ist der Filterassistent verpflichtend. Beim Fortsetzen einer bestehenden Runde werden die
 gespeicherten Filter wiederhergestellt.

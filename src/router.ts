@@ -39,7 +39,7 @@ export function createAppRouter(
         name: 'play',
         component: RoundView,
         props: { mode: 'play' },
-        meta: { own: true },
+        meta: { own: true, hideFooter: true },
       },
       {
         path: '/ergebnisse',
@@ -67,7 +67,7 @@ export function createAppRouter(
         name: 'copy-play',
         component: RoundView,
         props: { mode: 'play', copy: true },
-        meta: { copy: true },
+        meta: { copy: true, hideFooter: true },
       },
       {
         path: '/kopie/ergebnisse',
@@ -103,7 +103,7 @@ export function createAppRouter(
     }
   })
   router.afterEach((to, _from, failure) => {
-    if (!failure && !to.meta.copy && !to.meta.legal) store.closeCopy()
+    if (!failure && !to.meta.copy && !to.meta.legal && to.name !== 'about') store.closeCopy()
   })
 
   return router

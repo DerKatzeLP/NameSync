@@ -10,6 +10,7 @@
     "css-organize": "css-organizer",
     "dev": "vite",
     "format": "prettier --write src/",
+    "prebuild": "npm run updateDateVersion",
     "preview": "vite preview",
     "robust-precommit full": "bash scripts/robustPrecommit.sh --update --e2e",
     "robust-precommit update": "bash scripts/robustPrecommit.sh --update",
@@ -21,7 +22,8 @@
     "test:release": "run-s type-check test test:e2e",
     "test:unit": "vitest",
     "tmp-organize": "tmp-organizer",
-    "type-check": "vue-tsc --build"
+    "type-check": "vue-tsc --build",
+    "updateDateVersion": "node scripts/updateDateVersion.js"
   },
   "dependencies": {
     "@vueuse/core": "^15.1.0",

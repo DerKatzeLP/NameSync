@@ -19,17 +19,17 @@ test('rückt Karte und Bewertung nur im mobilen Layout an den unteren Rand', asy
 
   const card = page.locator('.swipe-card')
   const vote = page.getByRole('button', { name: 'Mag ich', exact: true })
-  const footer = page.getByRole('contentinfo')
+  await expect(page.getByRole('contentinfo')).toHaveCount(0)
   await expect(card).toBeInViewport()
   await expect(vote).toBeInViewport()
   const mobileVote = (await vote.boundingBox())!
   const mobileCard = (await card.boundingBox())!
   expect(mobileVote.y - mobileCard.y - mobileCard.height).toBeCloseTo(12, 0)
-  expect((await footer.boundingBox())!.y - mobileVote.y - mobileVote.height).toBeCloseTo(20, 0)
+  expect(820 - mobileVote.y - mobileVote.height).toBeCloseTo(20, 0)
 
   await page.setViewportSize({ width: 800, height: 820 })
   const wideVote = (await vote.boundingBox())!
-  expect((await footer.boundingBox())!.y - wideVote.y - wideVote.height).toBeGreaterThan(80)
+  expect(820 - wideVote.y - wideVote.height).toBeGreaterThan(80)
 })
 
 test('rückt Namen und Bewertung bei Duel nur im mobilen Layout nach unten', async ({ page }) => {
@@ -42,17 +42,17 @@ test('rückt Namen und Bewertung bei Duel nur im mobilen Layout nach unten', asy
   const duel = page.getByRole('region', { name: 'Duel' })
   const name = duel.getByRole('button', { name: 'Yannick', exact: true })
   const vote = duel.getByRole('button', { name: 'Beide Nein', exact: true })
-  const footer = page.getByRole('contentinfo')
+  await expect(page.getByRole('contentinfo')).toHaveCount(0)
   await expect(name).toBeInViewport()
   await expect(vote).toBeInViewport()
   const mobileName = (await name.boundingBox())!
   const mobileVote = (await vote.boundingBox())!
   expect(mobileVote.y - mobileName.y - mobileName.height).toBeCloseTo(16, 0)
-  expect((await footer.boundingBox())!.y - mobileVote.y - mobileVote.height).toBeCloseTo(20, 0)
+  expect(820 - mobileVote.y - mobileVote.height).toBeCloseTo(20, 0)
 
   await page.setViewportSize({ width: 800, height: 820 })
   const wideVote = (await vote.boundingBox())!
-  expect((await footer.boundingBox())!.y - wideVote.y - wideVote.height).toBeGreaterThan(80)
+  expect(820 - wideVote.y - wideVote.height).toBeGreaterThan(80)
 })
 
 test('zeigt die Wischrichtung und speichert nur eine ausreichend weite Geste', async ({ page }) => {

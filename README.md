@@ -52,7 +52,8 @@ im selben Netz kannst du Vite mit `npm run dev -- --host 0.0.0.0` starten und di
 Über das Zahnrad kannst du die Spielmodus-Gewichtung ändern oder den eigenen Stand nach einem Countdown
 zurücksetzen. Ein Regler verteilt das Restgewicht automatisch auf die anderen Modi; zusammen ergeben sie immer
 100 %. Gespeicherte Gewichte gelten ab dem nächsten Durchgang und bleiben beim Spielstand-Reset erhalten.
-Bereits versandte Links bleiben gültig. Das Käfer-Icon daneben öffnet [GitHub Issues](https://github.com/DerKatzeLP/NameSync/issues)
+Bereits versandte Links bleiben gültig. Das Käfer-Icon daneben
+öffnet [GitHub Issues](https://github.com/DerKatzeLP/NameSync/issues)
 in einem neuen Tab.
 Nach Einrichtung des Offline-Caches kannst du auf demselben Gerät auch ohne Netz bewerten, fortsetzen und
 vorhandene Links öffnen.
@@ -133,7 +134,9 @@ nicht mit `immutable` ausliefern und `dist/` bei einem Deployment vollständig v
 
 ## 📄 Rechtstexte
 
-Impressum (`/impressum`) und Datenschutzhinweise (`/datenschutz`) sind im App-Footer als Entwürfe verlinkt.
+Impressum (`/impressum`) und Datenschutzhinweise (`/datenschutz`) sind außerhalb der Spielrunde im Footer verlinkt.
+Während des Spiels sind beide Entwürfe über das Info-Symbol unter „Über NameSync“ erreichbar. Dort sind die
+Rechtstexte und die Namensquellen standardmäßig eingeklappt.
 Die sichtbaren Texte liegen in [`src/locales/legal.locale.json`](src/locales/legal.locale.json). Die
 [Impressumsnotizen](docs/impressum.md) und der [Datenschutzentwurf](docs/datenschutz.md) werden nicht in den App-Build
 importiert. Vor dem öffentlichen Release die freigegebene Anschrift und einen erreichbaren Kontakt ergänzen,
