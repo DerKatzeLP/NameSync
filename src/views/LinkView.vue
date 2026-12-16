@@ -5,15 +5,15 @@
       <form class="space-y-3" @submit.prevent="open">
         <label class="block">
           {{ t('links.input') }}
-          <input v-model="input" class="app-field mt-1 block w-full" required type="text" />
+          <input v-model="input" class="app-field mt-1 block w-full" type="text" required />
         </label>
-        <AppButton tone="primary" type="submit">{{ t('links.open') }}</AppButton>
+        <AppButton type="submit" tone="primary">{{ t('links.open') }}</AppButton>
       </form>
     </AppCard>
     <AppCard
       v-if="payload?.kind === 'selection'"
-      as="section"
       class="space-y-3 p-4 sm:p-5"
+      as="section"
       tone="leaf"
     >
       <h2 class="text-xl font-semibold">{{ t('links.imported') }}</h2>
@@ -27,7 +27,7 @@
       </p>
       <p>{{ t('links.copyNotice') }}</p>
       <div class="flex flex-wrap gap-3">
-        <AppButton tone="primary" @click="edit(payload.selection)">
+        <AppButton @click="edit(payload.selection)" tone="primary">
           {{ t('links.editCopy') }}
         </AppButton>
         <AppButton
@@ -46,7 +46,7 @@
       <form class="space-y-3" @submit.prevent="compare">
         <label class="block">
           {{ t('links.firstLink') }}
-          <input v-model="first" class="app-field mt-1 block w-full" required type="text" />
+          <input v-model="first" class="app-field mt-1 block w-full" type="text" required />
         </label>
         <AppButton
           v-if="own"
@@ -56,9 +56,9 @@
         </AppButton>
         <label class="block">
           {{ t('links.secondLink') }}
-          <input v-model="second" class="app-field mt-1 block w-full" required type="text" />
+          <input v-model="second" class="app-field mt-1 block w-full" type="text" required />
         </label>
-        <AppButton tone="primary" type="submit">{{ t('links.compare') }}</AppButton>
+        <AppButton type="submit" tone="primary">{{ t('links.compare') }}</AppButton>
       </form>
     </AppCard>
     <template v-if="payload?.kind === 'comparison'">
@@ -78,10 +78,10 @@
       <ul v-else class="space-y-2">
         <AppCard
           v-for="row in rows"
+          class="p-4"
           :key="row.entry.id"
           :tone="row.group === 'favorite' ? 'leaf' : 'paper'"
           as="li"
-          class="p-4"
         >
           <p class="font-semibold">{{ row.entry.name }}</p>
           <p class="text-sm text-muted">{{ t(`links.groups.${row.group}`) }}</p>

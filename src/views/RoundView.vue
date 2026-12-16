@@ -19,13 +19,13 @@
     <SwipeCard :entry="store.current" @vote="store.rate" />
     <p v-if="!store.current" role="status">{{ t('app.noOpen') }}</p>
     <div v-if="store.current" class="flex justify-center gap-3">
-      <AppButton tone="no" @click="rateCurrent('no')">
-        <i aria-hidden="true" class="pi pi-arrow-left"></i>
+      <AppButton @click="rateCurrent('no')" tone="no">
+        <i class="pi pi-arrow-left" aria-hidden="true"></i>
         {{ t('app.ratings.no') }}
       </AppButton>
-      <AppButton tone="yes" @click="rateCurrent('yes')">
+      <AppButton @click="rateCurrent('yes')" tone="yes">
         {{ t('app.ratings.yes') }}
-        <i aria-hidden="true" class="pi pi-arrow-right"></i>
+        <i class="pi pi-arrow-right" aria-hidden="true"></i>
       </AppButton>
     </div>
   </template>
@@ -59,17 +59,17 @@
         <span>{{ entry.name }}</span>
         <span class="text-sm text-muted"
           >{{ t(`app.ratings.${store.rating(entry.id)}`) }}
-          <i aria-hidden="true" class="pi pi-chevron-down ml-2"></i>
+          <i class="pi pi-chevron-down ml-2" aria-hidden="true"></i>
         </span>
       </summary>
       <div class="flex flex-wrap gap-2 border-t border-line p-3">
         <AppButton
           v-for="rating in ratings"
+          @click="store.rate(entry.id, rating)"
+          class="flex-1"
           :key="rating"
           :aria-pressed="store.rating(entry.id) === rating"
           :tone="rating"
-          class="flex-1"
-          @click="store.rate(entry.id, rating)"
         >
           {{ t(`app.ratings.${rating}`) }}
         </AppButton>

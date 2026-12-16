@@ -2,13 +2,13 @@
   <AppCard class="space-y-2 p-4">
     <label class="block font-medium">
       {{ label }}
-      <input ref="field" :value="url" class="app-field mt-1 block w-full" readonly type="text" />
+      <input ref="field" class="app-field mt-1 block w-full" type="text" readonly :value="url" />
     </label>
     <AppButton @click="copy">
-      <i aria-hidden="true" class="pi pi-copy"></i>
+      <i class="pi pi-copy" aria-hidden="true"></i>
       {{ t('links.copy') }}
     </AppButton>
-    <p aria-live="polite" class="text-sm text-muted">
+    <p class="text-sm text-muted" aria-live="polite">
       {{ feedback ? t(`links.${feedback}`) : '' }}
     </p>
   </AppCard>

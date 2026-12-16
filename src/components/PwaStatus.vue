@@ -5,7 +5,7 @@
     </AppNotice>
     <AppNotice v-if="updateAvailable" class="space-y-2">
       <p role="status">{{ t('pwa.updateAvailable') }}</p>
-      <AppButton :disabled="updating" tone="primary" @click="activateUpdate">
+      <AppButton @click="activateUpdate" :disabled="updating" tone="primary">
         {{ t(updating ? 'pwa.updating' : 'pwa.update') }}
       </AppButton>
     </AppNotice>

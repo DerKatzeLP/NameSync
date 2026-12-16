@@ -1,5 +1,5 @@
 <template>
-  <component :is="as" :class="tones[tone]" class="rounded-panel border shadow-panel">
+  <component :class="tones[tone]" :is="as" class="rounded-panel border shadow-panel">
     <slot />
   </component>
 </template>

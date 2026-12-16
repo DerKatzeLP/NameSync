@@ -1,13 +1,13 @@
 <template>
-  <AppCard as="section" class="space-y-3 p-5 sm:p-8">
+  <AppCard class="space-y-3 p-5 sm:p-8" as="section">
     <p class="inline-grid size-12 place-items-center rounded-full bg-peach text-garden">
-      <i aria-hidden="true" class="pi pi-heart text-2xl"></i>
+      <i class="pi pi-heart text-2xl" aria-hidden="true"></i>
     </p>
     <h1 class="page-title">{{ t('aboutView.title') }}</h1>
     <p class="text-lg text-muted">{{ t('aboutView.description') }}</p>
     <p class="text-muted">{{ t('aboutView.status') }}</p>
 
-    <AppCard aria-labelledby="build-title" as="section" class="mt-5 p-5" tone="leaf">
+    <AppCard class="mt-5 p-5" aria-labelledby="build-title" as="section" tone="leaf">
       <h2 id="build-title" class="text-xl font-semibold">
         {{ t('aboutView.buildTitle') }}
       </h2>
@@ -26,7 +26,7 @@
         </div>
       </dl>
     </AppCard>
-    <AppCard as="section" class="mt-5 space-y-2 p-5 wrap-anywhere">
+    <AppCard class="mt-5 space-y-2 p-5 wrap-anywhere" as="section">
       <h2 class="text-xl font-semibold">{{ t('aboutView.catalogTitle') }}</h2>
       <p>{{ t('aboutView.catalogCredit') }}</p>
       <ul>

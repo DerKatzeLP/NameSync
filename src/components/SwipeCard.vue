@@ -10,27 +10,27 @@
     <Transition :name="leaving ? 'swipe' : undefined" mode="out-in" @after-leave="reset">
       <AppCard
         v-if="entry"
-        :key="entry.id"
-        :data-dragging="dragging"
         :style="{
           '--swipe-x': `${offset}px`,
           '--swipe-angle': `${Math.max(-12, Math.min(12, offset / 12))}deg`,
         }"
         class="swipe-card relative grid min-h-48 touch-pan-y place-items-center p-6 text-center select-none sm:min-h-60"
+        :key="entry.id"
+        :data-dragging="dragging"
         tone="leaf"
         @pointerdown="start"
       >
         <p
-          aria-live="polite"
           class="text-4xl font-extrabold break-words text-garden-dark sm:text-5xl"
+          aria-live="polite"
         >
           {{ entry.name }}
         </p>
         <span
           v-if="direction"
           :class="direction === 'yes' ? 'bg-garden text-white' : 'bg-berry text-white'"
-          aria-hidden="true"
           class="pointer-events-none absolute top-3 rounded-lg px-2 py-1 text-sm font-semibold"
+          aria-hidden="true"
         >
           {{ t(`app.ratings.${direction}`) }}
         </span>

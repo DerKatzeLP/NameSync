@@ -3,26 +3,26 @@
     class="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-2 px-5 py-4"
   >
     <RouterLink
-      :to="{ name: 'home' }"
       class="inline-flex min-h-11 items-center gap-2 rounded-xl text-lg font-extrabold text-garden"
+      :to="{ name: 'home' }"
     >
       <span
-        aria-hidden="true"
         class="grid size-9 shrink-0 place-items-center rounded-full bg-peach"
+        aria-hidden="true"
       >
         <i class="pi pi-heart leading-none"></i>
       </span>
       NameSync
     </RouterLink>
-    <nav :aria-label="t('app.navigation')" class="flex items-center gap-2 text-sm sm:gap-4">
-      <RouterLink :to="{ name: 'about' }" class="app-link">{{ t('aboutView.title') }}</RouterLink>
+    <nav class="flex items-center gap-2 text-sm sm:gap-4" :aria-label="t('app.navigation')">
+      <RouterLink class="app-link" :to="{ name: 'about' }">{{ t('aboutView.title') }}</RouterLink>
       <AppButton
         v-if="store.ownSelection && !store.isCopy"
+        @click="openSettings"
         :aria-label="t('app.settings')"
         tone="quiet"
-        @click="openSettings"
       >
-        <i aria-hidden="true" class="pi pi-cog text-xl"></i>
+        <i class="pi pi-cog text-xl" aria-hidden="true"></i>
       </AppButton>
     </nav>
   </header>
@@ -44,13 +44,13 @@
     class="sticky bottom-0 z-10 w-full shrink-0 bg-canvas pb-[max(0.5rem,env(safe-area-inset-bottom))]"
   >
     <nav
-      :aria-label="t('legal.navigation')"
       class="mx-auto flex justify-around max-w-2xl flex-wrap gap-x-4 border-t border-line px-5 pt-2 text-sm"
+      :aria-label="t('legal.navigation')"
     >
-      <RouterLink :to="{ name: 'imprint' }" class="app-link">
+      <RouterLink class="app-link" :to="{ name: 'imprint' }">
         {{ t('legal.imprint.title') }}
       </RouterLink>
-      <RouterLink :to="{ name: 'privacy' }" class="app-link">
+      <RouterLink class="app-link" :to="{ name: 'privacy' }">
         {{ t('legal.privacy.title') }}
       </RouterLink>
     </nav>
@@ -58,8 +58,8 @@
 
   <dialog
     ref="settings"
-    aria-labelledby="settings-title"
     class="m-auto w-[min(90%,30rem)] rounded-panel border border-line bg-paper p-5 text-ink shadow-panel backdrop:bg-ink/50"
+    aria-labelledby="settings-title"
     @close="closeSettings"
   >
     <h2 id="settings-title" class="mb-3 text-xl font-semibold">
@@ -75,11 +75,11 @@
       {{ t('app.resetError') }}
     </AppNotice>
     <div class="flex flex-wrap gap-3">
-      <AppButton autofocus @click="settings?.close()">
+      <AppButton @click="settings?.close()" autofocus>
         {{ t('app.cancel') }}
       </AppButton>
       <AppButton v-if="!resetStep" @click="confirmReset">{{ t('app.reset') }}</AppButton>
-      <AppButton v-else :disabled="remaining > 0" tone="danger" @click="removeSelection">
+      <AppButton v-else @click="removeSelection" :disabled="remaining > 0" tone="danger">
         {{ remaining > 0 ? t('app.deleteWait', { seconds: remaining }) : t('app.delete') }}
       </AppButton>
     </div>
