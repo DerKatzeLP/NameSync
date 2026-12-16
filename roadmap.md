@@ -2,21 +2,21 @@
 
 Die Anforderungen stehen im [Produktkonzept](NameSync.md). Diese Roadmap hält den Umsetzungsstand fest.
 
-| Meilenstein                       | Stand                         | Umfang                                                                                                  |
-| --------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------- |
-| 0. Projektbasis                   | ✅ Erledigt                   | Vue, Build, Tests, Build-Infos und Precommit                                                            |
-| 1. Lokale Namensrunde             | ✅ Umgesetzt mit Demo-Katalog | Start, Pflichtfilter, Swipe und Buttons, bearbeitbare Ergebnisliste, Fortsetzen und Reset mit Countdown |
-| 2. Auswahl teilen und vergleichen | ✅ Umgesetzt mit Demo-Katalog | Versionierte Fragmentlinks, getrennte Kopie, Vergleichsfilter und teilbarer Vergleich                   |
-| SPA-Routing                       | ✅ Umgesetzt                  | Vue Router mit Web History, kompatible Fragmentlinks und statischer NGINX-Fallback                      |
-| 3. Offline-PWA                    | ✅ Umgesetzt                  | Manifest, versionierter App-Cache, Offline-Links und kontrollierte Aktualisierung                       |
-| 4. UI-Komponenten und Design      | ✅ Umgesetzt                  | [Namensgarten](docs/design.md): zentrale Tailwind-Tokens, Cards, Buttons, Tiles und Hinweise            |
-| 5. Testabdeckung und Abnahme      | ⬜ Als Nächstes               | Unit-, Komponenten- und Playwright-Tests für die vollständigen MVP-Abläufe                              |
-| 6. Veröffentlichung               | ⬜ Offen                      | Finaler Katalog, Rechtstexte, DNS und NGINX mit HTTPS für `namesync.david-fischer.dev`                  |
+| Meilenstein                       | Stand           | Umfang                                                                                                  |
+| --------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------- |
+| 0. Projektbasis                   | ✅ Erledigt     | Vue, Build, Tests, Build-Infos und Precommit                                                            |
+| 1. Lokale Namensrunde             | ✅ Umgesetzt    | Start, Pflichtfilter, Swipe und Buttons, bearbeitbare Ergebnisliste, Fortsetzen und Reset mit Countdown |
+| 2. Auswahl teilen und vergleichen | ✅ Umgesetzt    | Versionierte Fragmentlinks, getrennte Kopie, Vergleichsfilter und teilbarer Vergleich                   |
+| SPA-Routing                       | ✅ Umgesetzt    | Vue Router mit Web History, kompatible Fragmentlinks und statischer NGINX-Fallback                      |
+| 3. Offline-PWA                    | ✅ Umgesetzt    | Manifest, versionierter App-Cache, Offline-Links und kontrollierte Aktualisierung                       |
+| 4. UI-Komponenten und Design      | ✅ Umgesetzt    | [Namensgarten](docs/design.md): zentrale Tailwind-Tokens, Cards, Buttons, Tiles und Hinweise            |
+| 5. Testabdeckung und Abnahme      | ⬜ Als Nächstes | Unit-, Komponenten- und Playwright-Tests für die vollständigen MVP-Abläufe                              |
+| 6. Veröffentlichung               | ⬜ Offen        | Finaler Katalog, Rechtstexte, DNS und NGINX mit HTTPS für `namesync.david-fischer.dev`                  |
 
 ## 📦 Noch benötigt
 
-- [Männliche Namensdatei](src/catalog/male.json) und [weibliche Namensdatei](src/catalog/female.json) liegen vor.
-  Die Unisex-Liste fehlt; bis zum Katalogwechsel bleibt der Demo-Katalog aktiv.
+- [Männliche Namensdatei](src/catalog/male.json) und [weibliche Namensdatei](src/catalog/female.json) sind aktiv.
+  Unisex ist im MVP per Feature-Flag deaktiviert; die Beispielliste bleibt im Katalog.
 - Impressum und Datenschutzhinweise sind als Entwürfe verlinkt. Für die Veröffentlichung fehlen die freigegebene
   Anschrift, ein erreichbarer Kontakt und die abschließende Prüfung des [Datenschutzentwurfs](docs/datenschutz.md).
 
@@ -32,7 +32,7 @@ Direktrouten, Offline-Einstieg, PWA-Update und Erhalt des lokalen Stands. Dazu T
 Kontraste und enge Mobilansichten prüfen. Abdeckungsziele und eine
 verbindliche Release-Prüfung festlegen.
 
-Die Links verwenden versionierte Bitmasken im URL-Fragment. Die endgültigen Linklängen sind mit dem späteren
-Produktionskatalog zu prüfen; das Demo-Katalogformat ist keine Zusage für dessen Versionskompatibilität.
+Die Links verwenden versionierte Bitmasken im URL-Fragment. `names-1` ersetzt `demo-1` ohne Migration. Vor dem
+Release die Linklängen mit allen drei vollständigen Listen prüfen und die Kompatibilität künftiger Versionen klären.
 
 Arena, Duel und weitere Erweiterungen bleiben im [Post-MVP](NameSync.md#5-post-mvp).

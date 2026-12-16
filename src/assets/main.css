@@ -30,6 +30,10 @@
     @apply bg-canvas text-ink antialiased;
   }
 
+  a {
+    @apply no-underline;
+  }
+
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-focus;
   }
@@ -50,6 +54,6 @@
   }
 
   .app-link {
-    @apply inline-flex min-h-11 items-center font-semibold text-garden underline decoration-garden/50 underline-offset-4 hover:decoration-current;
+    @apply inline-flex min-h-11 items-center font-semibold text-garden hover:text-garden-dark;
   }
 }

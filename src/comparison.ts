@@ -1,3 +1,4 @@
+import { isGenderEnabled } from '@/app.config'
 import { matches, type NameEntry, type Rating, type Selection, voteFor } from '@/selection'
 
 export const groups = ['favorite', 'oneSided', 'conflict', 'rejected', 'bothOpen'] as const
@@ -13,6 +14,7 @@ function group(left: Rating, right: Rating): ComparisonGroup {
 
 export function compareSelections(catalog: NameEntry[], left: Selection, right: Selection) {
   return catalog
+    .filter(({ gender }) => isGenderEnabled(gender))
     .map((entry) => {
       const a = voteFor(entry.id, left)
       const b = voteFor(entry.id, right)

@@ -111,7 +111,7 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import { demoCatalog } from '@/catalog/demo'
+import { catalog } from '@/catalog'
 import { compareSelections, type ComparisonGroup, groups } from '@/comparison'
 import ShareLink from '@/components/ShareLink.vue'
 import AppButton from '@/components/ui/AppButton.vue'
@@ -173,7 +173,7 @@ watch(
 
 const rows = computed(() => {
   if (payload.value?.kind !== 'comparison') return []
-  return compareSelections(demoCatalog, payload.value.left, payload.value.right).filter(
+  return compareSelections(catalog, payload.value.left, payload.value.right).filter(
     (row) =>
       filter.value === 'all' ||
       filter.value === row.group ||

@@ -4,7 +4,7 @@ NameSync ist eine geplante Webapp für Paare auf Vornamensuche. Beide filtern un
 tauschen ihre Auswahlstände per Link und finden im Vergleich gemeinsame Favoriten. Auch das Vergleichsergebnis lässt
 sich als Link teilen.
 
-🚧 **Projektstand:** Namensauswahl, Teilen und Vergleich sind mit einem Demo-Katalog verfügbar, nach dem ersten
+🚧 **Projektstand:** Namensauswahl, Teilen und Vergleich sind mit den importierten Listen verfügbar, nach dem ersten
 vollständigen Laden auch offline.
 Der MVP ist eine deutschsprachige, offlinefähige PWA für Smartphone und Desktop. Die App-Dateien werden statisch
 über NGINX ausgeliefert; Bewertungen
@@ -64,12 +64,13 @@ Deployment `dist/` als vollständigen Stand veröffentlichen.
 
 ## 📚 Namenskatalog und Rechtstexte
 
-Die laufende App liest ihre drei Demo-Listen aus [`src/catalog/demo.ts`](src/catalog/demo.ts).
-Die aus Wiktionary übernommenen Namen liegen in [`male.json`](src/catalog/male.json) (364 männliche Namen) und
-[`female.json`](src/catalog/female.json) (260 weibliche Namen). [Quellen und Lizenz](src/catalog/SOURCES.md) sind
-dokumentiert. Die Listen sind noch nicht in der App aktiv. Beim Katalogwechsel müssen die Positionsdaten für
-bestehende Links erhalten oder unter einer neuen Katalogversion eingeführt werden. Die Unisex-Produktionsliste fehlt
-noch.
+Die App lädt [`male.json`](src/catalog/male.json) (364 männliche Namen) und [`female.json`](src/catalog/female.json)
+(260 weibliche Namen) über [`src/catalog/index.ts`](src/catalog/index.ts). Die Feature-Flags unter
+`appConfig.features.genders` in [`src/app.config.ts`](src/app.config.ts) aktivieren für den MVP `female` und `male`;
+`unisex` ist deaktiviert. Die Unisex-Beispielliste bleibt im Katalog, damit sich durch Umschalten der Flags keine
+Bitpositionen in den Auswahllinks ändern.
+[Quellen und Lizenz](src/catalog/SOURCES.md) sind dokumentiert und in der About-Ansicht verlinkt. Die aktive
+Katalogversion ist `names-1`. Lokal gespeicherte Demo-Stände und Links aus `demo-1` sind nicht kompatibel.
 
 Impressum (`/impressum`) und Datenschutzhinweise (`/datenschutz`) sind im App-Footer als Entwürfe verlinkt.
 Die sichtbaren Texte liegen in [`src/locales/legal.locale.json`](src/locales/legal.locale.json). Die

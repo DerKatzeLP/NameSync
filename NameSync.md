@@ -16,7 +16,8 @@ dort oder vom Startbildschirm aus zugänglich. Der Betreiber liefert die Rechtst
 Für jede **neue Runde** ist der Filterassistent verpflichtend. Beim Fortsetzen einer bestehenden Runde werden die
 gespeicherten Filter wiederhergestellt.
 
-1. **Geschlecht:** Genau eine Kategorie auswählen: männlich, weiblich oder unisex.
+1. **Geschlecht:** Genau eine aktive Kategorie auswählen: im MVP männlich oder weiblich. Unisex ist per Feature-Flag
+   deaktiviert.
 2. **Anfangsbuchstaben:** A–Z, Ä, Ö, Ü und ẞ stehen auch ohne Treffer im Katalog zur Auswahl. Weitere Initialen aus
    dem Katalog werden ergänzt. Buchstaben lassen sich einzeln oder über „Alle“ und „Keiner“ auswählen.
    „Émile“ steht unter É, nicht unter E.

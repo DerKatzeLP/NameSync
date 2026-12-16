@@ -1,5 +1,6 @@
 <template>
   <h1 class="page-title">{{ t(editing ? 'app.editFilters' : 'app.newRound') }}</h1>
+  <p v-if="draft?.gender === 'unisex'" class="text-sm text-muted">{{ t('app.unisexDemo') }}</p>
   <div class="space-y-2">
     <p id="filter-step" class="text-sm font-semibold text-garden">{{ t('app.step', { step }) }}</p>
     <progress
@@ -14,12 +15,12 @@
       <fieldset v-if="step === 1">
         <legend class="mb-2 font-semibold">{{ t('app.gender') }}</legend>
         <div class="flex flex-wrap gap-3">
-          <ChoiceTile v-for="gender in genders" :key="gender">
+          <ChoiceTile v-for="gender in enabledGenders" :key="gender">
             <input
               :checked="draft?.gender === gender"
               name="gender"
               type="radio"
-              @change="draft = makeFilters(demoCatalog, gender)"
+              @change="draft = makeFilters(catalog, gender)"
             />
             {{ t(`app.genders.${gender}`) }}
           </ChoiceTile>
@@ -81,7 +82,8 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { demoCatalog } from '@/catalog/demo'
+import { isGenderEnabled } from '@/app.config'
+import { catalog } from '@/catalog'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppCard from '@/components/ui/AppCard.vue'
 import ChoiceTile from '@/components/ui/ChoiceTile.vue'
@@ -106,11 +108,12 @@ const draft = ref<Filters | undefined>(
   saved ? { ...saved, letters: [...saved.letters], lengths: [...saved.lengths] } : undefined,
 )
 const play = props.copy ? 'copy-play' : 'play'
+const enabledGenders = genders.filter(isGenderEnabled)
 
-const letters = computed(() => (draft.value ? filterLetters(demoCatalog, draft.value.gender) : []))
+const letters = computed(() => (draft.value ? filterLetters(catalog, draft.value.gender) : []))
 const hitCount = computed(() => {
   const filters = draft.value
-  return filters ? demoCatalog.filter((entry) => matches(entry, filters)).length : 0
+  return filters ? catalog.filter((entry) => matches(entry, filters)).length : 0
 })
 
 function advance() {

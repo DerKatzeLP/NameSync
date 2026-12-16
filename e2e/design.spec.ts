@@ -51,7 +51,7 @@ test('behält auf schmalen Displays Fokus, Touch-Flächen und native Auswahl', a
       return { x, y, width, height }
     }),
   )
-  expect(tiles).toHaveLength(30)
+  expect(tiles.length).toBeGreaterThanOrEqual(30)
   expect(tiles.every(({ width, height }) => width === 44 && height === 44)).toBe(true)
   const columnPositions = [...new Set(tiles.map(({ x }) => x))]
   const rowPositions = [...new Set(tiles.map(({ y }) => y))]

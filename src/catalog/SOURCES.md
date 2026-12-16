@@ -16,5 +16,5 @@ den [Wiktionary-Mitwirkenden](https://de.wiktionary.org/w/index.php?title=Verzei
 ebenfalls unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Die Listeneinträge der
 Buchstabenabschnitte wurden von HTML befreit, nach Unicode NFC normalisiert und als JSON gespeichert.
 
-Die App verwendet bis zum Katalogwechsel [`demo.ts`](demo.ts). Bei der späteren Auslieferung der beiden JSON-Listen
-müssen die Quellen- und Lizenzangaben auch im ausgelieferten Produkt erreichbar sein.
+Beide Listen werden über [`index.ts`](index.ts) geladen. Die Quellen und die Lizenz sind in der App unter
+„Über NameSync“ verlinkt. Unisex ist im MVP deaktiviert; `index.ts` enthält dafür weiterhin eine Beispielliste.

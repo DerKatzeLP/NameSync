@@ -31,7 +31,6 @@
 
   <main class="mx-auto w-full max-w-2xl flex-1 space-y-5 px-5 pb-10 pt-4">
     <template v-if="route.name !== 'about' && !route.meta.legal">
-      <AppNotice tone="warning">{{ t('app.demo') }}</AppNotice>
       <AppNotice v-if="store.storageError" role="alert" tone="error">
         {{ t(`app.${store.storageError}`) }}
       </AppNotice>
@@ -48,10 +47,10 @@
       :aria-label="t('legal.navigation')"
       class="mx-auto flex justify-around max-w-2xl flex-wrap gap-x-4 border-t border-line px-5 pt-2 text-sm"
     >
-      <RouterLink :to="{ name: 'imprint' }" class="app-link no-underline hover:text-garden-dark">
+      <RouterLink :to="{ name: 'imprint' }" class="app-link">
         {{ t('legal.imprint.title') }}
       </RouterLink>
-      <RouterLink :to="{ name: 'privacy' }" class="app-link no-underline hover:text-garden-dark">
+      <RouterLink :to="{ name: 'privacy' }" class="app-link">
         {{ t('legal.privacy.title') }}
       </RouterLink>
     </nav>

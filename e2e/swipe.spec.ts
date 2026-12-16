@@ -6,7 +6,7 @@ test('zeigt die Wischrichtung und speichert nur eine ausreichend weite Geste', a
   await page.getByRole('radio', { name: 'Männlich' }).check()
   await page.getByRole('button', { name: 'Weiter' }).click()
   await page.getByRole('button', { name: 'Keiner' }).click()
-  await page.getByRole('checkbox', { name: 'É', exact: true }).check()
+  await page.getByRole('checkbox', { name: 'Y', exact: true }).check()
   await page.getByRole('button', { name: 'Weiter' }).click()
   await page.getByRole('button', { name: 'Runde starten' }).click()
 

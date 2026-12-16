@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { appConfig } from '@/app.config'
-import { demoCatalog } from '@/catalog/demo'
+import { appConfig, isGenderEnabled } from '@/app.config'
+import { catalog } from '@/catalog'
 import {
   filterLetters,
   type Filters,
@@ -35,7 +35,8 @@ export function decodeSavedSelection(raw: string): Selection {
   if (!gender || !hyphen || !Array.isArray(filters.letters) || !Array.isArray(filters.lengths)) {
     throw new Error('Invalid filters')
   }
-  const validLetters = filterLetters(demoCatalog, gender)
+  if (!isGenderEnabled(gender)) throw new Error('Disabled gender')
+  const validLetters = filterLetters(catalog, gender)
   const letters = filters.letters.map((letter: unknown) => findChoice(validLetters, letter))
   const selectedLengths = filters.lengths.map((length: unknown) => findChoice(lengths, length))
   const hasValue = <T>(value: T | undefined): value is T => value !== undefined
@@ -48,7 +49,7 @@ export function decodeSavedSelection(raw: string): Selection {
     throw new Error('Invalid filter values')
   }
   const validatedVotes: Selection['votes'] = {}
-  const ids = new Set(demoCatalog.map(({ id }) => id))
+  const ids = new Set(catalog.map(({ id }) => id))
   for (const [id, vote] of Object.entries(votes)) {
     if (!ids.has(id) || (vote !== 'yes' && vote !== 'no')) throw new Error('Invalid vote')
     validatedVotes[id] = vote
@@ -66,7 +67,7 @@ export const useSelectionStore = defineStore('selection', () => {
   const storageError = ref<'restoreError' | 'saveError' | 'resetError' | null>(null)
   const queue = ref<string[]>([])
   const filtered = computed(() =>
-    selection.value ? demoCatalog.filter((entry) => matches(entry, selection.value!.filters)) : [],
+    selection.value ? catalog.filter((entry) => matches(entry, selection.value!.filters)) : [],
   )
   const openCount = computed(() => filtered.value.filter(({ id }) => rating(id) === 'open').length)
   const current = computed(() => {
@@ -113,6 +114,7 @@ export const useSelectionStore = defineStore('selection', () => {
   }
 
   function openCopy(source: Selection) {
+    if (!isGenderEnabled(source.filters.gender)) throw new Error('Disabled gender')
     selection.value = {
       filters: {
         ...source.filters,
@@ -133,6 +135,7 @@ export const useSelectionStore = defineStore('selection', () => {
   }
 
   function configure(filters: Filters, keepVotes: boolean) {
+    if (!isGenderEnabled(filters.gender)) throw new Error('Disabled gender')
     selection.value = {
       filters: { ...filters, letters: [...filters.letters], lengths: [...filters.lengths] },
       votes: keepVotes ? (selection.value?.votes ?? {}) : {},

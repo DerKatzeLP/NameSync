@@ -8,6 +8,7 @@
       "copy": "Link kopieren",
       "copyManually": "Automatisches Kopieren nicht möglich. Kopiere den markierten Link manuell.",
       "copyNotice": "Änderungen in dieser Kopie werden nicht im eigenen Stand gespeichert. Teile den neuen Link, um sie zu behalten.",
+      "disabledGenderLink": "Dieser Link enthält eine Namenskategorie, die derzeit nicht verfügbar ist.",
       "editCopy": "Getrennte Kopie bearbeiten",
       "filter": "Vergleich filtern",
       "first": "Person 1",

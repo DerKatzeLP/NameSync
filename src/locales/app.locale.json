@@ -7,7 +7,6 @@
       "cancel": "Abbrechen",
       "delete": "Löschen",
       "deleteWait": "Löschen ({seconds} s)",
-      "demo": "Demo-Katalog: Die vollständigen Namenslisten folgen.",
       "editFilters": "Filter ändern",
       "gender": "Geschlecht",
       "genders": {
@@ -57,7 +56,8 @@
       "startRound": "Runde starten",
       "status": "Bewertung",
       "step": "Schritt {step} von 3",
-      "title": "Gemeinsam einen Vornamen finden"
+      "title": "Gemeinsam einen Vornamen finden",
+      "unisexDemo": "Für Unisex ist vorerst eine kleine Beispielliste verfügbar."
     }
   }
 }

@@ -1,7 +1,6 @@
-import { appConfig } from '@/app.config'
-import { demoCatalog } from '@/catalog/demo'
+import { appConfig, isGenderEnabled } from '@/app.config'
+import { catalog } from '@/catalog'
 import {
-  availableLetters,
   filterLetters,
   genders,
   hyphenOptions,
@@ -17,7 +16,7 @@ export type LinkPayload =
 export const linkPaths = { selection: '/link', comparison: '/vergleich' } as const
 
 export class SelectionLinkError extends Error {
-  constructor(readonly reason: 'invalidLink' | 'unsupportedLink') {
+  constructor(readonly reason: 'invalidLink' | 'unsupportedLink' | 'disabledGenderLink') {
     super(reason)
   }
 }
@@ -25,16 +24,15 @@ export class SelectionLinkError extends Error {
 const prefix = '#ns='
 const formatVersion = '2'
 // The roster and its order are part of the catalog version, not the UI sort order.
-const ids = demoCatalog.map(({ id }) => id).sort()
-function makeLayout(initials: typeof filterLetters) {
-  const display = genders.map((gender) => initials(demoCatalog, gender))
+const ids = catalog.map(({ id }) => id).sort()
+function makeLayout() {
+  const display = genders.map((gender) => filterLetters(catalog, gender))
   const wire = display.map((letters) => [...letters].sort())
   const byteLength =
     1 + Math.ceil((Math.max(...wire.map((letters) => letters.length)) + 2 * ids.length) / 8)
   return { display, wire, byteLength }
 }
-const legacyLayout = makeLayout(availableLetters)
-const currentLayout = makeLayout(filterLetters)
+const currentLayout = makeLayout()
 
 function invalid(): never {
   throw new SelectionLinkError('invalidLink')
@@ -90,7 +88,7 @@ function decode(encoded: string, layout: typeof currentLayout): Selection {
     lengths: lengths.filter((_, index) => header & (1 << (index + 4))),
   }
   // A selection can only be created from a nonempty filtered pool.
-  if (!demoCatalog.some((entry) => matches(entry, filters))) invalid()
+  if (!catalog.some((entry) => matches(entry, filters))) invalid()
   const votes: Selection['votes'] = {}
   ids.forEach((id, index) => {
     const bit = letters.length + index * 2
@@ -102,6 +100,7 @@ function decode(encoded: string, layout: typeof currentLayout): Selection {
   const result = { filters, votes }
   // Reject reserved bits and noncanonical Base64 padding bits.
   if (encode(result, layout) !== encoded) invalid()
+  if (!isGenderEnabled(gender)) throw new SelectionLinkError('disabledGenderLink')
   return result
 }
 
@@ -126,16 +125,15 @@ export function readSelectionLink(input: string): LinkPayload {
     }
   }
   if (!fragment.startsWith(prefix)) invalid()
-  const [version, catalog, left, right, ...rest] = fragment.slice(prefix.length).split('.')
-  if (!version || !catalog || !left || rest.length) invalid()
-  if ((version !== '1' && version !== formatVersion) || catalog !== appConfig.catalogVersion) {
+  const [version, catalogVersion, left, right, ...rest] = fragment.slice(prefix.length).split('.')
+  if (!version || !catalogVersion || !left || rest.length) invalid()
+  if (version !== formatVersion || catalogVersion !== appConfig.catalogVersion) {
     throw new SelectionLinkError('unsupportedLink')
   }
-  const layout = version === '1' ? legacyLayout : currentLayout
-  const selection = decode(left, layout)
+  const selection = decode(left, currentLayout)
   return right === undefined
     ? { kind: 'selection', selection }
-    : { kind: 'comparison', left: selection, right: decode(right, layout) }
+    : { kind: 'comparison', left: selection, right: decode(right, currentLayout) }
 }
 
 export function makeSelectionUrl(payload: LinkPayload) {

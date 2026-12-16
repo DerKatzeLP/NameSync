@@ -26,6 +26,27 @@
         </div>
       </dl>
     </AppCard>
+    <AppCard as="section" class="mt-5 space-y-2 p-5 wrap-anywhere">
+      <h2 class="text-xl font-semibold">{{ t('aboutView.catalogTitle') }}</h2>
+      <p>{{ t('aboutView.catalogCredit') }}</p>
+      <ul>
+        <li>
+          <a class="app-link" href="https://de.wiktionary.org/wiki/Spezial:Permanentlink/9853581">
+            {{ t('aboutView.femaleSource') }}
+          </a>
+        </li>
+        <li>
+          <a class="app-link" href="https://de.wiktionary.org/wiki/Spezial:Permanentlink/10775947">
+            {{ t('aboutView.maleSource') }}
+          </a>
+        </li>
+        <li>
+          <a class="app-link" href="https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+            >CC BY-SA 4.0</a
+          >
+        </li>
+      </ul>
+    </AppCard>
   </AppCard>
 </template>
 

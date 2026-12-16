@@ -18,7 +18,7 @@ test('setzt eine Runde offline fort und öffnet Auswahl und Vergleich auf direkt
     await page.getByRole('radio', { name: 'Männlich' }).check()
     await page.getByRole('button', { name: 'Weiter' }).click()
     await page.getByRole('button', { name: 'Keiner' }).click()
-    await page.getByRole('checkbox', { name: 'É', exact: true }).check()
+    await page.getByRole('checkbox', { name: 'Y', exact: true }).check()
     await page.getByRole('button', { name: 'Weiter' }).click()
     await page.getByRole('button', { name: 'Runde starten' }).click()
     await page.getByRole('button', { name: 'Mag ich', exact: true }).click()

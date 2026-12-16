@@ -35,8 +35,8 @@ Verwende ihre semantischen Klassen (z. B. `bg-canvas`, `text-ink`) statt eigener
 - Eingaben, Links und Überschriften nutzen `app-field`, `app-link` und `page-title`. Karten bleiben auf schmalen
   Displays einspaltig; Aktionen dürfen umbrechen. Bewertung ist auch ohne Wischgeste möglich.
 - Der Footer mit den Rechtshinweisen bleibt am unteren Bildschirmrand sichtbar. Lange Ansichten scrollen
-  weiterhin, und der Footer behält am Seitenende seinen Platz im Layout. Seine Links bleiben ohne Unterstreichung
-  und behalten den sichtbaren Tastaturfokus.
+  weiterhin, und der Footer behält am Seitenende seinen Platz im Layout.
+- Links sind appweit ohne Unterstreichung. Der sichtbare Tastaturfokus bleibt erhalten.
 - Die Schrift bleibt lokal (Systemschrift), Bedienelemente sind mindestens 44 px hoch und Tastaturfokus bleibt
   sichtbar. Auswahlzustände haben Beschriftungen bzw. native Zustände; Farbe ist nicht der einzige Hinweis.
   Optionale Farbtransitionen respektieren `prefers-reduced-motion`.
