@@ -15,6 +15,8 @@
     </nav>
   </header>
 
+  <PwaStatus />
+
   <main class="mx-auto max-w-2xl space-y-5 px-5 pb-10 pt-4">
     <template v-if="route.name !== 'about'">
       <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-950">{{ t('app.demo') }}</p>
@@ -67,6 +69,7 @@ import { ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { appConfig } from '@/app.config'
+import PwaStatus from '@/components/PwaStatus.vue'
 import { useSelectionStore } from '@/stores/selection'
 
 const { t } = useI18n()

@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "NameSync",
+  "short_name": "NameSync",
+  "description": "Gemeinsam einen Vornamen finden",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#065f46",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "namesync-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

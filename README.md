@@ -4,7 +4,8 @@ NameSync ist eine geplante Webapp für Paare auf Vornamensuche. Beide filtern un
 tauschen ihre Auswahlstände per Link und finden im Vergleich gemeinsame Favoriten. Auch das Vergleichsergebnis lässt
 sich als Link teilen.
 
-🚧 **Projektstand:** Namensauswahl, Teilen und Vergleich sind mit einem Demo-Katalog verfügbar. Die Offline-PWA folgt.
+🚧 **Projektstand:** Namensauswahl, Teilen und Vergleich sind mit einem Demo-Katalog verfügbar, nach dem ersten
+vollständigen Laden auch offline.
 Der MVP ist eine deutschsprachige, offlinefähige PWA für Smartphone und Desktop. Die App-Dateien werden statisch
 über NGINX ausgeliefert; Bewertungen
 und Vergleiche bleiben auf dem Gerät – ohne Konto, Backend, externe Dienste oder Tracking.
@@ -49,6 +50,13 @@ location / {
 Damit funktionieren auch direkte Aufrufe und Neuladen auf `/ueber`, `/ergebnisse`, `/link` und `/vergleich`.
 Kein Proxy oder Anwendungsserver ist nötig. Die Auswahldaten stehen weiterhin im `#ns=…`-Fragment und erreichen NGINX
 nicht.
+
+Für die Offline-PWA braucht der Produktivauftritt HTTPS; lokal genügt `localhost`. Der Service Worker ist nur
+im Produktionsbuild aktiv: `npm run build` und danach `npm run preview`. Nach dem ersten vollständigen Laden bleiben
+App und Katalog für Offline-Aufrufe im Browser verfügbar. Aktualisierungen lassen sich über „Aktualisieren und neu
+laden“
+aktivieren; der lokale Auswahlstand bleibt erhalten. `sw.js` nicht mit `immutable` ausliefern und bei einem
+Deployment `dist/` als vollständigen Stand veröffentlichen.
 
 ## 🌍 Übersetzungen
 

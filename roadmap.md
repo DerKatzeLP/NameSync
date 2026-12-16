@@ -8,7 +8,7 @@ Die Anforderungen stehen im [Produktkonzept](NameSync.md). Diese Roadmap hält d
 | 1. Lokale Namensrunde             | ✅ Umgesetzt mit Demo-Katalog | Start, Pflichtfilter, Swipe und Buttons, bearbeitbare Ergebnisliste, Fortsetzen und Reset mit Countdown |
 | 2. Auswahl teilen und vergleichen | ✅ Umgesetzt mit Demo-Katalog | Versionierte Fragmentlinks, getrennte Kopie, Vergleichsfilter und teilbarer Vergleich                   |
 | SPA-Routing                       | ✅ Umgesetzt                  | Vue Router mit Web History, kompatible Fragmentlinks und statischer NGINX-Fallback                      |
-| 3. Offline-PWA                    | ⬜ Offen                      | Manifest, Service Worker, vollständiger Offline-Ablauf und Aktualisierung                               |
+| 3. Offline-PWA                    | ✅ Umgesetzt                  | Manifest, versionierter App-Cache, Offline-Links und kontrollierte Aktualisierung                       |
 | 4. Veröffentlichung               | ⬜ Offen                      | Finaler Katalog, Rechtstexte, NGINX und MVP-Abnahme                                                     |
 
 ## 📦 Noch benötigt
@@ -19,8 +19,7 @@ Die Anforderungen stehen im [Produktkonzept](NameSync.md). Diese Roadmap hält d
 
 ## 🛠️ Nächster Umsetzungsschritt
 
-Die App und den Katalog per Service Worker offline bereitstellen. Danach prüfen, ob Auswahl- und Vergleichslinks
-auch ohne Netz auf einem Gerät funktionieren, das NameSync zuvor geladen hat.
+Den finalen Namenskatalog und die Rechtstexte einbinden und die Veröffentlichung auf dem NGINX-Server vorbereiten.
 
 Die Links verwenden versionierte Bitmasken im URL-Fragment. Die endgültigen Linklängen sind mit dem späteren
 Produktionskatalog zu prüfen; das Demo-Katalogformat ist keine Zusage für dessen Versionskompatibilität.

@@ -5,7 +5,7 @@
       "date": "Stand (Berliner Zeit)",
       "description": "Findet gemeinsam einen Vornamen, der euch beiden gefällt.",
       "invalidDate": "Ungültiges Build-Datum",
-      "status": "Namensauswahl, Teilen und Vergleich sind mit einem Demo-Katalog verfügbar. Der Offline-Modus folgt.",
+      "status": "Namensauswahl, Teilen und Vergleich sind mit einem Demo-Katalog verfügbar. Nach dem ersten vollständigen Laden funktioniert NameSync auch offline.",
       "title": "Über NameSync",
       "unavailable": "Nicht angegeben",
       "version": "Version"

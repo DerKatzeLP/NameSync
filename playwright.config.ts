@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const baseURL = 'http://127.0.0.1:5173'
+const baseURL = 'http://127.0.0.1:4175'
 
 export default defineConfig({
   testDir: './e2e',
@@ -17,7 +17,7 @@ export default defineConfig({
     { name: 'mobile-chromium', use: devices['Pixel 5'] },
   ],
   webServer: {
-    command: 'npm run dev -- --host 127.0.0.1 --strictPort',
+    command: 'npm run build-only && npm run preview -- --host 127.0.0.1 --port 4175 --strictPort',
     url: baseURL,
     env: { VITE_DATE: '2026-01-15T12:30:45Z', VITE_VERSION: '0.0.0-e2e' },
   },
