@@ -1,6 +1,6 @@
 <template>
   <section :aria-label="t('round.arena')" class="space-y-4">
-    <p>{{ t('round.arenaInstructions') }}</p>
+    <p class="italic">{{ t('round.arenaInstructions') }}</p>
     <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
       <AppCard
         v-for="{ id, name } in entries"
@@ -10,7 +10,7 @@
         as="section"
         class="flex flex-col gap-2 p-2 sm:p-3"
       >
-        <h2 class="text-center font-semibold wrap-anywhere">{{ name }}</h2>
+        <h2 class="text-center text-base font-semibold wrap-anywhere">{{ name }}</h2>
         <div v-if="!draft[id]" class="grid grid-cols-2 gap-1">
           <AppButton tone="yes" @click="draft[id] = 'yes'">{{ t('round.yes') }}</AppButton>
           <AppButton tone="no" @click="draft[id] = 'no'">{{ t('round.no') }}</AppButton>

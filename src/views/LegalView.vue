@@ -1,6 +1,6 @@
 <template>
-  <AppCard class="space-y-5 p-5 wrap-anywhere sm:p-8" as="article">
-    <h1 class="page-title">{{ t(`legal.${page}.title`) }}</h1>
+  <AppCard as="article" class="space-y-5 p-5 wrap-anywhere sm:p-8">
+    <h2 class="page-title">{{ t(`legal.${page}.title`) }}</h2>
     <AppNotice tone="warning">{{ t('legal.draft') }}</AppNotice>
 
     <section class="space-y-2">
@@ -12,7 +12,7 @@
     </section>
 
     <template v-if="page === 'privacy'">
-      <section v-for="topic in topics" class="space-y-2" :key="topic">
+      <section v-for="topic in topics" :key="topic" class="space-y-2">
         <h2 class="text-xl font-semibold">{{ t(`legal.privacy.${topic}`) }}</h2>
         <p>{{ t(`legal.privacy.${topic}Text`) }}</p>
         <p v-if="topic === 'rights'">

@@ -1,9 +1,9 @@
 <template>
-  <AppCard class="space-y-4 p-5 sm:p-8" as="section" tone="peach">
+  <AppCard as="section" class="space-y-4 p-5 sm:p-8" tone="peach">
     <span class="inline-grid size-12 place-items-center rounded-full bg-paper text-garden">
-      <i class="pi pi-heart text-xl" aria-hidden="true"></i>
+      <i aria-hidden="true" class="pi pi-heart text-xl"></i>
     </span>
-    <h1 class="page-title">{{ t('app.title') }}</h1>
+    <h2 class="page-title">{{ t('app.title') }}</h2>
     <p class="max-w-prose text-lg">{{ t('app.intro') }}</p>
     <div class="flex flex-wrap gap-3">
       <AppButton v-if="store.ownSelection" :to="{ name: 'play' }" tone="primary">{{

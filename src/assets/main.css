@@ -30,6 +30,27 @@
     @apply bg-canvas text-ink antialiased;
   }
 
+  h1 {
+    @apply text-3xl sm:text-4xl;
+  }
+
+  h2 {
+    @apply text-2xl sm:text-3xl;
+  }
+
+  h3 {
+    @apply text-xl;
+  }
+
+  h4 {
+    @apply text-lg;
+  }
+
+  h5,
+  h6 {
+    @apply text-base;
+  }
+
   a {
     @apply no-underline;
   }
@@ -46,7 +67,7 @@
 
 @layer components {
   .page-title {
-    @apply text-3xl leading-tight font-extrabold tracking-tight text-ink sm:text-4xl;
+    @apply leading-tight font-extrabold tracking-tight text-ink sm:text-4xl mb-2! text-center;
   }
 
   .app-field {

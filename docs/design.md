@@ -10,7 +10,7 @@ Die gemeinsamen Tailwind-v4-Tokens stehen in [`src/assets/main.css`](../src/asse
 Verwende ihre semantischen Klassen (z. B. `bg-canvas`, `text-ink`) statt eigener Farbwerte in den Views.
 
 | Rolle                                                   | Tailwind-Token                   | Farbe                             |
-|---------------------------------------------------------|----------------------------------|-----------------------------------|
+| ------------------------------------------------------- | -------------------------------- | --------------------------------- |
 | Creme, App-Hintergrund                                  | `canvas`                         | `#FFF8EC`                         |
 | Papier, neutrale Karten und Eingaben                    | `paper`                          | `#FFFEFA`                         |
 | Haupttext / Begleittext                                 | `ink` / `muted`                  | `#252E29` / `#526057`             |
@@ -34,10 +34,15 @@ Verwende ihre semantischen Klassen (z. B. `bg-canvas`, `text-ink`) statt eigener
   verfügbarer Breite passt das Raster die Spaltenzahl an, nicht die Kachelgröße.
 - Eingaben, Links und Überschriften nutzen `app-field`, `app-link` und `page-title`. Karten bleiben auf schmalen
   Displays einspaltig; Aktionen dürfen umbrechen. Bewertung ist auch ohne Wischgeste möglich.
+- Die Schriftgrößen für `h1` bis `h6` stehen zentral in `main.css`: mobil `text-3xl`, `text-2xl`, `text-xl`, `text-lg`
+  und für `h5`/`h6` `text-base`. Ab `sm` wachsen `h1` und `h2` um eine Stufe. `page-title` behält seine eigene
+  Größe; kompakte Überschriften wie die Namen in der Arena können die Basisgröße gezielt überschreiben.
 - Der Footer mit den Rechtshinweisen bleibt am unteren Bildschirmrand sichtbar. Lange Ansichten scrollen
   weiterhin, und der Footer behält am Seitenende seinen Platz im Layout.
 - Links sind appweit ohne Unterstreichung. Der sichtbare Tastaturfokus bleibt erhalten.
-- Die App verwendet Systemschriften. Buttons, Auswahlkacheln und Eingabefelder haben mindestens 44 px Höhe.
+- Die App verwendet Systemschriften. Buttons, Auswahlkacheln und Eingabefelder sind für Touch mindestens 44 px hoch.
+  `AppButton` mit `size="small"` verwendet kleinere Schrift und weniger Innenabstand. Bei einem präzisen Zeiger
+  wie einer Maus kann die Variante 32 px hoch sein.
   Auswahlzustände haben Beschriftungen bzw. native Zustände; Farbe ist nicht der einzige Hinweis.
   Optionale Farbtransitionen respektieren `prefers-reduced-motion`.
 

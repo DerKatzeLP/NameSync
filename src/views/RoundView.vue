@@ -1,34 +1,34 @@
 <template>
   <AppNotice v-if="copy">{{ t('links.copyNotice') }}</AppNotice>
-  <div class="flex flex-wrap gap-3">
-    <AppButton :to="{ name: nextRoute }">
+  <div class="flex flex-wrap gap-3 items-center justify-center mb-4">
+    <AppButton :to="{ name: nextRoute }" size="small">
       {{ t(mode === 'play' ? 'app.results' : 'app.resume') }}
     </AppButton>
-    <AppButton :to="{ name: copy ? 'copy-filters' : 'edit-filters' }">{{
+    <AppButton :to="{ name: copy ? 'copy-filters' : 'edit-filters' }" size="small">{{
       t('app.editFilters')
     }}</AppButton>
+    <p>
+      {{
+        t('app.progress', { rated: store.filtered.length - store.openCount, open: store.openCount })
+      }}
+    </p>
   </div>
-  <p>
-    {{
-      t('app.progress', { rated: store.filtered.length - store.openCount, open: store.openCount })
-    }}
-  </p>
 
   <template v-if="mode === 'play'">
-    <h1 class="page-title">{{ t('app.playTitle') }}</h1>
-    <p v-if="round" aria-live="polite" class="text-sm font-semibold text-garden">
+    <h2 class="page-title">{{ t('app.playTitle') }}</h2>
+    <p v-if="round" aria-live="polite" class="text-sm font-semibold text-garden mb-4! text-center">
       {{ t(`round.${round.mode}`) }}
     </p>
-    <SwipeCard :entry="swipeEntry" @vote="rateSwipe" />
+    <SwipeCard v-if="round?.mode === 'swipe'" :entry="swipeEntry" @vote="rateSwipe" />
     <ArenaRound
       v-if="round?.mode === 'arena'"
-      :key="roundId"
+      :key="`arena-${roundId}`"
       :entries="round.entries"
       @confirm="complete"
     />
     <DuelRound
       v-else-if="round?.mode === 'duel'"
-      :key="roundId"
+      :key="`duel-${roundId}`"
       :entries="round.entries"
       @confirm="complete"
     />
@@ -46,7 +46,7 @@
   </template>
 
   <template v-else>
-    <h1 class="page-title">{{ t('app.results') }}</h1>
+    <h2 class="page-title">{{ t('app.results') }}</h2>
     <ShareLink
       v-if="store.selection"
       :label="t('links.selectionUrl')"

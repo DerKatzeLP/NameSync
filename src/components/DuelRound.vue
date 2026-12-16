@@ -1,6 +1,6 @@
 <template>
   <section :aria-label="t('round.duel')" class="space-y-4">
-    <p>{{ t('round.duelInstructions') }}</p>
+    <p class="italic">{{ t('round.duelInstructions') }}</p>
     <div class="grid grid-cols-2 gap-2">
       <AppButton
         v-for="{ id, name } in entries"
