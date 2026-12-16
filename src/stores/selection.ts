@@ -61,6 +61,8 @@ export function decodeSavedSelection(raw: string): Selection {
 
 export const useSelectionStore = defineStore('selection', () => {
   const selection = ref<Selection | null>(null)
+  const ownSelection = ref<Selection | null>(null)
+  const isCopy = ref(false)
   const storageError = ref<'restoreError' | 'saveError' | 'resetError' | null>(null)
   const queue = ref<string[]>([])
   const filtered = computed(() =>
@@ -84,7 +86,8 @@ export const useSelectionStore = defineStore('selection', () => {
     try {
       const raw = localStorage.getItem(appConfig.storageKey)
       if (raw !== null) {
-        selection.value = decodeSavedSelection(raw)
+        ownSelection.value = decodeSavedSelection(raw)
+        selection.value = ownSelection.value
         prepareQueue()
       }
     } catch {
@@ -93,6 +96,8 @@ export const useSelectionStore = defineStore('selection', () => {
   }
 
   function save() {
+    if (isCopy.value) return
+    ownSelection.value = selection.value
     try {
       localStorage.setItem(
         appConfig.storageKey,
@@ -105,6 +110,26 @@ export const useSelectionStore = defineStore('selection', () => {
     } catch {
       storageError.value = 'saveError'
     }
+  }
+
+  function openCopy(source: Selection) {
+    selection.value = {
+      filters: {
+        ...source.filters,
+        letters: [...source.filters.letters],
+        lengths: [...source.filters.lengths],
+      },
+      votes: { ...source.votes },
+    }
+    isCopy.value = true
+    prepareQueue()
+  }
+
+  function closeCopy() {
+    if (!isCopy.value) return
+    isCopy.value = false
+    selection.value = ownSelection.value
+    prepareQueue()
   }
 
   function configure(filters: Filters, keepVotes: boolean) {
@@ -124,6 +149,7 @@ export const useSelectionStore = defineStore('selection', () => {
   }
 
   function reset() {
+    if (isCopy.value) return false
     try {
       localStorage.removeItem(appConfig.storageKey)
     } catch {
@@ -131,6 +157,7 @@ export const useSelectionStore = defineStore('selection', () => {
       return false
     }
     selection.value = null
+    ownSelection.value = null
     queue.value = []
     storageError.value = null
     return true
@@ -138,6 +165,8 @@ export const useSelectionStore = defineStore('selection', () => {
 
   return {
     selection,
+    ownSelection,
+    isCopy,
     storageError,
     filtered,
     openCount,
@@ -145,6 +174,8 @@ export const useSelectionStore = defineStore('selection', () => {
     rating,
     restore,
     configure,
+    openCopy,
+    closeCopy,
     rate,
     reset,
   }

@@ -1,11 +1,15 @@
 <template>
   <header class="mx-auto flex max-w-2xl items-center justify-between gap-3 px-5 py-4">
-    <button class="text-lg font-bold text-emerald-800" @click="screen = 'home'">
+    <button class="text-lg font-bold text-emerald-800" @click="goHome">
       <i aria-hidden="true" class="pi pi-heart mr-1"></i> NameSync
     </button>
     <nav :aria-label="t('app.navigation')" class="flex items-center gap-4">
       <button class="underline" @click="screen = 'about'">{{ t('aboutView.title') }}</button>
-      <button v-if="store.selection" :aria-label="t('app.settings')" @click="openSettings">
+      <button
+        v-if="store.ownSelection && !store.isCopy"
+        :aria-label="t('app.settings')"
+        @click="openSettings"
+      >
         <i aria-hidden="true" class="pi pi-cog text-xl"></i>
       </button>
     </nav>
@@ -26,8 +30,20 @@
           {{ t('app.resume') }}
         </button>
         <button class="action" @click="openWizard(false)">{{ t('app.newRound') }}</button>
+        <button class="action" @click="screen = 'import'">{{ t('links.open') }}</button>
+        <button class="action" @click="screen = 'compare'">{{ t('links.compare') }}</button>
       </div>
     </template>
+
+    <LinkView
+      v-else-if="screen === 'import' || screen === 'compare'"
+      :mode="screen"
+      :payload="linkPayload"
+      :initial-error="linkError"
+      :own="store.ownSelection"
+      @opened="showLink"
+      @edit="editCopy"
+    />
 
     <template v-else-if="screen === 'wizard'">
       <h1>{{ t(editing ? 'app.editFilters' : 'app.newRound') }}</h1>
@@ -99,6 +115,7 @@
     </template>
 
     <template v-else>
+      <p v-if="store.isCopy" class="rounded-lg bg-sky-50 p-3">{{ t('links.copyNotice') }}</p>
       <div class="flex flex-wrap gap-3">
         <button class="action" @click="screen = screen === 'play' ? 'results' : 'play'">
           {{ t(screen === 'play' ? 'app.results' : 'app.resume') }}
@@ -140,6 +157,11 @@
 
       <template v-else>
         <h1>{{ t('app.results') }}</h1>
+        <ShareLink
+          v-if="store.selection"
+          :label="t('links.selectionUrl')"
+          :url="makeSelectionUrl({ kind: 'selection', selection: store.selection })"
+        />
         <div class="flex flex-wrap gap-3">
           <label>
             {{ t('app.search') }}
@@ -220,11 +242,12 @@
 </template>
 
 <script lang="ts" setup>
-import { useIntervalFn } from '@vueuse/core'
+import { useEventListener, useIntervalFn } from '@vueuse/core'
 import { computed, ref, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { appConfig } from '@/app.config'
 import { demoCatalog } from '@/catalog/demo'
+import ShareLink from '@/components/ShareLink.vue'
 import {
   availableLetters,
   type Filters,
@@ -235,15 +258,25 @@ import {
   matches,
   type Rating,
   ratings,
+  type Selection,
 } from '@/selection'
+import {
+  type LinkPayload,
+  makeSelectionUrl,
+  readSelectionLink,
+  SelectionLinkError,
+} from '@/selectionLink'
 import { useSelectionStore } from '@/stores/selection'
 import AboutView from '@/views/AboutView.vue'
+import LinkView from '@/views/LinkView.vue'
 
 const { t } = useI18n()
 const store = useSelectionStore()
 store.restore()
 
-const screen = ref<'home' | 'wizard' | 'play' | 'results' | 'about'>('home')
+const screen = ref<'home' | 'wizard' | 'play' | 'results' | 'about' | 'import' | 'compare'>('home')
+const linkPayload = ref<LinkPayload>()
+const linkError = ref<SelectionLinkError['reason']>()
 const step = ref(1)
 const editing = ref(false)
 const draft = ref<Filters>()
@@ -281,6 +314,49 @@ const timer = useIntervalFn(
   100,
   { immediate: false },
 )
+
+function goHome() {
+  store.closeCopy()
+  linkPayload.value = undefined
+  linkError.value = undefined
+  if (location.hash.startsWith('#ns=')) {
+    history.replaceState(history.state, '', `${location.pathname}${location.search}`)
+  }
+  screen.value = 'home'
+}
+
+function showLink(payload: LinkPayload) {
+  store.closeCopy()
+  linkError.value = undefined
+  linkPayload.value = payload
+  screen.value = payload.kind === 'comparison' ? 'compare' : 'import'
+}
+
+function openFragment() {
+  if (!location.hash.startsWith('#ns=')) return
+  try {
+    showLink(readSelectionLink(location.hash))
+  } catch (cause) {
+    if (!(cause instanceof SelectionLinkError)) throw cause
+    store.closeCopy()
+    linkPayload.value = undefined
+    linkError.value = cause.reason
+    screen.value = 'import'
+  }
+}
+
+function editCopy(selection: Selection) {
+  store.openCopy(selection)
+  search.value = ''
+  status.value = 'all'
+  screen.value = 'results'
+}
+
+openFragment()
+useEventListener(window, 'hashchange', () => {
+  if (location.hash.startsWith('#ns=')) openFragment()
+  else goHome()
+})
 
 function openWizard(keepVotes: boolean) {
   const saved = store.selection?.filters

@@ -4,7 +4,7 @@ NameSync ist eine geplante Webapp für Paare auf Vornamensuche. Beide filtern un
 tauschen ihre Auswahlstände per Link und finden im Vergleich gemeinsame Favoriten. Auch das Vergleichsergebnis lässt
 sich als Link teilen.
 
-🚧 **Projektstand:** Die lokale Namensauswahl ist mit einem Demo-Katalog verfügbar. Teilen, Vergleich und Offline-PWA
+🚧 **Projektstand:** Namensauswahl, Teilen und Vergleich sind mit einem Demo-Katalog verfügbar. Die Offline-PWA
 folgen.
 Der MVP ist eine deutschsprachige, offlinefähige PWA für Smartphone und Desktop. Die App-Dateien werden statisch
 über NGINX ausgeliefert; Bewertungen

@@ -1,0 +1,37 @@
+import { expect, test } from '@playwright/test'
+
+test('teilt eine Auswahl, schützt den lokalen Stand und öffnet den Vergleichslink', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Neue Runde' }).click()
+  await page.getByRole('radio', { name: 'Männlich' }).check()
+  await page.getByRole('button', { name: 'Weiter' }).click()
+  await page.getByRole('button', { name: 'Keiner' }).click()
+  await page.getByRole('checkbox', { name: 'É', exact: true }).check()
+  await page.getByRole('button', { name: 'Weiter' }).click()
+  await page.getByRole('button', { name: 'Runde starten' }).click()
+  await page.getByRole('button', { name: 'Mag ich', exact: true }).click()
+  await page.getByRole('button', { name: 'Ergebnisse' }).click()
+  const original = await page.getByRole('textbox', { name: 'Auswahl teilen' }).inputValue()
+  await page.goto(original)
+  await page.getByRole('button', { name: 'Getrennte Kopie bearbeiten' }).click()
+  await page.getByText('Émile', { exact: true }).click()
+  await page.getByRole('button', { name: 'Mag ich nicht', exact: true }).click()
+  const changed = await page.getByRole('textbox', { name: 'Auswahl teilen' }).inputValue()
+  expect(changed).not.toBe(original)
+
+  await page.getByRole('button', { name: 'NameSync', exact: true }).click()
+  await page.getByRole('button', { name: 'Auswahlen vergleichen' }).click()
+  await page.getByRole('button', { name: 'Meine Auswahl verwenden' }).click()
+  await expect(page.getByRole('textbox', { name: 'Link für Person 1' })).toHaveValue(original)
+  await page.getByRole('textbox', { name: 'Link für Person 2' }).fill(changed)
+  await page.getByRole('button', { name: 'Auswahlen vergleichen' }).click()
+  const conflict = page.getByRole('listitem').getByText('Ja/Nein-Konflikt', { exact: true })
+  await expect(conflict).toBeVisible()
+  const comparison = await page.getByRole('textbox', { name: 'Vergleich teilen' }).inputValue()
+  await page.goto(comparison)
+  await expect(conflict).toBeVisible()
+  await page.getByRole('combobox', { name: 'Vergleich filtern' }).selectOption('same')
+  await expect(page.getByText('Keine Namen gefunden.')).toBeVisible()
+})
