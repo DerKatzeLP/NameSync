@@ -34,6 +34,8 @@ Verwende ihre semantischen Klassen (z. B. `bg-canvas`, `text-ink`) statt eigener
   verfügbarer Breite passt das Raster die Spaltenzahl an, nicht die Kachelgröße.
 - Eingaben, Links und Überschriften nutzen `app-field`, `app-link` und `page-title`. Karten bleiben auf schmalen
   Displays einspaltig; Aktionen dürfen umbrechen. Bewertung ist auch ohne Wischgeste möglich.
+- Unterhalb von `sm` stehen die Namenskarte und Bewertungsbuttons bei Swipe sowie die Namens- und Bewertungsbuttons
+  bei Duel knapp über dem Footer. Arena und das Layout auf breiteren Bildschirmen bleiben unverändert.
 - Die Schriftgrößen für `h1` bis `h6` stehen zentral in `main.css`: mobil `text-3xl`, `text-2xl`, `text-xl`, `text-lg`
   und für `h5`/`h6` `text-base`. Ab `sm` wachsen `h1` und `h2` um eine Stufe. `page-title` behält seine eigene
   Größe; kompakte Überschriften wie die Namen in der Arena können die Basisgröße gezielt überschreiben.

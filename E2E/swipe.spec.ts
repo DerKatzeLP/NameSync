@@ -1,14 +1,62 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 
-test('zeigt die Wischrichtung und speichert nur eine ausreichend weite Geste', async ({ page }) => {
+async function startRound(page: Page, letters = ['Y']) {
   await page.goto('/')
   await page.getByRole('link', { name: 'Neue Runde' }).click()
   await page.getByRole('radio', { name: 'Männlich' }).check()
   await page.getByRole('button', { name: 'Weiter' }).click()
   await page.getByRole('button', { name: 'Keiner' }).click()
-  await page.getByRole('checkbox', { name: 'Y', exact: true }).check()
+  for (const letter of letters) {
+    await page.getByRole('checkbox', { name: letter, exact: true }).check()
+  }
   await page.getByRole('button', { name: 'Weiter' }).click()
   await page.getByRole('button', { name: 'Runde starten' }).click()
+}
+
+test('rückt Karte und Bewertung nur im mobilen Layout an den unteren Rand', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 820 })
+  await startRound(page)
+
+  const card = page.locator('.swipe-card')
+  const vote = page.getByRole('button', { name: 'Mag ich', exact: true })
+  const footer = page.getByRole('contentinfo')
+  await expect(card).toBeInViewport()
+  await expect(vote).toBeInViewport()
+  const mobileVote = (await vote.boundingBox())!
+  const mobileCard = (await card.boundingBox())!
+  expect(mobileVote.y - mobileCard.y - mobileCard.height).toBeCloseTo(12, 0)
+  expect((await footer.boundingBox())!.y - mobileVote.y - mobileVote.height).toBeCloseTo(20, 0)
+
+  await page.setViewportSize({ width: 800, height: 820 })
+  const wideVote = (await vote.boundingBox())!
+  expect((await footer.boundingBox())!.y - wideVote.y - wideVote.height).toBeGreaterThan(80)
+})
+
+test('rückt Namen und Bewertung bei Duel nur im mobilen Layout nach unten', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 820 })
+  await page.addInitScript(() => {
+    Math.random = () => 0
+  })
+  await startRound(page, ['Y', 'Z'])
+
+  const duel = page.getByRole('region', { name: 'Duel' })
+  const name = duel.getByRole('button', { name: 'Yannick', exact: true })
+  const vote = duel.getByRole('button', { name: 'Beide Nein', exact: true })
+  const footer = page.getByRole('contentinfo')
+  await expect(name).toBeInViewport()
+  await expect(vote).toBeInViewport()
+  const mobileName = (await name.boundingBox())!
+  const mobileVote = (await vote.boundingBox())!
+  expect(mobileVote.y - mobileName.y - mobileName.height).toBeCloseTo(16, 0)
+  expect((await footer.boundingBox())!.y - mobileVote.y - mobileVote.height).toBeCloseTo(20, 0)
+
+  await page.setViewportSize({ width: 800, height: 820 })
+  const wideVote = (await vote.boundingBox())!
+  expect((await footer.boundingBox())!.y - wideVote.y - wideVote.height).toBeGreaterThan(80)
+})
+
+test('zeigt die Wischrichtung und speichert nur eine ausreichend weite Geste', async ({ page }) => {
+  await startRound(page)
 
   const card = page.locator('.swipe-card')
   const box = (await card.boundingBox())!

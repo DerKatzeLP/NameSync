@@ -19,7 +19,6 @@
     <p v-if="round" aria-live="polite" class="text-sm font-semibold text-garden mb-4! text-center">
       {{ t(`round.${round.mode}`) }}
     </p>
-    <SwipeCard v-if="round?.mode === 'swipe'" :entry="swipeEntry" @vote="rateSwipe" />
     <ArenaRound
       v-if="round?.mode === 'arena'"
       :key="`arena-${roundId}`"
@@ -32,17 +31,20 @@
       :entries="round.entries"
       @confirm="complete"
     />
-    <p v-else-if="!round" role="status">{{ t('app.noOpen') }}</p>
-    <div v-else class="flex justify-center gap-3">
-      <AppButton tone="no" @click="rateCurrent('no')">
-        <i aria-hidden="true" class="pi pi-arrow-left"></i>
-        {{ t('app.ratings.no') }}
-      </AppButton>
-      <AppButton tone="yes" @click="rateCurrent('yes')">
-        {{ t('app.ratings.yes') }}
-        <i aria-hidden="true" class="pi pi-arrow-right"></i>
-      </AppButton>
+    <div v-else-if="round?.mode === 'swipe'" class="space-y-3 max-sm:mt-auto sm:space-y-5">
+      <SwipeCard :entry="swipeEntry" @vote="rateSwipe" />
+      <div class="flex justify-center gap-3">
+        <AppButton tone="no" @click="rateCurrent('no')">
+          <i aria-hidden="true" class="pi pi-arrow-left"></i>
+          {{ t('app.ratings.no') }}
+        </AppButton>
+        <AppButton tone="yes" @click="rateCurrent('yes')">
+          {{ t('app.ratings.yes') }}
+          <i aria-hidden="true" class="pi pi-arrow-right"></i>
+        </AppButton>
+      </div>
     </div>
+    <p v-else role="status">{{ t('app.noOpen') }}</p>
   </template>
 
   <template v-else>
