@@ -49,8 +49,8 @@ Silbenzahlen dienen zur Orientierung und der Bindestrich ist ein separates Merkm
 ## 2. 👆 MVP: Spielmodi und bearbeitbare Ergebnisse
 
 Die App spielt mit offenen Namen aus dem aktuellen Filter. Sie mischt die Namen und zieht für jeden Durchgang einen
-verfügbaren Modus. Die Standardgewichte stehen in [`app.config.ts`](src/app.config.ts): 45 % für Arena, 35 % für Duel
-und 20 % für Swipe. Im Zahnrad lassen sich eigene Gewichte speichern; die Regler passen das übrige Gewicht
+verfügbaren Modus. Die Standardgewichte stehen in [`app.config.ts`](src/app.config.ts). Im Zahnrad lassen sich eigene
+Gewichte speichern; die Regler passen das übrige Gewicht
 automatisch an, sodass die Summe 100 % bleibt. Die Einstellungen gelten ab dem nächsten Durchgang und werden
 getrennt vom Bewertungsstand lokal gespeichert, nicht in Links übernommen. Nicht verfügbare Modi werden
 übersprungen. Wenn kein verfügbarer Modus ein positives Gewicht hat oder nur ein Name offen ist, folgt Swipe.

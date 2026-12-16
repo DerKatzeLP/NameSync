@@ -1,0 +1,42 @@
+name: Verbesserung vorschlagen
+description: Schlage eine neue Funktion oder Verbesserung für NameSync vor.
+title: '[Vorschlag] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für deinen Vorschlag für NameSync! Beschreibe gern die Situation,
+        in der dir die Änderung bei der Namenssuche helfen würde.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Bereich
+      description: Welchen Bereich betrifft dein Vorschlag?
+      options:
+        - Namenskatalog und Filter
+        - Spielmodi und Bewertung
+        - Ergebnisse und gespeicherter Spielstand
+        - Auswahllinks und Vergleich
+        - Einstellungen
+        - Installation und Offline-Nutzung
+        - Darstellung und Bedienbarkeit
+        - Allgemein / Sonstiges
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problemstellung
+      description: Was fehlt heute, und für wen oder in welcher Situation ist das ein Problem?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Lösungsidee
+      description: Falls du schon eine Idee hast, beschreibe, was sich ändern sollte oder welches Ergebnis du dir wünschst.
+  - type: textarea
+    id: context
+    attributes:
+      label: Zusätzlicher Kontext
+      description: Ergänze bei Bedarf Beispiele, Alternativen oder Skizzen. Teile keine vertraulichen Inhalte oder persönlichen Auswahllinks.

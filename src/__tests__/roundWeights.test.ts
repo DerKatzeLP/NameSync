@@ -7,12 +7,13 @@ import { usePreferencesStore } from '@/stores/preferences'
 afterEach(() => vi.unstubAllGlobals())
 
 it('verteilt das Restgewicht proportional und rundet auf insgesamt 100 %', () => {
-  expect(redistributeWeights(appConfig.roundWeights, 'arena', 60)).toEqual({
+  const weights = { arena: 45, duel: 35, swipe: 20 }
+  expect(redistributeWeights(weights, 'arena', 60)).toEqual({
     arena: 60,
     duel: 25,
     swipe: 15,
   })
-  const onlyArena = redistributeWeights(appConfig.roundWeights, 'arena', 100)
+  const onlyArena = redistributeWeights(weights, 'arena', 100)
   expect(onlyArena).toEqual({ arena: 100, duel: 0, swipe: 0 })
   expect(redistributeWeights(onlyArena, 'arena', 55)).toEqual({ arena: 55, duel: 23, swipe: 22 })
 })

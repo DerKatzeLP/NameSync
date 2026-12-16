@@ -7,6 +7,7 @@ import App from '@/App.vue'
 import { appConfig } from '@/app.config'
 import { catalog } from '@/catalog'
 import { i18n } from '@/i18n'
+import { roundModes } from '@/roundWeights'
 import { createAppRouter } from '@/router'
 import { makeFilters } from '@/selection'
 import { selectionFragment } from '@/selectionLink'
@@ -104,13 +105,14 @@ describe('NameSync-Oberfläche', () => {
         (el) => el.valueAsNumber,
       )
     await input('#weight-arena', '60')
-    expect(sliders()).toEqual([60, 25, 15])
+    expect(sliders()[0]).toBe(60)
+    expect(sliders().reduce((total, value) => total + value, 0)).toBe(100)
     await click('Abbrechen')
     await clickSettings()
-    expect(sliders()).toEqual([45, 35, 20])
+    expect(sliders()).toEqual(roundModes.map((mode) => appConfig.roundWeights[mode]))
     await input('#weight-arena', '100')
     await click('Standardwerte')
-    expect(sliders()).toEqual([45, 35, 20])
+    expect(sliders()).toEqual(roundModes.map((mode) => appConfig.roundWeights[mode]))
     await input('#weight-swipe', '100')
     await submit()
     expect(find<HTMLDialogElement>('dialog').open).toBe(false)

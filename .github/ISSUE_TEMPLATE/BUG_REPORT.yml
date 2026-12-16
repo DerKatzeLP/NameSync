@@ -1,0 +1,60 @@
+name: Fehler melden
+description: Melde einen Fehler in NameSync.
+title: '[Fehler] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke, dass du einen Fehler in NameSync meldest! Issues können öffentlich sein.
+        Teile keine persönlichen Auswahllinks: Sie enthalten deine Filter und Bewertungen.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Bereich
+      description: Welcher Bereich ist betroffen?
+      options:
+        - Neue Runde und Filter
+        - Namen bewerten (Swipe, Duel, Arena)
+        - Ergebnisse und gespeicherter Spielstand
+        - Auswahllinks und Vergleich
+        - Einstellungen
+        - Installation, Offline-Nutzung und Updates
+        - Darstellung und Bedienbarkeit
+        - Allgemein / Sonstiges
+    validations:
+      required: true
+  - type: textarea
+    id: bug-description
+    attributes:
+      label: Fehlerbeschreibung
+      description: Was ist tatsächlich passiert? Nenne bei Bedarf die konkrete Fehlermeldung.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zum Nachstellen
+      description: Welche Schritte führen zum Fehler? Falls er nur gelegentlich auftritt, beschreibe die bekannten Auslöser.
+      placeholder: |
+        1. Beschreiben, wie du NameSync geöffnet hast.
+        2. Die betroffenen Schritte nennen, z. B. eine Runde starten und einen Namen bewerten.
+        3. Angeben, bei welcher Aktion der Fehler auftritt.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Erwartetes Verhalten
+      description: Was sollte stattdessen passieren?
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots, Links oder Logauszüge
+      description: Entferne Zugangsdaten, personenbezogene Daten und den Teil ab „#ns=“ aus geteilten URLs.
+  - type: textarea
+    id: context
+    attributes:
+      label: App-Version und Umgebung
+      description: Version und Build-Datum findest du über das Info-Symbol unter „Über NameSync“. Nenne nach Möglichkeit Gerät, Betriebssystem und Browser samt Version. Warst du online oder offline, und hast du NameSync im Browser oder als installierte App genutzt?

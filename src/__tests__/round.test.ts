@@ -28,7 +28,8 @@ it.each([
   [5, 0.64, 'swipe'],
   [1, 0.99, 'swipe'],
 ])('zieht bei %i offenen Namen und Zufallswert %f den gewichteten Modus', (count, ticket, mode) => {
-  expect(drawRound(entries(count), () => ticket)?.mode).toBe(mode)
+  const weights = { arena: 45, duel: 35, swipe: 20 }
+  expect(drawRound(entries(count), () => ticket, weights)?.mode).toBe(mode)
 })
 
 describe('Wertungen pro Durchgang', () => {
