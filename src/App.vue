@@ -19,11 +19,28 @@
         <i class="pi pi-info-circle text-xl" aria-hidden="true"></i>
       </AppButton>
       <AppButton
-        v-if="store.ownSelection && !store.isCopy"
-        @click="openSettings"
-        :aria-label="t('app.settings')"
+        :aria-label="t('settings.issues')"
+        :href="appConfig.issueUrl"
+        target="_blank"
+        rel="noopener noreferrer"
         tone="quiet"
       >
+        <svg
+          aria-hidden="true"
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+        >
+          <rect x="7" y="8" width="10" height="12" rx="5" />
+          <path
+            d="M9 8V7a3 3 0 0 1 6 0v1M9 5 7 3m8 2 2-2M12 9v11M4 8l3 3m10 0 3-3M3 14h4m10 0h4M4 20l3-3m10 0 3 3"
+          />
+        </svg>
+      </AppButton>
+      <AppButton @click="openSettings" :aria-label="t('app.settings')" tone="quiet">
         <i class="pi pi-cog text-xl" aria-hidden="true"></i>
       </AppButton>
     </nav>
@@ -58,7 +75,7 @@
 
   <dialog
     ref="settings"
-    class="m-auto w-[min(90%,30rem)] rounded-panel border border-line bg-paper p-5 text-ink shadow-panel backdrop:bg-ink/50"
+    class="m-auto max-h-[90dvh] w-[min(90%,30rem)] overflow-y-auto rounded-panel border border-line bg-paper p-5 text-ink shadow-panel backdrop:bg-ink/50"
     aria-labelledby="settings-title"
     @close="closeSettings"
   >
@@ -66,7 +83,7 @@
       {{ t(resetStep ? 'app.reset' : 'app.settings') }}
     </h2>
     <p v-if="resetStep" class="mb-4">{{ t('app.resetDescription') }}</p>
-    <p v-else class="mb-4">{{ t('app.description') }}</p>
+    <RoundWeightSettings v-if="settingsOpen && !resetStep" @saved="settings?.close()" />
     <AppNotice
       v-if="resetStep && store.storageError === 'resetError'"
       class="mb-4"
@@ -79,8 +96,15 @@
       <AppButton @click="settings?.close()" autofocus>
         {{ t('app.cancel') }}
       </AppButton>
-      <AppButton v-if="!resetStep" @click="confirmReset">{{ t('app.reset') }}</AppButton>
-      <AppButton v-else @click="removeSelection" :disabled="remaining > 0" tone="danger">
+      <AppButton v-if="!resetStep && store.ownSelection && !store.isCopy" @click="confirmReset">
+        {{ t('app.reset') }}
+      </AppButton>
+      <AppButton
+        v-else-if="resetStep"
+        @click="removeSelection"
+        :disabled="remaining > 0"
+        tone="danger"
+      >
         {{ remaining > 0 ? t('app.deleteWait', { seconds: remaining }) : t('app.delete') }}
       </AppButton>
     </div>
@@ -94,6 +118,7 @@ import { useI18n } from 'vue-i18n'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { appConfig } from '@/app.config'
 import PwaStatus from '@/components/PwaStatus.vue'
+import RoundWeightSettings from '@/components/RoundWeightSettings.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppNotice from '@/components/ui/AppNotice.vue'
 import { useSelectionStore } from '@/stores/selection'
@@ -103,6 +128,7 @@ const store = useSelectionStore()
 const route = useRoute()
 const router = useRouter()
 const settings = useTemplateRef<HTMLDialogElement>('settings')
+const settingsOpen = ref(false)
 const resetStep = ref(false)
 const remaining = ref(0)
 let deadline = 0
@@ -125,6 +151,7 @@ watch(
 
 function openSettings() {
   closeSettings()
+  settingsOpen.value = true
   settings.value?.showModal()
 }
 
@@ -137,6 +164,7 @@ function confirmReset() {
 
 function closeSettings() {
   timer.pause()
+  settingsOpen.value = false
   resetStep.value = false
   remaining.value = 0
 }

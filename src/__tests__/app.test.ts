@@ -90,6 +90,40 @@ afterEach(() => {
 })
 
 describe('NameSync-Oberfläche', () => {
+  it('öffnet Issues separat und speichert Gewichte auch ohne eigenen Spielstand', async () => {
+    await render()
+    const issue = find<HTMLAnchorElement>('a[target="_blank"]')
+    expect(issue.getAttribute('href')).toBe(appConfig.issueUrl)
+    expect(issue.rel).toContain('noopener')
+    expect(issue.querySelector('svg')).not.toBeNull()
+
+    await clickSettings()
+    expect(root.textContent).not.toContain('Auswahl zurücksetzen')
+    const sliders = () =>
+      [...root.querySelectorAll<HTMLInputElement>('input[type=range]')].map(
+        (el) => el.valueAsNumber,
+      )
+    await input('#weight-arena', '60')
+    expect(sliders()).toEqual([60, 25, 15])
+    await click('Abbrechen')
+    await clickSettings()
+    expect(sliders()).toEqual([45, 35, 20])
+    await input('#weight-arena', '100')
+    await click('Standardwerte')
+    expect(sliders()).toEqual([45, 35, 20])
+    await input('#weight-swipe', '100')
+    await submit()
+    expect(find<HTMLDialogElement>('dialog').open).toBe(false)
+    expect(localStorage.getItem(appConfig.preferencesStorageKey)).toBe(
+      '{"arena":0,"duel":0,"swipe":100}',
+    )
+    store.configure({ ...filters, letters: ['E'] }, false)
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    await router.push('/runde')
+    expect(root.querySelector('.swipe-card')).not.toBeNull()
+    expect(root.querySelector('section[aria-label=Arena]')).toBeNull()
+  })
+
   it('übernimmt Arena-Wertungen gesammelt und wechselt zu Duel und Swipe', async () => {
     vi.spyOn(Math, 'random').mockReturnValue(0)
     await render('/runde', true, ['E'])
@@ -112,6 +146,11 @@ describe('NameSync-Oberfläche', () => {
     await click('Mag ich')
     expect(store.openCount).toBe(0)
   })
+
+  async function clickSettings() {
+    find('button[aria-label=Einstellungen]').click()
+    await nextTick()
+  }
 
   it.each(['Beide Ja', 'Einzelwahl'])('wertet Duel: %s', async (choice) => {
     vi.spyOn(Math, 'random').mockReturnValue(0)

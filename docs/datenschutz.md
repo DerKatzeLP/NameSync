@@ -28,7 +28,12 @@ NameSync braucht kein Konto und setzt im App-Code kein Tracking ein. Dein eigene
 Bewertungen wird im lokalen Browserspeicher (`localStorage`) gespeichert, damit du die Runde fortsetzen kannst. Du
 kannst ihn über „Auswahl zurücksetzen“ oder durch Löschen der Website-Daten entfernen. Der Service Worker speichert
 App-Dateien und den Namenskatalog im Browser für die Offline-Nutzung, nicht deine Bewertungen. Diesen Cache kannst
-du über die Website-Daten deines Browsers löschen.
+du über die Website-Daten deines Browsers löschen. Die Gewichte der Spielmodi werden getrennt vom Spielstand
+im Browserspeicher abgelegt. Sie werden beim Zurücksetzen der Auswahl nicht gelöscht, wohl aber beim Löschen
+der Website-Daten.
+
+Über das Käfer-Icon kannst du GitHub Issues in einem neuen Tab öffnen. NameSync sendet dabei keine Filter,
+Bewertungen oder Einstellungen an GitHub. Beim Öffnen gelten die Datenschutzhinweise von GitHub.
 
 ## Geteilte Links
 

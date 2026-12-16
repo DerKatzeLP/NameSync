@@ -32,6 +32,10 @@ it.each([
 })
 
 describe('Wertungen pro Durchgang', () => {
+  it('benutzt eigene Gewichte und fällt auf Swipe zurück, wenn nur ein nicht verfügbarer Modus Gewicht hat', () => {
+    expect(drawRound(entries(10), () => 0, { arena: 0, duel: 100, swipe: 0 })?.mode).toBe('duel')
+    expect(drawRound(entries(5), () => 0, { arena: 100, duel: 0, swipe: 0 })?.mode).toBe('swipe')
+  })
   it('liefert Arena-Wertungen erst für eine vollständig bewertete Auswahl', () => {
     const active = entries(6)
     expect(arenaVotes(active, { '0': 'yes' })).toBeNull()

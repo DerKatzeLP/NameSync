@@ -1,0 +1,15 @@
+{
+  "de": {
+    "settings": {
+      "defaults": "Standardwerte",
+      "invalidWeights": "Die Gewichte müssen zusammen 100 % ergeben.",
+      "issues": "Problem auf GitHub melden (neuer Tab)",
+      "restoreError": "Die gespeicherten Gewichte konnten nicht geladen werden. Es gelten die Standardwerte.",
+      "save": "Gewichte speichern",
+      "saveError": "Die Gewichte konnten nicht gespeichert werden. Die bisherigen Einstellungen bleiben aktiv.",
+      "total": "Summe: 100 %",
+      "weightsHelp": "Wenn du einen Wert änderst, passen sich die anderen an. Die Gewichte gelten ab dem nächsten Durchgang. Wenn kein verfügbarer Modus ein positives Gewicht hat, folgt Swipe.",
+      "weightsTitle": "Spielmodus-Gewichtung"
+    }
+  }
+}

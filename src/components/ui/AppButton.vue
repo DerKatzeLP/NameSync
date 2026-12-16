@@ -1,8 +1,8 @@
 <template>
   <component
-    v-bind="to ? { to } : { type, disabled }"
+    v-bind="to ? { to } : href ? { href } : { type, disabled }"
     :class="[tones[tone], sizes[size]]"
-    :is="to ? RouterLink : 'button'"
+    :is="to ? RouterLink : href ? 'a' : 'button'"
     class="inline-flex min-h-11 items-center justify-center gap-2 border text-center font-semibold motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:ring-2 aria-pressed:ring-garden aria-pressed:ring-offset-2"
   >
     <slot />
@@ -34,6 +34,7 @@ withDefaults(
     type?: 'button' | 'submit'
     disabled?: boolean
     to?: RouteLocationRaw
+    href?: string
   }>(),
   { size: 'default', tone: 'secondary', type: 'button' },
 )

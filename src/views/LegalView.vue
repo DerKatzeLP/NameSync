@@ -32,5 +32,5 @@ import AppNotice from '@/components/ui/AppNotice.vue'
 
 defineProps<{ page: 'imprint' | 'privacy' }>()
 const { t } = useI18n()
-const topics = ['hosting', 'storage', 'sharing', 'rights'] as const
+const topics = ['hosting', 'storage', 'sharing', 'issues', 'rights'] as const
 </script>

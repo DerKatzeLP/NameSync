@@ -49,7 +49,11 @@ im selben Netz kannst du Vite mit `npm run dev -- --host 0.0.0.0` starten und di
    Über „Link öffnen“ einen fremden Stand laden oder über „Auswahlen vergleichen“ zwei Links gegenüberstellen.
    Eine getrennte Kopie überschreibt den eigenen Stand nicht; Änderungen daran lassen sich als neuer Link sichern.
 
-Das Zahnrad setzt den eigenen lokalen Stand nach einem Countdown zurück. Bereits versandte Links bleiben gültig.
+Über das Zahnrad kannst du die Spielmodus-Gewichtung ändern oder den eigenen Stand nach einem Countdown
+zurücksetzen. Ein Regler verteilt das Restgewicht automatisch auf die anderen Modi; zusammen ergeben sie immer
+100 %. Gespeicherte Gewichte gelten ab dem nächsten Durchgang und bleiben beim Spielstand-Reset erhalten.
+Bereits versandte Links bleiben gültig. Das Käfer-Icon daneben öffnet [GitHub Issues](https://github.com/DerKatzeLP/NameSync/issues)
+in einem neuen Tab.
 Nach Einrichtung des Offline-Caches kannst du auf demselben Gerät auch ohne Netz bewerten, fortsetzen und
 vorhandene Links öffnen.
 

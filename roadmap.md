@@ -12,13 +12,13 @@ Die Anforderungen stehen im [Produktkonzept](NameSync.md). Diese Roadmap hält d
 | 5. UI-Komponenten und Design      | ✅ Umgesetzt     | [Namensgarten](docs/design.md): zentrale Tailwind-Tokens, Cards, Buttons, Tiles und Hinweise            |
 | 6. Testabdeckung und Abnahme      | ✅ Automatisiert | Vitest mit Mindestabdeckung und Playwright in [`E2E/`](E2E/)                                            |
 | 7. Spielmodi und Moduswechsel     | ✅ Umgesetzt     | Arena, Duel und Swipe mit gewichteter Auswahl unter den verfügbaren Modi                                |
-| 8. Issues melden                  | ⬜ Offen         | In Github unter [Issues](https://github.com/DerKatzeLP/NameSync/issues)                                 |
-| 9. Spielmodus Gewichtung          | ⬜ Offen         | roundWeights in Einstellungen selbst festlegen können (Summe immer 100%)                                |
+| 8. Issues melden                  | ✅ Umgesetzt     | Käfer-Icon öffnet [GitHub Issues](https://github.com/DerKatzeLP/NameSync/issues) in einem neuen Tab     |
+| 9. Spielmodus-Gewichtung          | ✅ Umgesetzt     | Lokal speicherbare Regler in den Einstellungen; Summe bleibt bei 100 %                                  |
 | 10. Veröffentlichung              | ⬜ Offen         | Rechtstexte, DNS, HTTPS und manuelle Abnahme auf `namesync.david-fischer.dev`                           |
 
 ## 🧪 Automatisierte Abnahme
 
-**Automatisierte MVP-Abnahme:** 67 Vitest-Tests mit 98,29 % Zeilen- und 93,06 % Zweigabdeckung, einschließlich
+**Automatisierte MVP-Abnahme:** 73 Vitest-Tests mit 98,32 % Zeilen- und 93,38 % Zweigabdeckung, einschließlich
 Wertungsregeln und Moduswechsel. Die [Playwright-Übersicht](docs/e2e_overview.md) listet die Browserabläufe.
 Die [Spielregeln](NameSync.md#2--mvp-spielmodi-und-bearbeitbare-ergebnisse) gelten für alle neuen Durchgänge.
 Der Bewertungsstand hat dasselbe Speicher- und Linkformat wie zuvor; eine Migration ist nicht nötig.

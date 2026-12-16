@@ -1,10 +1,13 @@
 # 🎭 Playwright-Abdeckung
 
-Die Suite in [`E2E/`](../E2E/) enthält **11 Szenarien in 10 Dateien**. Playwright führt jedes Szenario sowohl in
-Desktop-Chromium als auch mit dem mobilen Pixel-5-Profil aus: **22 Testfälle** am lokal bereitgestellten
+Die Suite in [`E2E/`](../E2E/) enthält **14 Szenarien in 11 Dateien**. Playwright führt jedes Szenario sowohl in
+Desktop-Chromium als auch mit dem mobilen Pixel-5-Profil aus: **28 Testfälle** am lokal bereitgestellten
 Produktionsbuild.
 
 ## ✅ Automatisiert geprüft
+
+Der [Einstellungs-Test](../E2E/settings.spec.ts) prüft, dass das Käfer-Icon GitHub in einem neuen Tab öffnet,
+die Gewichte beim Verstellen 100 % ergeben und nach dem Neuladen erhalten bleiben.
 
 Der [Moduswechsel-Test](../E2E/roundModes.spec.ts) spielt Arena, Duel und Swipe mit 13 offenen Namen durch.
 Er prüft, dass Arena-Wertungen erst bei „Weiter“ gespeichert werden, eine Einzelwahl im Duel beide Namen bewertet

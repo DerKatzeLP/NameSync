@@ -109,10 +109,12 @@ import { drawRound } from '@/round'
 import { type Rating, ratings, type RoundVote, type Vote } from '@/selection'
 import { makeSelectionUrl } from '@/selectionLink'
 import { useSelectionStore } from '@/stores/selection'
+import { usePreferencesStore } from '@/stores/preferences'
 
 const props = defineProps<{ mode: 'play' | 'results'; copy?: boolean }>()
 const { t } = useI18n()
 const store = useSelectionStore()
+const preferences = usePreferencesStore()
 const round = shallowRef<ReturnType<typeof drawRound>>(null)
 const roundId = ref(0)
 const swipeEntry = computed(() =>
@@ -138,7 +140,7 @@ const resultRows = computed(() =>
 
 function nextRound() {
   if (props.mode !== 'play') return
-  round.value = drawRound(store.openEntries)
+  round.value = drawRound(store.openEntries, Math.random, preferences.roundWeights)
   roundId.value++
 }
 

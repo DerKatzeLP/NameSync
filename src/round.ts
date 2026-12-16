@@ -1,4 +1,5 @@
 import { appConfig } from '@/app.config'
+import type { RoundWeights } from '@/roundWeights'
 import type { NameEntry, RoundVote, Vote } from '@/selection'
 
 const modes = [
@@ -7,14 +8,18 @@ const modes = [
   { name: 'swipe', min: 1, max: 1 },
 ] as const
 
-export function drawRound(open: NameEntry[], random = Math.random) {
+export function drawRound(
+  open: NameEntry[],
+  random = Math.random,
+  weights: RoundWeights = appConfig.roundWeights,
+) {
   const available = modes.filter(({ min }) => open.length >= min)
   let selected = available.at(-1)
   if (!selected) return null
 
-  let ticket = random() * available.reduce((sum, { name }) => sum + appConfig.roundWeights[name], 0)
+  let ticket = random() * available.reduce((sum, { name }) => sum + weights[name], 0)
   for (const candidate of available) {
-    ticket -= appConfig.roundWeights[candidate.name]
+    ticket -= weights[candidate.name]
     if (ticket < 0) {
       selected = candidate
       break
