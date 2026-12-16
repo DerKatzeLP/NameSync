@@ -2,16 +2,16 @@
 
 Die Anforderungen stehen im [Produktkonzept](NameSync.md). Diese Roadmap hält den Umsetzungsstand fest.
 
-| Meilenstein                       | Stand           | Umfang                                                                                                  |
-| --------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------- |
-| 0. Projektbasis                   | ✅ Erledigt     | Vue, Build, Tests, Build-Infos und Precommit                                                            |
-| 1. Lokale Namensrunde             | ✅ Umgesetzt    | Start, Pflichtfilter, Swipe und Buttons, bearbeitbare Ergebnisliste, Fortsetzen und Reset mit Countdown |
-| 2. Auswahl teilen und vergleichen | ✅ Umgesetzt    | Versionierte Fragmentlinks, getrennte Kopie, Vergleichsfilter und teilbarer Vergleich                   |
-| SPA-Routing                       | ✅ Umgesetzt    | Vue Router mit Web History, kompatible Fragmentlinks und statischer NGINX-Fallback                      |
-| 3. Offline-PWA                    | ✅ Umgesetzt    | Manifest, versionierter App-Cache, Offline-Links und kontrollierte Aktualisierung                       |
-| 4. UI-Komponenten und Design      | ✅ Umgesetzt    | [Namensgarten](docs/design.md): zentrale Tailwind-Tokens, Cards, Buttons, Tiles und Hinweise            |
-| 5. Testabdeckung und Abnahme      | ⬜ Als Nächstes | Unit-, Komponenten- und Playwright-Tests für die vollständigen MVP-Abläufe                              |
-| 6. Veröffentlichung               | ⬜ Offen        | Finaler Katalog, Rechtstexte, DNS und NGINX mit HTTPS für `namesync.david-fischer.dev`                  |
+| Meilenstein                       | Stand            | Umfang                                                                                                  |
+| --------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------- |
+| 0. Projektbasis                   | ✅ Erledigt      | Vue, Build, Tests, Build-Infos und Precommit                                                            |
+| 1. Lokale Namensrunde             | ✅ Umgesetzt     | Start, Pflichtfilter, Swipe und Buttons, bearbeitbare Ergebnisliste, Fortsetzen und Reset mit Countdown |
+| 2. Auswahl teilen und vergleichen | ✅ Umgesetzt     | Versionierte Fragmentlinks, getrennte Kopie, Vergleichsfilter und teilbarer Vergleich                   |
+| SPA-Routing                       | ✅ Umgesetzt     | Vue Router mit Web History, kompatible Fragmentlinks und statischer NGINX-Fallback                      |
+| 3. Offline-PWA                    | ✅ Umgesetzt     | Manifest, versionierter App-Cache, Offline-Links und kontrollierte Aktualisierung                       |
+| 4. UI-Komponenten und Design      | ✅ Umgesetzt     | [Namensgarten](docs/design.md): zentrale Tailwind-Tokens, Cards, Buttons, Tiles und Hinweise            |
+| 5. Testabdeckung und Abnahme      | ✅ Automatisiert | Vitest mit Mindestabdeckung und Playwright in [`E2E/`](E2E/)                                            |
+| 6. Veröffentlichung               | ⬜ Offen         | Finaler Katalog, Rechtstexte, DNS und NGINX mit HTTPS für `namesync.david-fischer.dev`                  |
 
 ## 📦 Noch benötigt
 
@@ -22,15 +22,13 @@ Die Anforderungen stehen im [Produktkonzept](NameSync.md). Diese Roadmap hält d
 
 ## 🛠️ Nächster Umsetzungsschritt
 
-**Tests vor Veröffentlichung:** Historische Baseline vor dem UI-Refactoring laut lokalem Vitest-Lauf: 14 bestandene
-Tests in 4 Dateien,
-37,39 % Zeilen- und 33,15 % Zweigabdeckung. Die 0 % bei Vue-Views, Router und PWA im Vitest-Bericht enthalten
-keine Aussage über Playwright-Abdeckung. Vitest für Katalog, Filter, Linkformat, Vergleich, Speicherfehler und
-Komponentenzustände ausbauen. Playwright soll die vollständigen MVP-Abläufe auf Mobil und Desktop abdecken:
-Filterassistent, Swipe und Buttons, Ergebnisbearbeitung, Reset, Linktausch in getrennten Browserkontexten,
-Direktrouten, Offline-Einstieg, PWA-Update und Erhalt des lokalen Stands. Dazu Tastaturbedienung, sichtbaren Fokus,
-Kontraste und enge Mobilansichten prüfen. Abdeckungsziele und eine
-verbindliche Release-Prüfung festlegen.
+**Automatisierte MVP-Abnahme:** 31 Vitest-Tests mit 97,58 % Zeilen-, 89,81 % Zweig-, 95,05 % Anweisungs- und
+97,12 % Funktionsabdeckung. `npm run test:release` prüft Typen, Mindestabdeckung und die Playwright-Suite am
+Produktionsbuild. Sie deckt u. a. Filter, Swipe, Ergebnisbearbeitung, Reset, Linktausch in getrennten Browserkontexten,
+Direktrouten, schmale Ansichten mit Tastaturfokus, Offline-Einstieg und das PWA-Update ab.
+
+**Vor Veröffentlichung:** Auf dem tatsächlichen HTTPS-Host und mindestens einem echten Mobilgerät Direkteinstieg,
+Linktausch, Installierbarkeit und Offline-Nutzung prüfen. Automatisierte Chromium-Tests ersetzen diese Abnahme nicht.
 
 Die Links verwenden versionierte Bitmasken im URL-Fragment. `names-1` ersetzt `demo-1` ohne Migration. Vor dem
 Release die Linklängen mit allen drei vollständigen Listen prüfen und die Kompatibilität künftiger Versionen klären.

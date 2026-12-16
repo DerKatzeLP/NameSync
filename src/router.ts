@@ -9,10 +9,13 @@ import LegalView from '@/views/LegalView.vue'
 import LinkView from '@/views/LinkView.vue'
 import RoundView from '@/views/RoundView.vue'
 
-export function createAppRouter(pinia: Pinia) {
+export function createAppRouter(
+  pinia: Pinia,
+  history = createWebHistory(import.meta.env.BASE_URL),
+) {
   const store = useSelectionStore(pinia)
   const router = createRouter({
-    history: createWebHistory(import.meta.env.BASE_URL),
+    history,
     routes: [
       { path: '/', name: 'home', component: HomeView },
       { path: '/ueber', name: 'about', component: AboutView },
@@ -80,7 +83,7 @@ export function createAppRouter(pinia: Pinia) {
         props: { editing: true, copy: true },
         meta: { copy: true },
       },
-      { path: '/:pathMatch(.*)*', redirect: { name: 'home' } },
+      { path: '/:pathMatch(.*)*', redirect: { name: 'home', params: {} } },
     ],
     scrollBehavior: (to, from, saved) => saved ?? (to.path !== from.path ? { top: 0 } : undefined),
   })

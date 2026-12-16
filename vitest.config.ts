@@ -11,6 +11,7 @@ export default defineConfig((configEnv) =>
         reporter: ['text', 'lcov'],
         include: ['src/**/*.{ts,vue}'],
         exclude: ['src/**/__tests__/**', 'src/locales/**'],
+        thresholds: { statements: 94, branches: 88, functions: 96, lines: 97 },
       },
     },
   }),

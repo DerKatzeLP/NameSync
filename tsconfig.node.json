@@ -1,6 +1,6 @@
 {
   "extends": "@tsconfig/node24/tsconfig.json",
-  "include": ["vite.config.*", "vitest.config.*", "playwright.config.*", "e2e/**/*.ts"],
+  "include": ["vite.config.*", "vitest.config.*", "playwright.config.*", "E2E/**/*.ts"],
   "compilerOptions": {
     "allowJs": true,
     "allowImportingTsExtensions": true,
