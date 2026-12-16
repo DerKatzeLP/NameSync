@@ -7,25 +7,6 @@
     <p class="text-lg text-muted">{{ t('aboutView.description') }}</p>
     <p class="text-muted">{{ t('aboutView.status') }}</p>
 
-    <AppCard aria-labelledby="build-title" as="section" class="mt-5 p-5" tone="leaf">
-      <h2 id="build-title" class="text-xl font-semibold">
-        {{ t('aboutView.buildTitle') }}
-      </h2>
-      <dl class="mt-4 grid gap-4 sm:grid-cols-2">
-        <div>
-          <dt class="font-medium">{{ t('aboutView.version') }}</dt>
-          <dd>{{ version || t('aboutView.unavailable') }}</dd>
-        </div>
-        <div>
-          <dt class="font-medium">{{ t('aboutView.date') }}</dt>
-          <dd>
-            <time v-if="date.status === 'valid'" :datetime="date.iso">{{ date.label }}</time>
-            <span v-else-if="date.status === 'invalid'">{{ t('aboutView.invalidDate') }}</span>
-            <span v-else>{{ t('aboutView.unavailable') }}</span>
-          </dd>
-        </div>
-      </dl>
-    </AppCard>
     <AppCollapser :title="t('aboutView.catalogTitle')" class="mt-5">
       <p>{{ t('aboutView.catalogCredit') }}</p>
       <ul>
@@ -52,6 +33,26 @@
     <AppCollapser :title="t('legal.privacy.title')">
       <LegalContent page="privacy" />
     </AppCollapser>
+
+    <AppCard aria-labelledby="build-title" as="section" class="mt-5 p-5" tone="leaf">
+      <h2 id="build-title" class="text-xl font-semibold">
+        {{ t('aboutView.buildTitle') }}
+      </h2>
+      <dl class="mt-4 grid gap-4 sm:grid-cols-2">
+        <div>
+          <dt class="font-medium">{{ t('aboutView.version') }}</dt>
+          <dd>{{ version || t('aboutView.unavailable') }}</dd>
+        </div>
+        <div>
+          <dt class="font-medium">{{ t('aboutView.date') }}</dt>
+          <dd>
+            <time v-if="date.status === 'valid'" :datetime="date.iso">{{ date.label }}</time>
+            <span v-else-if="date.status === 'invalid'">{{ t('aboutView.invalidDate') }}</span>
+            <span v-else>{{ t('aboutView.unavailable') }}</span>
+          </dd>
+        </div>
+      </dl>
+    </AppCard>
   </AppCard>
 </template>
 

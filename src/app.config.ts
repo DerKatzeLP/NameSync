@@ -8,9 +8,9 @@ export const appConfig = {
   resetDelaySeconds: 5,
   swipeDistance: 60,
   roundWeights: {
-    arena: 45,
+    arena: 40,
     duel: 35,
-    swipe: 20,
+    swipe: 25,
   },
   features: {
     genders: {
