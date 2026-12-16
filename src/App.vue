@@ -48,12 +48,12 @@
       :aria-label="t('legal.navigation')"
       class="mx-auto flex justify-around max-w-2xl flex-wrap gap-x-4 border-t border-line px-5 pt-2 text-sm"
     >
-      <RouterLink :to="{ name: 'imprint' }" class="app-link">{{
-        t('legal.imprint.title')
-      }}</RouterLink>
-      <RouterLink :to="{ name: 'privacy' }" class="app-link">{{
-        t('legal.privacy.title')
-      }}</RouterLink>
+      <RouterLink :to="{ name: 'imprint' }" class="app-link no-underline hover:text-garden-dark">
+        {{ t('legal.imprint.title') }}
+      </RouterLink>
+      <RouterLink :to="{ name: 'privacy' }" class="app-link no-underline hover:text-garden-dark">
+        {{ t('legal.privacy.title') }}
+      </RouterLink>
     </nav>
   </footer>
 
