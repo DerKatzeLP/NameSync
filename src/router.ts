@@ -5,6 +5,7 @@ import { useSelectionStore } from '@/stores/selection'
 import AboutView from '@/views/AboutView.vue'
 import FiltersView from '@/views/FiltersView.vue'
 import HomeView from '@/views/HomeView.vue'
+import LegalView from '@/views/LegalView.vue'
 import LinkView from '@/views/LinkView.vue'
 import RoundView from '@/views/RoundView.vue'
 
@@ -15,6 +16,20 @@ export function createAppRouter(pinia: Pinia) {
     routes: [
       { path: '/', name: 'home', component: HomeView },
       { path: '/ueber', name: 'about', component: AboutView },
+      {
+        path: '/impressum',
+        name: 'imprint',
+        component: LegalView,
+        props: { page: 'imprint' },
+        meta: { legal: true },
+      },
+      {
+        path: '/datenschutz',
+        name: 'privacy',
+        component: LegalView,
+        props: { page: 'privacy' },
+        meta: { legal: true },
+      },
       { path: '/filter', name: 'filters', component: FiltersView, props: { editing: false } },
       {
         path: '/runde',
@@ -85,7 +100,7 @@ export function createAppRouter(pinia: Pinia) {
     }
   })
   router.afterEach((to, _from, failure) => {
-    if (!failure && !to.meta.copy) store.closeCopy()
+    if (!failure && !to.meta.copy && !to.meta.legal) store.closeCopy()
   })
 
   return router

@@ -1,0 +1,27 @@
+{
+  "de": {
+    "legal": {
+      "draft": "Entwurf – noch nicht zur Veröffentlichung freigegeben. Anschrift und Kontaktangaben fehlen.",
+      "imprint": {
+        "contact": "Anschrift und Kontaktangaben sind noch nicht zur Veröffentlichung freigegeben.",
+        "operator": "David Fischer (Privatperson)",
+        "provider": "Anbieter",
+        "title": "Impressum"
+      },
+      "navigation": "Rechtliche Hinweise",
+      "privacy": {
+        "authority": "Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW)",
+        "controller": "Verantwortlicher",
+        "hosting": "Bereitstellung der App",
+        "hostingText": "NameSync wird auf einem selbst betriebenen Server in Köln, Deutschland, bereitgestellt. Beim Abruf wird deine IP-Adresse für die Übertragung der App-Dateien verarbeitet. Nach aktuellem Stand werden keine Zugriffs- oder Fehlerprotokolle gespeichert. Die Verarbeitung zur Bereitstellung der App beruht auf Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse besteht darin, die App bereitzustellen.",
+        "rights": "Deine Rechte",
+        "rightsText": "Im gesetzlichen Rahmen hast du Anspruch auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie, wenn die Voraussetzungen erfüllt sind, auf Datenübertragbarkeit. Gegen eine Verarbeitung auf Grundlage berechtigter Interessen kannst du aus Gründen deiner besonderen Situation Widerspruch einlegen. Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren.",
+        "sharing": "Geteilte Links",
+        "sharingText": "Geteilte Links enthalten Filter und Bewertungen im URL-Fragment. Dieses Fragment wird beim Aufruf nicht an den NameSync-Server gesendet. Wer den Link erhält, kann den Stand lesen und weitergeben. Je nach Freigabekanal kann auch dessen Anbieter den Link erhalten. Ein lokales Zurücksetzen widerruft bereits geteilte Links nicht.",
+        "storage": "Lokale Auswahl und Offline-Nutzung",
+        "storageText": "NameSync verwendet kein Konto und kein Tracking. Deine Filter und Bewertungen bleiben in deinem Browser (localStorage), damit du deine Auswahl fortsetzen kannst. Du kannst sie über „Auswahl zurücksetzen“ oder durch Löschen der Website-Daten entfernen. Für die Offline-Nutzung speichert der Browser App-Dateien und den Namenskatalog in einem separaten Cache. Diesen kannst du über die Website-Daten deines Browsers löschen.",
+        "title": "Datenschutzhinweise"
+      }
+    }
+  }
+}

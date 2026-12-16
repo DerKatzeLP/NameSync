@@ -18,7 +18,7 @@
   <PwaStatus />
 
   <main class="mx-auto max-w-2xl space-y-5 px-5 pb-10 pt-4">
-    <template v-if="route.name !== 'about'">
+    <template v-if="route.name !== 'about' && !route.meta.legal">
       <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-950">{{ t('app.demo') }}</p>
       <p v-if="store.storageError" class="rounded-lg bg-red-50 p-3 text-red-900" role="alert">
         {{ t(`app.${store.storageError}`) }}
@@ -28,6 +28,20 @@
       <component :is="Component" :key="route.path" />
     </RouterView>
   </main>
+
+  <footer class="mx-auto max-w-2xl px-5 pb-6">
+    <nav
+      :aria-label="t('legal.navigation')"
+      class="flex flex-wrap gap-4 border-t border-slate-200 pt-4 text-sm"
+    >
+      <RouterLink :to="{ name: 'imprint' }" class="underline">{{
+        t('legal.imprint.title')
+      }}</RouterLink>
+      <RouterLink :to="{ name: 'privacy' }" class="underline">{{
+        t('legal.privacy.title')
+      }}</RouterLink>
+    </nav>
+  </footer>
 
   <dialog
     ref="settings"

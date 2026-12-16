@@ -36,10 +36,13 @@ diese beiden Werte an die App weiter. Sie sind öffentlich; Zugangsdaten gehöre
 
 ## 🌐 Statisch mit NGINX hosten
 
-Mit `npm run build` bauen und den **Inhalt** von `dist/` in den Document Root kopieren. Im bestehenden NGINX-Serverblock
-genügt für NameSync am Domain-Root dieser SPA-Fallback. Pfad bei Bedarf anpassen:
+Geplante Produktionsadresse: `https://namesync.david-fischer.dev/`. Die App läuft am Root der Subdomain; ein
+Vite-Unterpfad ist nicht nötig. Für die Veröffentlichung den DNS-Eintrag auf den NGINX-Server zeigen lassen und
+HTTPS für die Subdomain einrichten. Mit `npm run build` bauen und den **Inhalt** von `dist/` in den Document Root
+kopieren. Im HTTPS-Serverblock genügen zusätzlich zur TLS-Konfiguration diese Angaben:
 
 ```nginx
+server_name namesync.david-fischer.dev;
 root /var/www/namesync;
 
 location / {
@@ -49,7 +52,8 @@ location / {
 
 Damit funktionieren auch direkte Aufrufe und Neuladen auf `/ueber`, `/ergebnisse`, `/link` und `/vergleich`.
 Kein Proxy oder Anwendungsserver ist nötig. Die Auswahldaten stehen weiterhin im `#ns=…`-Fragment und erreichen NGINX
-nicht.
+nicht. Geteilte Links verwenden die Adresse, unter der die App geöffnet wurde; lokal erzeugte Links werden nicht
+automatisch zu Produktionslinks.
 
 Für die Offline-PWA braucht der Produktivauftritt HTTPS; lokal genügt `localhost`. Der Service Worker ist nur
 im Produktionsbuild aktiv: `npm run build` und danach `npm run preview`. Nach dem ersten vollständigen Laden bleiben
@@ -57,6 +61,21 @@ App und Katalog für Offline-Aufrufe im Browser verfügbar. Aktualisierungen las
 laden“
 aktivieren; der lokale Auswahlstand bleibt erhalten. `sw.js` nicht mit `immutable` ausliefern und bei einem
 Deployment `dist/` als vollständigen Stand veröffentlichen.
+
+## 📚 Namenskatalog und Rechtstexte
+
+Die laufende App liest ihre drei Demo-Listen aus [`src/catalog/demo.ts`](src/catalog/demo.ts).
+Die aus Wiktionary übernommenen Namen liegen in [`male.json`](src/catalog/male.json) (364 männliche Namen) und
+[`female.json`](src/catalog/female.json) (260 weibliche Namen). [Quellen und Lizenz](src/catalog/SOURCES.md) sind
+dokumentiert. Die Listen sind noch nicht in der App aktiv. Beim Katalogwechsel müssen die Positionsdaten für
+bestehende Links erhalten oder unter einer neuen Katalogversion eingeführt werden. Die Unisex-Produktionsliste fehlt
+noch.
+
+Impressum (`/impressum`) und Datenschutzhinweise (`/datenschutz`) sind im App-Footer als Entwürfe verlinkt.
+Die sichtbaren Texte liegen in [`src/locales/legal.locale.json`](src/locales/legal.locale.json). Die
+[Impressumsnotizen](docs/impressum.md) und der [Datenschutzentwurf](docs/datenschutz.md) werden nicht in den App-Build
+importiert. Vor dem öffentlichen Release die freigegebene Anschrift und einen erreichbaren Kontakt ergänzen,
+den Datenschutztext mit dem Produktivbetrieb abgleichen und erst dann den Entwurfshinweis entfernen.
 
 ## 🌍 Übersetzungen
 
