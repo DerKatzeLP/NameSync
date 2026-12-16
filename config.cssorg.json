@@ -1,0 +1,8 @@
+{
+  "cssFolderPath": "./src/assets",
+  "showLogFiles": false,
+  "showLogFolders": false,
+  "sortCssFiles": true,
+  "sortVueFiles": true,
+  "vueFolderPath": "./src"
+}

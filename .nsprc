@@ -1,0 +1,22 @@
+{
+  "1244623": {
+    "expiry": "2027-01-31",
+    "ignore": true,
+    "reason": "minimatch has potential denial of service via globparts amplification"
+  },
+  "1250818": {
+    "expiry": "2027-01-31",
+    "ignore": true,
+    "reason": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`"
+  },
+  "1251034": {
+    "expiry": "2027-01-31",
+    "ignore": true,
+    "reason": "*"
+  },
+  "1251594": {
+    "expiry": "2027-01-31",
+    "ignore": true,
+    "reason": "*"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "namesync",
+  "version": "0.1.0",
+  "author": "David Fischer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "run-p type-check build-only",
+    "build-only": "vite build",
+    "css-organize": "css-organizer",
+    "dev": "vite",
+    "format": "prettier --write src/",
+    "preview": "vite preview",
+    "robust-precommit": "bash scripts/robustPrecommit.sh",
+    "test": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:unit": "vitest",
+    "tmp-organize": "tmp-organizer",
+    "type-check": "vue-tsc --build"
+  },
+  "dependencies": {
+    "@vueuse/core": "^15.1.0",
+    "chart.js": "^4.6.3",
+    "pinia": "^4.1.0",
+    "primeicons": "^8.1.0",
+    "vue": "^3.5.47",
+    "vue-i18n": "^11.5.2"
+  },
+  "devDependencies": {
+    "@derkatzelp/cssorganizer": "^2.1.1",
+    "@derkatzelp/vuetemplateorganizer": "^1.3.3",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitest/coverage-v8": "^4.1.12",
+    "@vue/test-utils": "^2.6.0",
+    "@vue/tsconfig": "^0.9.1",
+    "npm-run-all2": "^9.1.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vitest": "^4.1.12",
+    "vue-tsc": "^3.4.2"
+  }
+}
