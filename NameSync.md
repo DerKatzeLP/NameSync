@@ -53,9 +53,9 @@ und 20 % für Swipe. Nicht verfügbare Modi werden übersprungen; bei einem offe
 
 ### Swipe
 
-Auf der Karte steht nur der Name. Nach rechts wischen oder „Mag ich“ setzt die Bewertung auf **Ja**; nach links wischen
-oder
-„Mag ich nicht“ setzt sie auf **Nein**. Die Karte folgt der Geste und zeigt die Richtung als Text. Eine kurze Geste
+Auf der Karte steht nur der Name. Nach links wischen oder den linken Button „Mag ich“ drücken setzt die Bewertung
+auf **Ja**; nach rechts wischen oder den rechten Button „Mag ich nicht“ drücken setzt sie auf **Nein**.
+Die Karte folgt der Geste und zeigt die Richtung als Text. Eine kurze Geste
 springt ohne Bewertung zurück. Beschriftete Buttons bieten dieselbe Bedienung ohne Gesten und ohne Farberkennung.
 Anschließend erscheint der nächste offene Name. Bei aktivierter Bewegungsreduktion bleibt die Karte beim Ziehen still.
 

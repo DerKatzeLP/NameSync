@@ -34,12 +34,12 @@
     <div v-else-if="round?.mode === 'swipe'" class="space-y-3 max-sm:mt-auto sm:space-y-5">
       <SwipeCard :entry="swipeEntry" @vote="rateSwipe" />
       <div class="flex justify-center gap-3">
-        <AppButton tone="no" @click="rateCurrent('no')">
-          <i aria-hidden="true" class="pi pi-arrow-left"></i>
-          {{ t('app.ratings.no') }}
-        </AppButton>
         <AppButton tone="yes" @click="rateCurrent('yes')">
+          <i aria-hidden="true" class="pi pi-arrow-left"></i>
           {{ t('app.ratings.yes') }}
+        </AppButton>
+        <AppButton tone="no" @click="rateCurrent('no')">
+          {{ t('app.ratings.no') }}
           <i aria-hidden="true" class="pi pi-arrow-right"></i>
         </AppButton>
       </div>

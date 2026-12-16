@@ -58,24 +58,28 @@ test('rückt Namen und Bewertung bei Duel nur im mobilen Layout nach unten', asy
 test('zeigt die Wischrichtung und speichert nur eine ausreichend weite Geste', async ({ page }) => {
   await startRound(page)
 
+  const yes = page.getByRole('button', { name: 'Mag ich', exact: true })
+  const no = page.getByRole('button', { name: 'Mag ich nicht', exact: true })
+  expect((await yes.boundingBox())!.x).toBeLessThan((await no.boundingBox())!.x)
+
   const card = page.locator('.swipe-card')
   const box = (await card.boundingBox())!
   const x = box.x + box.width / 2
   const y = box.y + box.height / 2
   await page.mouse.move(x, y)
   await page.mouse.down()
-  await page.mouse.move(x - 28, y, { steps: 3 })
+  await page.mouse.move(x + 28, y, { steps: 3 })
   await expect(card.getByText('Mag ich nicht', { exact: true })).toBeVisible()
   await expect(card).not.toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
   await page.mouse.up()
   await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
-  await expect(page.getByText('0 bewertet · 1 offen')).toBeVisible()
+  await expect(page.getByText('0 / 1', { exact: true })).toBeVisible()
 
   await page.mouse.move(x, y)
   await page.mouse.down()
-  await page.mouse.move(x + 90, y, { steps: 6 })
+  await page.mouse.move(x - 90, y, { steps: 6 })
   await expect(card.getByText('Mag ich', { exact: true })).toBeVisible()
   await page.mouse.up()
-  await expect(page.getByText('1 bewertet · 0 offen')).toBeVisible()
+  await expect(page.getByText('1 / 0', { exact: true })).toBeVisible()
   await expect(card).toHaveCount(0)
 })

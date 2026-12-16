@@ -1,6 +1,6 @@
 <template>
   <div
-    :style="{ '--swipe-exit': direction === 'no' ? '-105%' : '105%' }"
+    :style="{ '--swipe-exit': offset < 0 ? '-105%' : '105%' }"
     class="overflow-x-clip"
     @lostpointercapture="cancel"
     @pointercancel="cancel"
@@ -54,8 +54,12 @@ const dragging = ref(false)
 const leaving = ref(false)
 let gesture: { id: number; x: number; y: number; entry: string } | undefined
 const direction = computed(() =>
-  Math.abs(offset.value) < 12 ? undefined : offset.value > 0 ? 'yes' : 'no',
+  Math.abs(offset.value) < 12 ? undefined : voteForOffset(offset.value),
 )
+
+function voteForOffset(x: number) {
+  return x < 0 ? 'yes' : 'no'
+}
 
 function start(event: PointerEvent) {
   if (!props.entry || leaving.value || !event.isPrimary || event.button !== 0) return
@@ -93,7 +97,7 @@ function finish(event: PointerEvent) {
   dragging.value = false
   if (props.entry?.id === entry && Math.abs(offset.value) >= appConfig.swipeDistance) {
     leaving.value = true
-    emit('vote', entry, offset.value > 0 ? 'yes' : 'no')
+    emit('vote', entry, voteForOffset(offset.value))
   } else {
     reset()
   }
