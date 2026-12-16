@@ -10,8 +10,9 @@ und kein Tracking. Der eigene NGINX-Server liefert nur die statischen Dateien de
 ## 1. 🔎 MVP: Start und Filter
 
 Der Startbildschirm bietet eine neue Runde, das Fortsetzen des lokal gespeicherten Stands, das Öffnen eines Links und
-den Vergleich zweier Auswahlstände. Einstellungen sind über ein Zahnrad erreichbar; Impressum und Datenschutz sind von
-dort oder vom Startbildschirm aus zugänglich. Der Betreiber liefert die Rechtstexte.
+den Vergleich zweier Auswahlstände. Sobald ein eigener Stand vorliegt, ist das Zurücksetzen über das Zahnrad
+erreichbar. Impressum und Datenschutzhinweise sind im Footer verlinkt; der Freigabestatus steht in
+der [Roadmap](roadmap.md).
 
 Für jede **neue Runde** ist der Filterassistent verpflichtend. Beim Fortsetzen einer bestehenden Runde werden die
 gespeicherten Filter wiederhergestellt.
@@ -29,13 +30,14 @@ bearbeitbar. Filteränderungen löschen keine vorhandenen Bewertungen.
 
 ### Namenskatalog
 
-Der Projektinhaber stellt die Namensdateien je Geschlechtskategorie bereit. Die App liefert sie statisch aus und hält
-sie für die Offline-Nutzung vor. Jeder Katalogeintrag erhält eine stabile ID; unterschiedliche Schreibweisen wie „Luca“
+Die [Namenslisten](src/catalog/SOURCES.md) werden mit der App ausgeliefert und stehen nach Einrichtung des
+Offline-Caches
+auch ohne Netz bereit. Jeder Katalogeintrag erhält eine stabile ID; unterschiedliche Schreibweisen wie „Luca“
 und „Luka“ bleiben getrennt bewertbar. Herkunft, Sprache und Jahrgang werden im MVP nicht berücksichtigt. Eigene Namen
 lassen sich noch nicht ergänzen.
 
 | Länge  | Buchstaben | Typische Silbenzahl | Beispiele                                   |
-| ------ | ---------- | ------------------- | ------------------------------------------- |
+|--------|------------|---------------------|---------------------------------------------|
 | Kurz   | 2–4        | 1–2                 | Mia, Jan, Leo, Tom, Lia, Noah               |
 | Mittel | 5–7        | 2–3                 | Lukas, David, Hannah, Jonas                 |
 | Lang   | ab 8       | 3–4                 | Alexander, Magdalena, Maximilian, Valentina |
@@ -70,11 +72,11 @@ geteilter Auswahllink stellt die Geschlechtskategorie, Anfangsbuchstaben, Besond
 wieder her. Der Link muss die zufällige Reihenfolge nicht reproduzieren. Beim Öffnen eines fremden Links bietet die App
 eine getrennte Kopie an und überschreibt den gespeicherten eigenen Stand nicht automatisch.
 
-Links sind eigenständige Momentaufnahmen, keine Live-Synchronisierung. Die Kodierung soll ohne Backend möglichst kompakt
-sein; das ursprünglich vorgeschlagene HEX-Format ist nicht vorgegeben. Eine Format- und Katalogversion schützt vor
-falsch zugeordneten Bewertungen. Ungültige Daten oder nicht unterstützte Versionen führen zu einer verständlichen
-Fehlermeldung. Ein URL-Fragment ist als Träger vorgesehen, damit Auswahldaten nicht mit der HTTP-Anfrage an NGINX
-gesendet werden. Die Kodierung ist keine Verschlüsselung: Wer den Link hat, kann den freigegebenen Stand lesen.
+Links sind eigenständige Momentaufnahmen, keine Live-Synchronisierung. Die App speichert den Stand als versionierte
+Bitmasken im URL-Fragment; der Browser sendet dieses Fragment nicht an NGINX. Ungültige Daten und nicht unterstützte
+Versionen werden abgewiesen. Die Kodierung ist keine Verschlüsselung: Wer den Link hat, kann den Stand lesen.
+Änderungen an einer getrennten Kopie bleiben bis zum Verlassen oder Neuladen im Arbeitsspeicher und lassen sich als
+neuer Link sichern.
 
 ### Zwei Auswahlstände vergleichen
 
@@ -82,7 +84,7 @@ Beide Personen spielen zuerst unabhängig und tauschen danach ihre Auswahllinks.
 nebeneinander und verändert sie nicht:
 
 | Bewertung                             | Darstellung                          |
-| ------------------------------------- | ------------------------------------ |
+|---------------------------------------|--------------------------------------|
 | Ja / Ja                               | Gemeinsamer Favorit                  |
 | Ja / Unentschieden                    | Einseitiger Favorit ohne Gegenstimme |
 | Ja / Nein                             | Konflikt                             |
@@ -98,29 +100,18 @@ weder einen zusammengeführten Spielstand noch eine gemeinsame Shortlist.
 
 „Zurücksetzen“ löscht nach Bestätigung Bewertungen, Filter, Fortschritt und den lokal gespeicherten Auswahlstand. Der
 Dialog benennt diese Folgen ausdrücklich und weist darauf hin, dass bereits geteilte Links gültig bleiben.
-**„Abbrechen“** (grau) ist sofort verfügbar. **„Löschen“** (rot) bleibt zunächst deaktiviert und wird erst nach **10
-Sekunden** aktiv; der Countdown ist direkt auf der Schaltfläche sichtbar.
+**„Abbrechen“** ist sofort verfügbar. **„Löschen“** bleibt bis zum Ablauf des sichtbaren Countdowns deaktiviert.
+Der Countdown beträgt derzeit **5 Sekunden** (siehe [`app.config.ts`](src/app.config.ts)).
 
 ## 4. 🛠️ MVP: Technik und Qualität
 
-- **Anwendung:** Vue 3 mit Vite und TypeScript als SPA, Pinia für den App-Zustand und `localStorage` für den lokalen
-  Auswahlstand. Gemeinsame App-Einstellungen liegen zentral in `app.config.ts`.
-- **Oberfläche:** Mobile-First mit Desktop-Unterstützung. Die Oberfläche ist zunächst ausschließlich deutsch; i18n ist
-  von Anfang an mit Vue I18n vorgesehen, und alle UI-Texte liegen in `locales`. Tailwind CSS und PrimeIcons bilden die
-  Grundlage für Styling und Icons. VueUse steht für wiederverwendbare Browser- und Vue-Funktionen bereit. Chart.js ist
-  für optionale Visualisierungen vorgesehen; Diagramme sind keine Voraussetzung für den MVP.
-- **Entwicklungswerkzeuge:** Die `package.json` enthält `@derkatzelp/cssorganizer` und
-  `@derkatzelp/vuetemplateorganizer`. Die npm-Skripte `css-organize` und `tmp-organize` rufen die Organizer auf.
-- **PWA und Hosting:** Statische Bereitstellung auf dem eigenen NGINX-Server. Nach dem ersten erfolgreichen Laden stehen
-  App und Namenskatalog offline zur Verfügung. Filtern, Bewerten, Fortsetzen und der Vergleich aus vorhandenen Links
-  funktionieren dann ohne Netzverbindung auf einem Gerät, auf dem die App bereits verfügbar ist.
-- **Tests:** Umfassende Tests sind Teil des MVP. Vitest deckt insbesondere Filter, Zustandswechsel, Linkkodierung und
-  -prüfung sowie Vergleichsregeln ab. Playwright prüft die zentralen Abläufe auf Mobil- und Desktop-Ansichten, darunter
-  Teilen und Öffnen, getrennte Kopien, Offline-Nutzung und Reset mit Countdown.
-
-Vor der Umsetzung sind die Formate der bereitgestellten Namensdateien und der Links festzulegen. Die Kataloggröße
-bestimmt, welche Kodierung kompakt genug ist; dabei sind realistische Linklängen für Einzel- und Vergleichslinks zu
-prüfen. Die langfristige Unterstützung älterer Katalogversionen ist noch nicht festgelegt.
+- **Anwendung:** Vue 3 mit Vue Router, Vite und TypeScript, Pinia für den Laufzeitzustand und `localStorage` für den
+  eigenen Auswahlstand. Gemeinsame Einstellungen stehen in [`app.config.ts`](src/app.config.ts).
+- **Oberfläche:** Mobile First mit Desktop-Unterstützung. Die Oberfläche ist deutsch; Vue I18n lädt die Texte aus
+  [`src/locales/`](src/locales/). Tailwind CSS und PrimeIcons folgen dem [Designsystem](docs/design.md).
+- **Betrieb:** Nach Einrichtung des Offline-Caches funktionieren Filtern, Bewerten, Fortsetzen und der Vergleich
+  aus vorhandenen Links ohne Netz. Einrichtung und Release-Prüfung stehen in der [README](README.md), die
+  geprüften Browserabläufe in der [Playwright-Übersicht](docs/e2e_overview.md).
 
 ## 5. Post-MVP
 

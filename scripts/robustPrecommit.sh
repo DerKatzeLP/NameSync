@@ -8,12 +8,22 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 UPDATE_MODE=false
-case "$#:${1-}" in
-    0:) ;;
-    1:--update) UPDATE_MODE=true ;;
-    1:--help|1:-h) printf 'Aufruf: %s [--update]\n' "$0"; exit 0 ;;
-    *) printf 'Aufruf: %s [--update]\n' "$0" >&2; exit 2 ;;
-esac
+RUN_E2E=false
+
+usage() {
+    printf 'Aufruf: %s [--update] [--e2e]\n' "$0"
+    printf '  --update  Abhängigkeiten aktualisieren\n'
+    printf '  --e2e     Chromium bereitstellen und Playwright-Tests ausführen\n'
+}
+
+for arg in "$@"; do
+    case "$arg" in
+        --update) UPDATE_MODE=true ;;
+        --e2e) RUN_E2E=true ;;
+        --help|-h) usage; exit 0 ;;
+        *) printf 'Unbekannte Option: %s\n' "$arg" >&2; usage >&2; exit 2 ;;
+    esac
+done
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." || exit 1
 
@@ -40,16 +50,22 @@ else
 fi
 
 if [[ -d src ]]; then
-    STEP_LABELS+=("tmp-organize" "css-organize" "format" "test" "build" "test-e2e")
+    STEP_LABELS+=("tmp-organize" "css-organize" "format" "test" "build")
     STEP_COMMANDS+=(
         "npm run tmp-organize"
         "npm run css-organize"
         "npm run format"
         "npm test"
         "npm run build"
-        "npm run test:e2e:install && npm run test:e2e"
     )
-    STEP_TIMEOUTS+=(300 300 300 300 300 600)
+    STEP_TIMEOUTS+=(300 300 300 300 300)
+    if $RUN_E2E; then
+        STEP_LABELS+=("test-e2e")
+        STEP_COMMANDS+=("npm run test:e2e:install && npm run test:e2e")
+        STEP_TIMEOUTS+=(600)
+    else
+        printf '%b\n' "${YELLOW}ℹ️ Playwright übersprungen. Mit --e2e aktivieren.${NC}"
+    fi
 else
     printf '%b\n' "${YELLOW}ℹ️ Kein src/-Verzeichnis: App-Prüfungen werden übersprungen.${NC}"
 fi

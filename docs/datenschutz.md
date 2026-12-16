@@ -2,6 +2,8 @@
 
 > **Vor Veröffentlichung:** Die offenen Punkte im [Frage-und-Antwort-Bereich](#fragen-und-antworten) ergänzen.
 > Die vorgeschlagenen Rechtsgrundlagen und Fristen sind noch nicht bestätigt.
+> Dieser Arbeitsentwurf ist nicht Teil des App-Builds. Die sichtbare Entwurfsfassung unter `/datenschutz` wird in
+> [`legal.locale.json`](../src/locales/legal.locale.json) gepflegt und enthält keine nicht freigegebenen Kontaktdaten.
 
 ## Verantwortlicher
 
@@ -37,7 +39,8 @@ Bereits versandte Links lassen sich durch einen lokalen Reset nicht widerrufen.
 
 ## Kontakt per E-Mail
 
-Wenn du mir eine E-Mail sendest, verwende ich deine Absenderadresse und den Inhalt zur Bearbeitung deiner Anfrage.
+Für die App ist noch kein E-Mail-Kontakt freigegeben. Sobald ein Kontakt eingerichtet ist, im finalen Text ergänzen,
+wie Absenderadresse und Nachrichteninhalt zur Bearbeitung von Anfragen verarbeitet und gelöscht werden.
 
 ## Deine Rechte
 
@@ -61,10 +64,12 @@ vom konkreten Angebot ab.
 Siehe [Landesanstalt für Medien NRW](https://medienanstalt-nrw.de/aufsicht/transparenz-im-internet.html)
 und [§ 5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html).
 
-**Deine Antwort:** [Bestätigen, ob die im Entwurf genannte Anschrift für die Veröffentlichung vorgesehen ist,
-oder eine geeignete andere Zustellanschrift angeben.]
+**Deine Antwort:** Die im Entwurf genannte Anschrift bleibt vorerst unveröffentlicht.
+[Vor Veröffentlichung eine freigegebene Zustellanschrift ergänzen.]
 
 **2. Welche E-Mail-Adresse soll für Datenschutzanfragen veröffentlicht werden?**
+
+Die unten genannte Adresse ist vorerst nicht für die Veröffentlichung freigegeben.
 
 **Antwort:** info@david-fischer.dev
 

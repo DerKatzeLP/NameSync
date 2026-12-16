@@ -1,18 +1,20 @@
 # 📄 Impressum – Entwurf
 
 > **Vor Veröffentlichung:** Platzhalter ersetzen und prüfen, welche Pflichtangaben auf den Betrieb zutreffen.
-> Erst die ausgefüllte Fassung in der App veröffentlichen und von jeder Ansicht aus erreichbar machen.
+> `/impressum` ist bereits im App-Footer erreichbar und als Entwurf gekennzeichnet. Die sichtbaren Texte liegen in
+> [`legal.locale.json`](../src/locales/legal.locale.json).
 
 ## Anbieter
 
-[Vollständiger Name bzw. Firma]  
-[Straße und Hausnummer]  
-[PLZ und Ort, Land]
+David Fischer (Privatperson)
+
+[Freigegebene Anschrift mit Straße, Hausnummer, PLZ, Ort und Land]
 
 ## Kontakt
 
-E-Mail: [Kontaktadresse]  
-[Weiterer direkter Kontaktweg, z. B. Telefonnummer]
+E-Mail: [Erreichbare, zur Veröffentlichung freigegebene Kontaktadresse]
+
+[Weiterer direkter Kontaktweg, soweit erforderlich]
 
 ## Weitere Angaben, falls zutreffend
 

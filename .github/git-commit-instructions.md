@@ -1,2 +1,1 @@
-Write commit messages in german. Write a short description of the changes made in the commit message. List all changes
-made in the commit message.
+Schreibe Commit-Nachrichten auf Deutsch: Verwende einen kurzen Betreff und liste die Änderungen im Nachrichtentext auf.

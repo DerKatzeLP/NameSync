@@ -10,7 +10,7 @@ Die gemeinsamen Tailwind-v4-Tokens stehen in [`src/assets/main.css`](../src/asse
 Verwende ihre semantischen Klassen (z. B. `bg-canvas`, `text-ink`) statt eigener Farbwerte in den Views.
 
 | Rolle                                                   | Tailwind-Token                   | Farbe                             |
-| ------------------------------------------------------- | -------------------------------- | --------------------------------- |
+|---------------------------------------------------------|----------------------------------|-----------------------------------|
 | Creme, App-Hintergrund                                  | `canvas`                         | `#FFF8EC`                         |
 | Papier, neutrale Karten und Eingaben                    | `paper`                          | `#FFFEFA`                         |
 | Haupttext / Begleittext                                 | `ink` / `muted`                  | `#252E29` / `#526057`             |
@@ -37,8 +37,8 @@ Verwende ihre semantischen Klassen (z. B. `bg-canvas`, `text-ink`) statt eigener
 - Der Footer mit den Rechtshinweisen bleibt am unteren Bildschirmrand sichtbar. Lange Ansichten scrollen
   weiterhin, und der Footer behält am Seitenende seinen Platz im Layout.
 - Links sind appweit ohne Unterstreichung. Der sichtbare Tastaturfokus bleibt erhalten.
-- Die Schrift bleibt lokal (Systemschrift), Bedienelemente sind mindestens 44 px hoch und Tastaturfokus bleibt
-  sichtbar. Auswahlzustände haben Beschriftungen bzw. native Zustände; Farbe ist nicht der einzige Hinweis.
+- Die App verwendet Systemschriften. Buttons, Auswahlkacheln und Eingabefelder haben mindestens 44 px Höhe.
+  Auswahlzustände haben Beschriftungen bzw. native Zustände; Farbe ist nicht der einzige Hinweis.
   Optionale Farbtransitionen respektieren `prefers-reduced-motion`.
 
 HTML-Theme-Farbe, PWA-Manifest und App-Icon greifen Salbei und Creme bzw. Apricot auf und werden bei einer Änderung
