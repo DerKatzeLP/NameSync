@@ -22,13 +22,13 @@
         }}
       </p>
       <p>{{ t('links.copyNotice') }}</p>
-      <button class="link-action" @click="emit('edit', payload.selection)">
+      <button class="link-action" @click="edit(payload.selection)">
         {{ t('links.editCopy') }}
       </button>
       <button
         v-if="own"
         class="link-action ml-2"
-        @click="emit('opened', { kind: 'comparison', left: own, right: payload.selection })"
+        @click="show({ kind: 'comparison', left: own, right: payload.selection })"
       >
         {{ t('links.compareWithOwn') }}
       </button>
@@ -96,9 +96,10 @@
   </p>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute, useRouter } from 'vue-router'
 import { demoCatalog } from '@/catalog/demo'
 import { compareSelections, type ComparisonGroup, groups } from '@/comparison'
 import ShareLink from '@/components/ShareLink.vue'
@@ -107,39 +108,58 @@ import {
   type LinkPayload,
   makeSelectionUrl,
   readSelectionLink,
+  selectionFragment,
   SelectionLinkError,
 } from '@/selectionLink'
+import { useSelectionStore } from '@/stores/selection'
 
-const props = defineProps<{
+defineProps<{
   mode: 'import' | 'compare'
-  payload: LinkPayload | undefined
-  initialError: SelectionLinkError['reason'] | undefined
-  own: Selection | null
 }>()
-const emit = defineEmits<{ opened: [payload: LinkPayload]; edit: [selection: Selection] }>()
 const { t } = useI18n()
+const router = useRouter()
+const route = useRoute()
+const store = useSelectionStore()
+const own = computed(() => store.ownSelection)
 const input = ref('')
 const first = ref('')
 const second = ref('')
-const error = ref(props.initialError)
+const payload = ref<LinkPayload>()
+const error = ref<SelectionLinkError['reason']>()
 const filter = ref<ComparisonGroup | 'all' | 'same' | 'outside'>('all')
 
 watch(
-  () => [props.payload, props.initialError] as const,
-  ([payload, initialError]) => {
-    error.value = initialError
+  () => route.hash,
+  (hash) => {
+    error.value = undefined
+    payload.value = undefined
     filter.value = 'all'
-    if (payload?.kind === 'comparison') {
-      first.value = makeSelectionUrl({ kind: 'selection', selection: payload.left })
-      second.value = makeSelectionUrl({ kind: 'selection', selection: payload.right })
+    if (!hash.startsWith('#ns=')) {
+      input.value = ''
+      first.value = ''
+      second.value = ''
+      return
+    }
+    try {
+      const data = readSelectionLink(hash)
+      payload.value = data
+      if (data.kind === 'comparison') {
+        first.value = makeSelectionUrl({ kind: 'selection', selection: data.left })
+        second.value = makeSelectionUrl({ kind: 'selection', selection: data.right })
+      } else {
+        input.value = makeSelectionUrl(data)
+      }
+    } catch (cause) {
+      if (!(cause instanceof SelectionLinkError)) throw cause
+      error.value = cause.reason
     }
   },
   { immediate: true },
 )
 
 const rows = computed(() => {
-  if (props.payload?.kind !== 'comparison') return []
-  return compareSelections(demoCatalog, props.payload.left, props.payload.right).filter(
+  if (payload.value?.kind !== 'comparison') return []
+  return compareSelections(demoCatalog, payload.value.left, payload.value.right).filter(
     (row) =>
       filter.value === 'all' ||
       filter.value === row.group ||
@@ -150,11 +170,24 @@ const rows = computed(() => {
 
 function parse(action: () => LinkPayload) {
   try {
-    emit('opened', action())
+    show(action())
   } catch (cause) {
     if (!(cause instanceof SelectionLinkError)) throw cause
     error.value = cause.reason
   }
+}
+
+function show(data: LinkPayload) {
+  error.value = undefined
+  void router.push({
+    name: data.kind === 'comparison' ? 'compare' : 'import',
+    hash: selectionFragment(data),
+  })
+}
+
+function edit(selection: Selection) {
+  store.openCopy(selection)
+  void router.push({ name: 'copy-results' })
 }
 
 function open() {

@@ -5,6 +5,8 @@ import 'primeicons/primeicons.css'
 import './assets/main.css'
 import de from './locales/de'
 import App from './App.vue'
+import { createAppRouter } from './router'
+import { useSelectionStore } from './stores/selection'
 
 const i18n = createI18n({
   legacy: false,
@@ -13,4 +15,8 @@ const i18n = createI18n({
   messages: { de },
 })
 
-createApp(App).use(i18n).use(createPinia()).mount('#app')
+const pinia = createPinia()
+useSelectionStore(pinia).restore()
+const router = createAppRouter(pinia)
+const app = createApp(App).use(i18n).use(pinia).use(router)
+void router.isReady().then(() => app.mount('#app'))

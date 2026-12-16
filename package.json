@@ -24,7 +24,8 @@
     "pinia": "^4.1.0",
     "primeicons": "^8.1.0",
     "vue": "^3.5.47",
-    "vue-i18n": "^11.5.2"
+    "vue-i18n": "^11.5.2",
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
     "@derkatzelp/cssorganizer": "^2.1.1",

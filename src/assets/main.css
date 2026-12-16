@@ -1,1 +1,31 @@
 @import 'tailwindcss';
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid #94a3b8;
+  border-radius: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+}
+
+input.action,
+select.action {
+  display: inline-block;
+}
+
+.action.primary {
+  color: white;
+  background: #065f46;
+  border-color: #065f46;
+}
+
+.action:disabled {
+  opacity: 0.55;
+}
+
+.action[aria-pressed='true'] {
+  outline: 2px solid #0f172a;
+  outline-offset: 1px;
+}

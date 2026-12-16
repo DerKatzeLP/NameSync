@@ -13,6 +13,8 @@ export type LinkPayload =
   | { kind: 'selection'; selection: Selection }
   | { kind: 'comparison'; left: Selection; right: Selection }
 
+export const linkPaths = { selection: '/link', comparison: '/vergleich' } as const
+
 export class SelectionLinkError extends Error {
   constructor(readonly reason: 'invalidLink' | 'unsupportedLink') {
     super(reason)
@@ -132,8 +134,8 @@ export function readSelectionLink(input: string): LinkPayload {
 }
 
 export function makeSelectionUrl(payload: LinkPayload) {
-  const url = new URL(window.location.href)
-  url.search = ''
+  const base = new URL(import.meta.env.BASE_URL, window.location.origin)
+  const url = new URL(linkPaths[payload.kind].slice(1), base)
   url.hash = selectionFragment(payload)
   return url.href
 }

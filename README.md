@@ -4,13 +4,13 @@ NameSync ist eine geplante Webapp für Paare auf Vornamensuche. Beide filtern un
 tauschen ihre Auswahlstände per Link und finden im Vergleich gemeinsame Favoriten. Auch das Vergleichsergebnis lässt
 sich als Link teilen.
 
-🚧 **Projektstand:** Namensauswahl, Teilen und Vergleich sind mit einem Demo-Katalog verfügbar. Die Offline-PWA
-folgen.
+🚧 **Projektstand:** Namensauswahl, Teilen und Vergleich sind mit einem Demo-Katalog verfügbar. Die Offline-PWA folgt.
 Der MVP ist eine deutschsprachige, offlinefähige PWA für Smartphone und Desktop. Die App-Dateien werden statisch
 über NGINX ausgeliefert; Bewertungen
 und Vergleiche bleiben auf dem Gerät – ohne Konto, Backend, externe Dienste oder Tracking.
 
-🛠️ **Technik:** Vue 3, Vite, TypeScript und Pinia; lokale Speicherung im Browser, Unit-Tests mit Vitest und E2E-Tests
+🛠️ **Technik:** Vue 3, Vue Router, Vite, TypeScript und Pinia; lokale Speicherung im Browser, Unit-Tests mit Vitest und
+E2E-Tests
 mit
 Playwright. Die [package.json](package.json) enthält außerdem Vue I18n, VueUse, Tailwind CSS, PrimeIcons und Chart.js
 für optionale Diagramme. Für die beiden Organizer von `@derkatzelp` sind `npm run css-organize` und
@@ -32,6 +32,23 @@ Referenzzeitpunkt als ISO-Zeitstempel mit Zeitzone. Die Ansicht zeigt ihn in Ber
 
 Nach Änderungen den Dev-Server neu starten bzw. mit `npm run build` neu bauen. Vite gibt aus der Umgebung nur
 diese beiden Werte an die App weiter. Sie sind öffentlich; Zugangsdaten gehören nicht in Client-Variablen.
+
+## 🌐 Statisch mit NGINX hosten
+
+Mit `npm run build` bauen und den **Inhalt** von `dist/` in den Document Root kopieren. Im bestehenden NGINX-Serverblock
+genügt für NameSync am Domain-Root dieser SPA-Fallback. Pfad bei Bedarf anpassen:
+
+```nginx
+root /var/www/namesync;
+
+location / {
+    try_files $uri $uri/ /index.html;
+}
+```
+
+Damit funktionieren auch direkte Aufrufe und Neuladen auf `/ueber`, `/ergebnisse`, `/link` und `/vergleich`.
+Kein Proxy oder Anwendungsserver ist nötig. Die Auswahldaten stehen weiterhin im `#ns=…`-Fragment und erreichen NGINX
+nicht.
 
 ## 🧪 Lokale Precommit-Prüfung
 
