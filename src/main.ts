@@ -1,9 +1,10 @@
 import { createApp } from 'vue'
+import { createPinia } from 'pinia'
 import { createI18n } from 'vue-i18n'
 import 'primeicons/primeicons.css'
 import './assets/main.css'
 import de from './locales/de'
-import AboutView from './views/AboutView.vue'
+import App from './App.vue'
 
 const i18n = createI18n({
   legacy: false,
@@ -12,4 +13,4 @@ const i18n = createI18n({
   messages: { de },
 })
 
-createApp(AboutView).use(i18n).mount('#app')
+createApp(App).use(i18n).use(createPinia()).mount('#app')

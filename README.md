@@ -4,7 +4,8 @@ NameSync ist eine geplante Webapp für Paare auf Vornamensuche. Beide filtern un
 tauschen ihre Auswahlstände per Link und finden im Vergleich gemeinsame Favoriten. Auch das Vergleichsergebnis lässt
 sich als Link teilen.
 
-🚧 **Projektstand:** Die About-Ansicht ist verfügbar; Namensauswahl, Vergleich und Offline-PWA sind noch geplant.
+🚧 **Projektstand:** Die lokale Namensauswahl ist mit einem Demo-Katalog verfügbar. Teilen, Vergleich und Offline-PWA
+folgen.
 Der MVP ist eine deutschsprachige, offlinefähige PWA für Smartphone und Desktop. Die App-Dateien werden statisch
 über NGINX ausgeliefert; Bewertungen
 und Vergleiche bleiben auf dem Gerät – ohne Konto, Backend, externe Dienste oder Tracking.
@@ -17,13 +18,15 @@ für optionale Diagramme. Für die beiden Organizer von `@derkatzelp` sind `npm 
 Der Template-Organizer hängt `vueFolderPath` an die Projektwurzel an: In `config.tmporg.json` deshalb `/src` statt
 `./src` verwenden.
 
-📖 Das [Produktkonzept](NameSync.md) beschreibt den MVP. Weitere Spielmodi, die gemeinsame Shortlist und offene Fragen
+📖 Das [Produktkonzept](NameSync.md) beschreibt den MVP; die [Roadmap](roadmap.md) hält den Umsetzungsstand fest. Weitere
+Spielmodi, die gemeinsame Shortlist und offene Fragen
 stehen unter [Post-MVP](NameSync.md#5-post-mvp).
 
 ## ℹ️ Start und Build-Informationen
 
-Installiere die Abhängigkeiten mit `npm ci` und starte die App mit `npm run dev`. Aktuell öffnet sich direkt die
-About-Ansicht. Lege bei Bedarf eine lokale `.env` auf Basis von [`.env.example`](.env.example) an, ohne eine
+Installiere die Abhängigkeiten mit `npm ci` und starte die App mit `npm run dev`. Über „Neue Runde“ gelangst du zum
+Filterassistenten; „Über NameSync“ öffnet die Build-Informationen. Lege bei Bedarf eine lokale `.env` auf Basis von [
+`.env.example`](.env.example) an, ohne eine
 vorhandene `.env` zu überschreiben. `VITE_VERSION` setzt die angezeigte Version; `VITE_DATE` ist der
 Referenzzeitpunkt als ISO-Zeitstempel mit Zeitzone. Die Ansicht zeigt ihn in Berliner Zeit an.
 
