@@ -8,6 +8,7 @@
     "build": "run-p type-check build-only",
     "build-only": "vite build",
     "css-organize": "css-organizer",
+    "deploy": "bash scripts/deploy.sh",
     "dev": "vite",
     "format": "prettier --write src/",
     "prebuild": "npm run updateDateVersion",

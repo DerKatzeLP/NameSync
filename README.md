@@ -134,6 +134,30 @@ App und Katalog für Offline-Aufrufe im Browser verfügbar. Aktualisierungen las
 laden“ aktivieren; der lokal gespeicherte Auswahlstand bleibt erhalten, eine ungespeicherte Kopie nicht. `sw.js`
 nicht mit `immutable` ausliefern und `dist/` bei einem Deployment vollständig veröffentlichen.
 
+### 🚀 Auf dem Raspberry Pi veröffentlichen
+
+Bei eingerichtetem NameSync-Container, HTTPS und SSH-Zugang im NameSync-Repo unter Bash (z. B. WSL):
+
+```sh
+nvm use
+npm run deploy -- pi@192.168.178.21
+```
+
+[`scripts/deploy.sh`](scripts/deploy.sh) baut lokal mit `npm ci` und `npm run build`, lädt nur den Inhalt von `dist/`
+in ein neues Release unter `~/namesync-webspace/releases/` und schaltet `current` nach vollständigem Upload atomar
+um. Es prüft anschließend `/`, `/ueber`, `/manifest.webmanifest` und `/sw.js` gegen die veröffentlichten Dateien.
+Das vorherige Release wird ausgegeben und bleibt erhalten; NGINX muss nicht neu geladen werden.
+
+Ein Rollback auf ein vorhandenes vollständiges Release benötigt keinen Build oder Upload. Ersetze den Beispielnamen
+durch das gewünschte Release:
+
+```sh
+npm run deploy -- pi@192.168.178.21 --rollback release.A1b2C3d4
+```
+
+Schlägt die HTTPS-Prüfung fehl, wurde `current` bereits umgeschaltet; bei Bedarf das vorherige Release reaktivieren.
+Der Bereinigungstimer des Hauptfrontends verwaltet diese Releases nicht.
+
 ## 📄 Rechtstexte
 
 Impressum (`/impressum`) und Datenschutzhinweise (`/datenschutz`) sind außerhalb der Spielrunde im Footer verlinkt.
