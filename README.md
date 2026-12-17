@@ -75,6 +75,8 @@ Die Einstellungen stehen zentral in [`src/app.config.ts`](src/app.config.ts):
 
 Die [Namenslisten und ihre Quellen](src/catalog/SOURCES.md) werden über [`src/catalog/index.ts`](src/catalog/index.ts)
 eingebunden. Quellen und Lizenz sind auch in der App unter „Über NameSync“ verlinkt.
+Im Filterassistenten kannst du unter „Namensumfang“ auch **2025 (Rostock)** wählen. Diese regionale Auswahl enthält
+179 männliche und 188 weibliche Namen, die dort 2025 beurkundet wurden.
 
 ### Build-Informationen
 

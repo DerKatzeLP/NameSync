@@ -11,8 +11,9 @@
       "invalidDate": "Ungültiges Build-Datum",
       "maleFullSource": "Alle Jungennamen · vornamen-weltweit.de",
       "maleSource": "Männliche Vornamen · Wiktionary-Revision 10775947",
-      "status": "NameSync verwendet die importierten Wiktionary-Listen für weibliche und männliche Namen. Nach dem ersten vollständigen Laden funktioniert NameSync auch offline.",
-      "status": "NameSync bietet eine gängige und eine vollständige Liste für weibliche und männliche Namen. Nach dem ersten vollständigen Laden funktioniert NameSync auch offline.",
+      "rostockCredit": "„2025 (Rostock)“ enthält Namen aus den vollständigen Listen, die 2025 in Rostock beurkundet wurden. Die Auswahl ist regional, keine bundesweite Rangliste.",
+      "rostockSource": "Vornamen von Neugeborenen 2025 · Standesamt Rostock (CC0 1.0)",
+      "status": "NameSync bietet gängige Namen, die regionale Auswahl 2025 und die vollständigen Listen. Nach dem ersten vollständigen Laden funktioniert NameSync auch offline.",
       "title": "Über NameSync",
       "unavailable": "Nicht angegeben",
       "version": "Version"

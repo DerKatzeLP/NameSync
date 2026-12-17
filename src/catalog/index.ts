@@ -1,14 +1,16 @@
 import { type Gender, genders, type NameEntry, nameLists } from '@/selection'
 import female from './female.json'
 import femaleFull from './female_full.json'
+import femaleModern from './female_modern.json'
 import male from './male.json'
 import maleFull from './male_full.json'
+import maleModern from './male_modern.json'
 
 const unisex = ['Alex', 'Charlie', 'Jamie', 'Kim', 'Luca', 'Luka', 'Robin', 'Sascha']
 const names: Record<Gender, Record<(typeof nameLists)[number], string[]>> = {
-  female: { common: female, all: femaleFull },
-  male: { common: male, all: maleFull },
-  unisex: { common: unisex, all: unisex },
+  female: { common: female, all: femaleFull, '2025': femaleModern },
+  male: { common: male, all: maleFull, '2025': maleModern },
+  unisex: { common: unisex, all: unisex, '2025': [] },
 }
 
 const entries = new Map<string, NameEntry>()

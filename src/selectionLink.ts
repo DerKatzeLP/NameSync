@@ -23,7 +23,10 @@ export class SelectionLinkError extends Error {
 }
 
 const prefix = '#ns='
-const formatVersion = '3'
+// Keep the original wire layout for links without the 2025 list.
+const baseFormat = '3'
+const extendedFormat = '4'
+type LinkFormat = typeof baseFormat | typeof extendedFormat
 // The roster and its order are part of the catalog version, not the UI sort order.
 const ids = catalog.map(({ id }) => id).sort()
 
@@ -45,29 +48,32 @@ function invalid(): never {
   throw new SelectionLinkError('invalidLink')
 }
 
-function encode(selection: Selection, layout = currentLayout, includeNameList = true) {
+function encode(selection: Selection, format: LinkFormat) {
   const { filters, votes } = selection
   const gender = genders.indexOf(filters.gender)
-  const letters = layout.wire[gender]!
-  const bytes = new Uint8Array(layout.byteLength)
+  const letters = currentLayout.wire[gender]!
+  const headerLength = format === extendedFormat ? 2 : 1
+  const bytes = new Uint8Array(currentLayout.byteLength + headerLength - 1)
+  const nameListIndex = nameLists.indexOf(filters.nameList)
   bytes[0] =
     gender |
     (hyphenOptions.indexOf(filters.hyphen) << 2) |
-    (includeNameList && filters.nameList === 'all' ? 1 << 7 : 0) |
+    (format === baseFormat && nameListIndex === 1 ? 1 << 7 : 0) |
     lengths.reduce(
       (bits, length, index) => bits | (Number(filters.lengths.includes(length)) << (index + 4)),
       0,
     )
+  if (format === extendedFormat) bytes[1] = nameListIndex
 
   function setBit(offset: number) {
-    const index = 1 + (offset >> 3)
+    const index = headerLength + (offset >> 3)
     bytes[index] = bytes[index]! | (1 << (offset % 8))
   }
 
   letters.forEach((letter, index) => {
     if (filters.letters.includes(letter)) setBit(index)
   })
-  layout.roster.forEach((id, index) => {
+  currentLayout.roster.forEach((id, index) => {
     if (votes[id]) setBit(letters.length + index * 2 + Number(votes[id] === 'no'))
   })
 
@@ -77,19 +83,21 @@ function encode(selection: Selection, layout = currentLayout, includeNameList = 
     .replace(/=+$/, '')
 }
 
-function decode(encoded: string, layout: typeof currentLayout, includeNameList = true): Selection {
-  const encodedLength = Math.ceil((layout.byteLength * 8) / 6)
+function decode(encoded: string, format: LinkFormat): Selection {
+  const headerLength = format === extendedFormat ? 2 : 1
+  const encodedLength = Math.ceil(((currentLayout.byteLength + headerLength - 1) * 8) / 6)
   if (encoded.length !== encodedLength || !/^[A-Za-z0-9_-]+$/.test(encoded)) invalid()
   const bytes = atob(encoded.replaceAll('-', '+').replaceAll('_', '/'))
   const header = bytes.charCodeAt(0)
   const genderIndex = header & 3
   const gender = genders[genderIndex]
-  const nameList = includeNameList && header & (1 << 7) ? nameLists[1] : nameLists[0]
+  const nameList = nameLists[format === extendedFormat ? bytes.charCodeAt(1) : header >> 7]
   const hyphen = hyphenOptions[(header >> 2) & 3]
-  if (!gender || !hyphen) invalid()
+  if (!gender || !hyphen || !nameList) invalid()
 
-  const getBit = (offset: number) => (bytes.charCodeAt(1 + (offset >> 3)) >> (offset % 8)) & 1
-  const letters = layout.wire[genderIndex]!
+  const getBit = (offset: number) =>
+    (bytes.charCodeAt(headerLength + (offset >> 3)) >> (offset % 8)) & 1
+  const letters = currentLayout.wire[genderIndex]!
   const filters: Selection['filters'] = {
     gender,
     nameList,
@@ -102,7 +110,7 @@ function decode(encoded: string, layout: typeof currentLayout, includeNameList =
   // A selection can only be created from a nonempty filtered pool.
   if (!catalogFor(nameList).some((entry) => matches(entry, filters))) invalid()
   const votes: Selection['votes'] = {}
-  layout.roster.forEach((id, index) => {
+  currentLayout.roster.forEach((id, index) => {
     const bit = letters.length + index * 2
     const yes = getBit(bit)
     const no = getBit(bit + 1)
@@ -111,17 +119,19 @@ function decode(encoded: string, layout: typeof currentLayout, includeNameList =
   })
   const result = { filters, votes }
   // Reject reserved bits and noncanonical Base64 padding bits.
-  if (encode(result, layout, includeNameList) !== encoded) invalid()
+  if (encode(result, format) !== encoded) invalid()
   if (!isGenderEnabled(gender)) throw new SelectionLinkError('disabledGenderLink')
   return result
 }
 
 export function selectionFragment(payload: LinkPayload) {
-  const data =
-    payload.kind === 'selection'
-      ? encode(payload.selection)
-      : `${encode(payload.left)}.${encode(payload.right)}`
-  return `${prefix}${formatVersion}.${appConfig.catalogVersion}.${data}`
+  const selections =
+    payload.kind === 'selection' ? [payload.selection] : [payload.left, payload.right]
+  const format = selections.some(({ filters }) => filters.nameList === '2025')
+    ? extendedFormat
+    : baseFormat
+  const data = selections.map((selection) => encode(selection, format)).join('.')
+  return `${prefix}${format}.${appConfig.catalogVersion}.${data}`
 }
 
 export function readSelectionLink(input: string): LinkPayload {
@@ -139,13 +149,16 @@ export function readSelectionLink(input: string): LinkPayload {
   if (!fragment.startsWith(prefix)) invalid()
   const [version, catalogVersion, left, right, ...rest] = fragment.slice(prefix.length).split('.')
   if (!version || !catalogVersion || !left || rest.length) invalid()
-  if (version !== formatVersion || catalogVersion !== appConfig.catalogVersion) {
+  if (
+    (version !== baseFormat && version !== extendedFormat) ||
+    catalogVersion !== appConfig.catalogVersion
+  ) {
     throw new SelectionLinkError('unsupportedLink')
   }
-  const selection = decode(left, currentLayout)
+  const selection = decode(left, version)
   return right === undefined
     ? { kind: 'selection', selection }
-    : { kind: 'comparison', left: selection, right: decode(right, currentLayout) }
+    : { kind: 'comparison', left: selection, right: decode(right, version) }
 }
 
 export function makeSelectionUrl(payload: LinkPayload) {

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { catalog } from '@/catalog'
+import { catalog, catalogFor } from '@/catalog'
+import femaleModern from '@/catalog/female_modern.json'
+import maleModern from '@/catalog/male_modern.json'
 import { compareSelections } from '@/comparison'
 import { filterLetters, makeFilters, type Selection } from '@/selection'
 import { readSelectionLink, selectionFragment } from '@/selectionLink'
@@ -14,6 +16,18 @@ const right: Selection = {
 }
 
 describe('Auswahllinks', () => {
+  it('verwendet für 2025 genau die beiden regionalen Listen, ohne neue Katalogpositionen einzuführen', () => {
+    const regional = catalogFor('2025')
+    const allIds = new Set(catalogFor('all').map(({ id }) => id))
+    expect(regional.filter(({ gender }) => gender === 'female').map(({ name }) => name)).toEqual(
+      femaleModern,
+    )
+    expect(regional.filter(({ gender }) => gender === 'male').map(({ name }) => name)).toEqual(
+      maleModern,
+    )
+    expect(regional.every(({ id }) => allIds.has(id))).toBe(true)
+  })
+
   it('lehnt eine Auswahl mit deaktivierter Namenskategorie ab', () => {
     const selection: Selection = { filters: makeFilters(catalog, 'unisex'), votes: {} }
     expect(() => readSelectionLink(selectionFragment({ kind: 'selection', selection }))).toThrow(
@@ -58,6 +72,22 @@ describe('Auswahllinks', () => {
       kind: 'selection',
       selection,
     })
+  })
+
+  it('teilt den Namensumfang 2025 auch zusammen mit einem anderen Namensumfang', () => {
+    const selection: Selection = {
+      filters: makeFilters(catalog, 'male', '2025'),
+      votes: { 'male:Emil': 'yes', 'male:Yannick': 'no' },
+    }
+    for (const payload of [
+      { kind: 'selection', selection },
+      { kind: 'comparison', left: selection, right },
+      { kind: 'comparison', left: right, right: selection },
+    ] as const) {
+      const fragment = selectionFragment(payload)
+      expect(fragment).toMatch(/^#ns=4\.names-2\./)
+      expect(readSelectionLink(fragment)).toEqual(payload)
+    }
   })
 
   it.each([

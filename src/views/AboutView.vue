@@ -36,6 +36,13 @@
           >
         </li>
       </ul>
+      <p>{{ t('aboutView.rostockCredit') }}</p>
+      <a
+        class="app-link"
+        href="https://www.opendata-hro.de/de/dataset/vornamen_von_neugeborenen_2025"
+      >
+        {{ t('aboutView.rostockSource') }}
+      </a>
     </AppCollapser>
     <AppCollapser :title="t('legal.imprint.title')">
       <LegalContent page="imprint" />

@@ -25,7 +25,7 @@ Beide Vergleichsdatensätze stehen unter [CC0 1.0](https://creativecommons.org/p
 Für den Abgleich genügt eine Vergabe an beliebiger Vornamensposition. Schreibweisen werden nach NFC-Normalisierung
 exakt verglichen; Reihenfolge und Schreibweise der Ausgangsliste bleiben erhalten. Die Auswahl ist regional,
 keine bundesweite Rangliste. Nicht enthaltene Namen können andernorts vergeben worden sein. Die beiden
-`*_modern.json`-Dateien sind nicht in die App eingebunden.
+`*_modern.json`-Dateien stehen in der App unter „2025 (Rostock)“ zur Auswahl.
 
 Die beiden Wiktionary-Listen stehen unter
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Ihre Listeneinträge wurden von HTML
@@ -33,5 +33,5 @@ befreit, nach Unicode NFC normalisiert und als JSON gespeichert. Die vollständi
 vornamen-weltweit.de; für diese Daten wird hier keine Lizenzangabe gemacht. Die Einträge sind nicht redaktionell
 verifiziert.
 
-Die Wiktionary- und die vollständigen Listen werden über [`index.ts`](index.ts) geladen. Quellen und Lizenzangabe sind in der App unter
+Alle Listen werden über [`index.ts`](index.ts) geladen. Quellen und Lizenzangabe sind in der App unter
 „Über NameSync“ verlinkt. Unisex ist im MVP deaktiviert; `index.ts` enthält dafür weiterhin eine Beispielliste.
