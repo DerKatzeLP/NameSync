@@ -4,8 +4,8 @@ NameSync ist eine mobile Webapp für Paare auf Vornamensuche. Beide bewerten Nam
 Auswahlstände per Link und vergleichen ihre Favoriten. Die deutschsprachige PWA funktioniert nach der Einrichtung
 des Offline-Caches auch ohne Netz. Sie verarbeitet Bewertungen lokal, ohne Konto, Backend oder Tracking.
 
-🚧 Der MVP ist umgesetzt, aber noch nicht veröffentlicht. Das [Produktkonzept](NameSync.md) beschreibt die Funktionen
-und den [Post-MVP](NameSync.md#5-post-mvp); die [Roadmap](roadmap.md) hält die offenen Release-Schritte fest.
+Das [Produktkonzept](NameSync.md) beschreibt die Funktionen und die [Ideen für den Ausbau](NameSync.md#5-post-mvp).
+Den Stand der Veröffentlichung und die noch offenen Freigabeschritte findest du in der [Roadmap](roadmap.md).
 
 **Schnellnavigation:** [Lokal starten](#lokal-starten) · [NameSync benutzen](#namesync-benutzen) ·
 [Konfiguration](#konfiguration) · [Am Code arbeiten](#am-code-arbeiten) · [Hosting](#statisch-mit-nginx-hosten) ·
@@ -54,8 +54,14 @@ Ein Backend, eine Datenbank, globale npm-Pakete oder eine `.env` sind zum Starte
 
 ### Produktionsbuild lokal ansehen
 
-Der Service Worker und der Offline-Cache sind im Entwicklungsserver nicht aktiv. Für eine produktionsnahe
-Vorschau zuerst die Typen prüfen und den Build in `dist/` erstellen:
+Der Service Worker und der Offline-Cache sind im Entwicklungsserver nicht aktiv. Lege vor dem ersten
+`npm run build` eine `.env` aus [`.env.example`](.env.example) an, falls noch keine vorhanden ist (Bash/WSL):
+
+```sh
+test -f .env || cp .env.example .env
+```
+
+Dann die Typen prüfen und den Produktionsbuild in `dist/` erstellen:
 
 ```sh
 npm run build
@@ -80,8 +86,8 @@ Smartphone HTTPS nötig.
 
 ## NameSync benutzen
 
-1. **Neue Runde:** Eine aktive Namenskategorie wählen, Anfangsbuchstaben und Namensmerkmale festlegen. Die
-   Trefferzahl aktualisiert sich direkt; ohne Treffer lässt sich die Runde nicht starten.
+1. **Neue Runde:** Namenskategorie und Namensumfang wählen, dann Anfangsbuchstaben, Länge und Bindestrich
+   festlegen. Die Trefferzahl aktualisiert sich direkt; ohne Treffer lässt sich die Runde nicht starten.
 2. **Bewerten:** Die App wählt einen verfügbaren Modus. Bei **Swipe** bedeutet links „Mag ich“, rechts
    „Mag ich nicht“; alternativ die Buttons antippen. Bei **Duel** gewinnt ein Name, oder du bewertest beide
    gleich. In der **Arena** alle gezeigten Namen mit Ja oder Nein markieren und mit „Weiter“ bestätigen.
@@ -91,6 +97,7 @@ Smartphone HTTPS nötig.
 4. **Teilen und vergleichen:** Den Auswahllink unter „Ergebnisse“ kopieren und der anderen Person senden.
    Über „Link öffnen“ einen fremden Stand laden oder über „Auswahlen vergleichen“ zwei Links gegenüberstellen.
    Eine getrennte Kopie überschreibt den eigenen Stand nicht; Änderungen daran lassen sich als neuer Link sichern.
+   **„Vergleich teilen“** gibt die gemeinsame Gegenüberstellung weiter, ohne die beiden Einzelstände zu ändern.
 
 Über das Zahnrad kannst du die Spielmodus-Gewichtung ändern oder den eigenen Stand nach einem Countdown
 zurücksetzen. Ein Regler verteilt das Restgewicht automatisch auf die anderen Modi; zusammen ergeben sie immer
@@ -124,21 +131,23 @@ Die Einstellungen stehen zentral in [`src/app.config.ts`](src/app.config.ts):
 
 Die [Namenslisten und ihre Quellen](src/catalog/SOURCES.md) werden über [`src/catalog/index.ts`](src/catalog/index.ts)
 eingebunden. Quellen und Lizenz sind auch in der App unter „Über NameSync“ verlinkt.
-Im Filterassistenten kannst du unter „Namensumfang“ auch **2025 (Rostock)** wählen. Diese regionale Auswahl enthält
-179 männliche und 188 weibliche Namen, die dort 2025 beurkundet wurden.
+Beim **Namensumfang** stehen „Gängige Namen“, „Alle Namen“ (der vollständige importierte Katalog) und **„Modern 2025“**
+zur Wahl. Letztere Liste enthält 179 männliche und 188 weibliche Namen, die 2025 in Rostock
+beurkundet wurden; sie ist keine bundesweite Rangliste. Die Testlisten werden über den Testmodus gewählt,
+nicht über den regulären Namensumfang.
 
 ### Build-Informationen
 
-Optional eine lokale `.env` nach [`.env.example`](.env.example) anlegen, ohne eine vorhandene Datei zu
-überschreiben. Das Info-Symbol in der Kopfzeile öffnet „Über NameSync“ mit diesen Werten:
+Das Info-Symbol öffnet „Über NameSync“ mit Version und Build-Datum. Für `npm run dev` sind diese Werte optional.
+`npm run build` aktualisiert vor dem Build die **vorhandenen Einträge** in `.env`:
 
-| Variable       | Beispiel               | Wirkung                                                                         |
-| -------------- | ---------------------- | ------------------------------------------------------------------------------- |
-| `VITE_VERSION` | `0.7.0`                | Angezeigte Version, unabhängig von der Version in `package.json`.               |
-| `VITE_DATE`    | `2026-01-15T12:30:45Z` | Referenzzeitpunkt als ISO-Zeitstempel mit Zeitzone; angezeigt in Berliner Zeit. |
+| Variable       | Quelle beim Build                       | Anzeige                            |
+| -------------- | --------------------------------------- | ---------------------------------- |
+| `VITE_VERSION` | `version` aus `package.json`            | App-Version                        |
+| `VITE_DATE`    | Aktuelle Build-Zeit als ISO-Zeitstempel | Datum und Uhrzeit in Berliner Zeit |
 
-Nach Änderungen den Dev-Server neu starten oder den Produktionsbuild neu erstellen. Beide Werte sind öffentlich;
-Zugangsdaten gehören nicht in Client-Variablen.
+Die Vorlage [`.env.example`](.env.example) enthält beide Einträge. Nach manuellen Änderungen den Dev-Server neu
+starten. Die Metadaten sind öffentlich; keine Zugangsdaten in Client-Variablen hinterlegen.
 
 ## Am Code arbeiten
 
@@ -152,6 +161,10 @@ NameSync nutzt Vue 3, Vue Router, Pinia, TypeScript und Tailwind CSS. Die wichti
 | [`src/components/ui/`](src/components/ui/), [`src/assets/main.css`](src/assets/main.css)                 | Gemeinsame Komponenten und Tailwind-Tokens; siehe [Designsystem „Namensgarten“](docs/design.md)                                     |
 | [`src/locales/`](src/locales/), [`src/i18n.ts`](src/i18n.ts)                                             | Deutsche UI-Texte als `*.locale.json`, gruppiert nach Sprache und Namensraum; ein Namensraum pro Sprache darf nur einmal vorkommen. |
 | [`scripts/pwa-build.ts`](scripts/pwa-build.ts), [`scripts/service-worker.js`](scripts/service-worker.js) | Offline-Cache und Aktualisierung des Produktionsbuilds                                                                              |
+
+Die FAQ unter `/ueber` liegt in [`aboutView.locale.json`](src/locales/aboutView.locale.json). Antworten werden als
+`paragraphs` mit `text` gepflegt. Für Fettdruck im Text `{emphasis}` als Platzhalter und `emphasis` als separates Feld
+verwenden. [`AboutView.vue`](src/views/AboutView.vue) rendert Absätze und Hervorhebungen mit `I18nT`, ohne `v-html`.
 
 ### Einzelne Entwicklungsbefehle
 
@@ -185,11 +198,11 @@ verwenden.
 
 ## Statisch mit NGINX hosten
 
-Geplante Produktionsadresse: `https://namesync.david-fischer.dev/`. Die App läuft am Root der Subdomain; ein
-Vite-Unterpfad ist nicht nötig. Für die Veröffentlichung den DNS-Eintrag auf den NGINX-Server zeigen lassen und
-HTTPS für die Subdomain einrichten. Den [Produktionsbuild erstellen](#produktionsbuild-lokal-ansehen) und den **Inhalt**
-von `dist/` in den Document Root kopieren. Im HTTPS-Serverblock genügen zusätzlich zur TLS-Konfiguration
-diese Angaben:
+Produktionsadresse: `https://namesync.david-fischer.dev/`. Die App läuft am Root der Subdomain; ein Vite-Unterpfad
+ist nicht nötig. Auf dem Raspberry Pi übernimmt der öffentliche NGINX HTTPS und leitet an den internen
+`namesync-nginx` weiter. Für einen eigenständigen statischen Server zeigt das folgende Beispiel den SPA-Fallback;
+TLS wird separat konfiguriert. Den [Produktionsbuild erstellen](#produktionsbuild-lokal-ansehen) und den **Inhalt**
+von `dist/` in den Document Root kopieren:
 
 ```nginx
 server_name namesync.david-fischer.dev;
@@ -201,7 +214,7 @@ location / {
 ```
 
 Damit funktionieren auch direkte Aufrufe und Neuladen auf `/ueber`, `/ergebnisse`, `/link` und `/vergleich`.
-Kein Proxy oder Anwendungsserver ist nötig. Die Auswahldaten stehen weiterhin im `#ns=…`-Fragment und erreichen NGINX
+Die SPA braucht keinen Anwendungsserver. Die Auswahldaten stehen im `#ns=…`-Fragment und erreichen NGINX
 nicht. Geteilte Links verwenden die Adresse, unter der die App geöffnet wurde; lokal erzeugte Links werden nicht
 automatisch zu Produktionslinks.
 
@@ -215,7 +228,9 @@ eine ungespeicherte Kopie nicht. `sw.js` nicht mit `immutable` ausliefern und `d
 
 Voraussetzungen: eingerichteter NameSync-Container, HTTPS und SSH-Zugang. Aktiviere
 die [Projektversion von Node.js](#umgebung-einrichten-und-entwicklungsserver-starten)
-im NameSync-Repo unter Bash (z. B. in WSL). Ersetze bei Bedarf `pi@192.168.178.21` durch deinen SSH-Zugang:
+im NameSync-Repo unter Bash (z. B. in WSL) und stelle sicher, dass [
+`.env` für den Build vorhanden ist](#produktionsbuild-lokal-ansehen).
+Ersetze bei Bedarf `pi@192.168.178.21` durch deinen SSH-Zugang:
 
 ```sh
 npm run deploy -- pi@192.168.178.21
