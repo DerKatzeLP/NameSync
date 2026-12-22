@@ -4,6 +4,8 @@ NameSync ist eine mobile Webapp für Paare auf Vornamensuche. Beide bewerten Nam
 Auswahlstände per Link und vergleichen ihre Favoriten. Die deutschsprachige PWA funktioniert nach der Einrichtung
 des Offline-Caches auch ohne Netz. Sie verarbeitet Bewertungen lokal, ohne Konto, Backend oder Tracking.
 
+![img.png](App_Image.png)
+
 Das [Produktkonzept](NameSync.md) beschreibt die Funktionen und die [Ideen für den Ausbau](NameSync.md#5-post-mvp).
 Den Stand der Veröffentlichung und die noch offenen Freigabeschritte findest du in der [Roadmap](roadmap.md).
 
