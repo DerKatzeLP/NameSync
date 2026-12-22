@@ -23,7 +23,7 @@ export class SelectionLinkError extends Error {
 }
 
 const prefix = '#ns='
-// Keep the original wire layout for links without the 2025 list.
+// Keep the original wire layout for common and full catalog links.
 const baseFormat = '3'
 const extendedFormat = '4'
 type LinkFormat = typeof baseFormat | typeof extendedFormat
@@ -127,7 +127,7 @@ function decode(encoded: string, format: LinkFormat): Selection {
 export function selectionFragment(payload: LinkPayload) {
   const selections =
     payload.kind === 'selection' ? [payload.selection] : [payload.left, payload.right]
-  const format = selections.some(({ filters }) => filters.nameList === '2025')
+  const format = selections.some(({ filters }) => nameLists.indexOf(filters.nameList) > 1)
     ? extendedFormat
     : baseFormat
   const data = selections.map((selection) => encode(selection, format)).join('.')

@@ -33,7 +33,8 @@ Verwende ihre semantischen Klassen (z. B. `bg-canvas`, `text-ink`) statt eigener
 - Im Anfangsbuchstabenfilter stehen quadratische 44-Pixel-Kacheln mit 8 Pixel Abstand in einem Raster. Je nach
   verfügbarer Breite passt das Raster die Spaltenzahl an, nicht die Kachelgröße.
 - Eingaben, Links und Überschriften nutzen `app-field`, `app-link` und `page-title`. Karten bleiben auf schmalen
-  Displays einspaltig; Aktionen dürfen umbrechen. Bewertung ist auch ohne Wischgeste möglich.
+  Displays einspaltig; Aktionen dürfen umbrechen. Vergleichskarten stehen ab `md` zu zweit nebeneinander.
+  Bewertung ist auch ohne Wischgeste möglich.
 - Unterhalb von `sm` stehen die Namenskarte und Bewertungsbuttons bei Swipe sowie die Namens- und Bewertungsbuttons
   bei Duel knapp über dem unteren Bildschirmrand. Arena und das Layout auf breiteren Bildschirmen bleiben unverändert.
 - Die Schriftgrößen für `h1` bis `h6` stehen zentral in `main.css`: mobil `text-3xl`, `text-2xl`, `text-xl`, `text-lg`

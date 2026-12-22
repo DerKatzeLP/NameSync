@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { usePreferencesStore } from '@/stores/preferences'
 import { appConfig, isGenderEnabled } from '@/app.config'
 import { catalog } from '@/catalog'
 import {
@@ -70,6 +71,10 @@ export function decodeSavedSelection(raw: string): Selection {
 }
 
 export const useSelectionStore = defineStore('selection', () => {
+  const preferences = usePreferencesStore()
+  const storageKey = computed(() =>
+    preferences.testMode ? appConfig.testStorageKey : appConfig.storageKey,
+  )
   const selection = ref<Selection | null>(null)
   const ownSelection = ref<Selection | null>(null)
   const isCopy = ref(false)
@@ -98,23 +103,38 @@ export const useSelectionStore = defineStore('selection', () => {
 
   function restore() {
     try {
-      const raw = localStorage.getItem(appConfig.storageKey)
-      if (raw !== null) {
-        ownSelection.value = decodeSavedSelection(raw)
-        selection.value = ownSelection.value
-        prepareQueue()
+      const raw = localStorage.getItem(storageKey.value)
+      const saved = raw === null ? null : decodeSavedSelection(raw)
+      if (saved && (saved.filters.nameList === 'test') !== preferences.testMode) {
+        throw new Error('Wrong selection slot')
       }
+      ownSelection.value = saved
+      selection.value = saved
+      storageError.value = null
+      prepareQueue()
     } catch {
       storageError.value = 'restoreError'
     }
   }
+
+  watch(
+    () => preferences.testMode,
+    () => {
+      isCopy.value = false
+      ownSelection.value = null
+      selection.value = null
+      queue.value = []
+      restore()
+    },
+    { flush: 'sync' },
+  )
 
   function save() {
     if (isCopy.value) return
     ownSelection.value = selection.value
     try {
       localStorage.setItem(
-        appConfig.storageKey,
+        storageKey.value,
         JSON.stringify({
           catalog: appConfig.catalogVersion,
           selection: selection.value,
@@ -149,6 +169,9 @@ export const useSelectionStore = defineStore('selection', () => {
 
   function configure(filters: Filters, keepVotes: boolean) {
     if (!isGenderEnabled(filters.gender)) throw new Error('Disabled gender')
+    if (!isCopy.value && (filters.nameList === 'test') !== preferences.testMode) {
+      throw new Error('Wrong selection slot')
+    }
     selection.value = {
       filters: { ...filters, letters: [...filters.letters], lengths: [...filters.lengths] },
       votes: keepVotes ? (selection.value?.votes ?? {}) : {},
@@ -177,7 +200,7 @@ export const useSelectionStore = defineStore('selection', () => {
   function reset() {
     if (isCopy.value) return false
     try {
-      localStorage.removeItem(appConfig.storageKey)
+      localStorage.removeItem(storageKey.value)
     } catch {
       storageError.value = 'resetError'
       return false

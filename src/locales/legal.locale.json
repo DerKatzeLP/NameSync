@@ -21,7 +21,7 @@
         "sharing": "Geteilte Links",
         "sharingText": "Geteilte Links enthalten Filter und Bewertungen im URL-Fragment. Dieses Fragment wird beim Aufruf nicht an den NameSync-Server gesendet. Wer den Link erhält, kann den Stand lesen und weitergeben. Je nach Freigabekanal kann auch dessen Anbieter den Link erhalten. Ein lokales Zurücksetzen widerruft bereits geteilte Links nicht.",
         "storage": "Lokale Auswahl und Offline-Nutzung",
-        "storageText": "NameSync verwendet kein Konto und kein Tracking. Deine Filter und Bewertungen bleiben in deinem Browser (localStorage), damit du deine Auswahl fortsetzen kannst. „Auswahl zurücksetzen“ löscht den Spielstand, nicht die separat gespeicherten Spielmodus-Gewichte. Beim Löschen der Website-Daten entfernst du beides und auch den Offline-Cache mit App-Dateien und Namenskatalog.",
+        "storageText": "NameSync verwendet kein Konto und kein Tracking. Dein regulärer Spielstand und der Testspielstand bleiben getrennt in deinem Browser (localStorage). „Auswahl zurücksetzen“ löscht nur den aktiven Spielstand. Der Testmodus und die Spielmodus-Gewichte bleiben dabei gespeichert. Durch Löschen der Website-Daten entfernst du alle Spielstände, Einstellungen und den Offline-Cache mit App-Dateien und Namenskatalog.",
         "title": "Datenschutzhinweise"
       }
     }

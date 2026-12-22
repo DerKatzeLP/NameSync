@@ -58,3 +58,14 @@ it('isoliert Einstellungen vom Spielstand und behält bei Speicherfehlern die ak
   expect(invalid.roundWeights).toEqual(appConfig.roundWeights)
   expect(invalid.error).toBe('restoreError')
 })
+
+it('fällt bei nicht lesbarer Einstellung auf den Normalmodus zurück', () => {
+  vi.stubGlobal('localStorage', {
+    getItem: () => {
+      throw new Error('blocked')
+    },
+  })
+  const prefs = usePreferencesStore(createPinia())
+  expect(prefs.testMode).toBe(false)
+  expect(prefs.testModeError).toBe(true)
+})

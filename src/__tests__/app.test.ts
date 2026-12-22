@@ -91,6 +91,55 @@ afterEach(() => {
 })
 
 describe('NameSync-Oberfläche', () => {
+  it('lässt den Modus bei einem Speicherfehler unverändert und zeigt den Fehler', async () => {
+    await render()
+    await clickSettings()
+    const checkbox = find<HTMLInputElement>('input[aria-describedby=test-mode-help]')
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
+      throw new Error('blocked')
+    })
+    checkbox.click()
+    await nextTick()
+    expect(checkbox.checked).toBe(false)
+    expect(find('dialog [role=alert]').textContent).toContain('nicht gelesen oder gespeichert')
+    expect(find<HTMLDialogElement>('dialog').open).toBe(true)
+  })
+
+  it('probiert mit 15 Namen einen getrennten Spielstand aus und kehrt zur echten Runde zurück', async () => {
+    await render('/', true)
+    store.rate('male:Yannick', 'yes')
+
+    await clickSettings()
+    find<HTMLInputElement>('input[aria-describedby=test-mode-help]').click()
+    await nextTick()
+    expect(store.ownSelection).toBeNull()
+    expect(root.textContent).toContain('Testmodus aktiv')
+    await router.push('/filter')
+    expect(root.querySelector('input[name=nameList]')).toBeNull()
+    root.querySelectorAll<HTMLInputElement>('input[name=gender]')[1]!.click()
+    await nextTick()
+    expect(root.textContent).toContain('15 passende Namen')
+    await submit()
+    await submit()
+    await submit()
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('play'))
+    expect(store.selection?.filters.nameList).toBe('test')
+    const entry = store.current!
+    store.rate(entry.id, 'no')
+
+    await clickSettings()
+    find<HTMLInputElement>('input[aria-describedby=test-mode-help]').click()
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('home'))
+    expect(store.rating('male:Yannick')).toBe('yes')
+    await clickSettings()
+    find<HTMLInputElement>('input[aria-describedby=test-mode-help]').click()
+    await nextTick()
+    expect(store.rating(entry.id)).toBe('no')
+    expect(store.reset()).toBe(true)
+    expect(localStorage.getItem(appConfig.storageKey)).not.toBeNull()
+    expect(localStorage.getItem(appConfig.testStorageKey)).toBeNull()
+  })
+
   it('öffnet Issues separat und speichert Gewichte auch ohne eigenen Spielstand', async () => {
     await render()
     const issue = find<HTMLAnchorElement>('a[target="_blank"]')

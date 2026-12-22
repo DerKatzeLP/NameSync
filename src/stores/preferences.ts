@@ -5,6 +5,8 @@ import { type RoundWeights, validRoundWeights } from '@/roundWeights'
 
 export const usePreferencesStore = defineStore('preferences', () => {
   const roundWeights = ref<RoundWeights>({ ...appConfig.roundWeights })
+  const testMode = ref(false)
+  const testModeError = ref(false)
   const error = ref<'restoreError' | 'saveError' | 'invalidWeights' | null>(null)
 
   try {
@@ -34,5 +36,23 @@ export const usePreferencesStore = defineStore('preferences', () => {
     return true
   }
 
-  return { roundWeights, error, saveRoundWeights }
+  try {
+    testMode.value = localStorage.getItem(appConfig.testModeStorageKey) === 'true'
+  } catch {
+    testModeError.value = true
+  }
+
+  function setTestMode(enabled: boolean) {
+    try {
+      localStorage.setItem(appConfig.testModeStorageKey, String(enabled))
+    } catch {
+      testModeError.value = true
+      return false
+    }
+    testModeError.value = false
+    testMode.value = enabled
+    return true
+  }
+
+  return { roundWeights, error, saveRoundWeights, testMode, testModeError, setTestMode }
 })

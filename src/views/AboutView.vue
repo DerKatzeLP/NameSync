@@ -7,7 +7,18 @@
     <p class="text-lg text-muted">{{ t('aboutView.description') }}</p>
     <p class="text-muted">{{ t('aboutView.status') }}</p>
 
-    <AppCollapser class="mt-5" :title="t('aboutView.catalogTitle')">
+    <section class="mt-5 space-y-3" aria-labelledby="faq-title">
+      <h3 id="faq-title" class="font-semibold">{{ t('aboutView.faqTitle') }}</h3>
+      <AppCollapser
+        v-for="topic in faqTopics"
+        :key="topic"
+        :title="t(`aboutView.faq.${topic}.question`)"
+      >
+        <p>{{ t(`aboutView.faq.${topic}.answer`) }}</p>
+      </AppCollapser>
+    </section>
+
+    <AppCollapser class="mt-10" :title="t('aboutView.catalogTitle')">
       <p>{{ t('aboutView.catalogCredit') }}</p>
       <ul>
         <li>
@@ -51,7 +62,7 @@
       <LegalContent page="privacy" />
     </AppCollapser>
 
-    <AppCard class="mt-5 p-5" aria-labelledby="build-title" as="section" tone="leaf">
+    <AppCard class="mt-10 p-5" aria-labelledby="build-title" as="section" tone="leaf">
       <h2 id="build-title" class="text-xl font-semibold">
         {{ t('aboutView.buildTitle') }}
       </h2>
@@ -81,6 +92,16 @@ import AppCollapser from '@/components/ui/AppCollapser.vue'
 import { getBuildDate } from '@/buildMetadata'
 
 const { t } = useI18n()
+const faqTopics = [
+  'start',
+  'testMode',
+  'modes',
+  'review',
+  'share',
+  'compare',
+  'storage',
+  'offline',
+] as const
 const version = import.meta.env.VITE_VERSION.trim()
 const date = getBuildDate(import.meta.env.VITE_DATE)
 </script>

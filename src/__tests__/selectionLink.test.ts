@@ -16,6 +16,23 @@ const right: Selection = {
 }
 
 describe('Auswahllinks', () => {
+  it('teilt beide Testlisten und vergleicht sie mit regulären Spielständen', () => {
+    const entries = catalogFor('test')
+    const fullIds = new Set(catalogFor('all').map(({ id }) => id))
+    expect(new Set(entries.map(({ id }) => id)).size).toBe(30)
+    expect(entries.every(({ id }) => fullIds.has(id))).toBe(true)
+    for (const gender of ['male', 'female'] as const) {
+      const names = entries.filter((entry) => entry.gender === gender)
+      expect(names).toHaveLength(15)
+      const selection: Selection = {
+        filters: makeFilters(catalog, gender, 'test'),
+        votes: { [names[0]!.id]: 'yes' },
+      }
+      const payload = { kind: 'comparison', left: selection, right } as const
+      expect(readSelectionLink(selectionFragment(payload))).toEqual(payload)
+    }
+  })
+
   it('verwendet für 2025 genau die beiden regionalen Listen, ohne neue Katalogpositionen einzuführen', () => {
     const regional = catalogFor('2025')
     const allIds = new Set(catalogFor('all').map(({ id }) => id))

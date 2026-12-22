@@ -5,12 +5,14 @@ import femaleModern from './female_modern.json'
 import male from './male.json'
 import maleFull from './male_full.json'
 import maleModern from './male_modern.json'
+import maleTest from './male_test.json'
+import femaleTest from './female_test.json'
 
 const unisex = ['Alex', 'Charlie', 'Jamie', 'Kim', 'Luca', 'Luka', 'Robin', 'Sascha']
 const names: Record<Gender, Record<(typeof nameLists)[number], string[]>> = {
-  female: { common: female, all: femaleFull, '2025': femaleModern },
-  male: { common: male, all: maleFull, '2025': maleModern },
-  unisex: { common: unisex, all: unisex, '2025': [] },
+  female: { common: female, all: femaleFull, '2025': femaleModern, test: femaleTest },
+  male: { common: male, all: maleFull, '2025': maleModern, test: maleTest },
+  unisex: { common: unisex, all: unisex, '2025': [], test: [] },
 }
 
 const entries = new Map<string, NameEntry>()

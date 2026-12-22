@@ -30,7 +30,8 @@ kannst ihn über „Auswahl zurücksetzen“ oder durch Löschen der Website-Dat
 App-Dateien und den Namenskatalog im Browser für die Offline-Nutzung, nicht deine Bewertungen. Diesen Cache kannst
 du über die Website-Daten deines Browsers löschen. Die Gewichte der Spielmodi werden getrennt vom Spielstand
 im Browserspeicher abgelegt. Sie werden beim Zurücksetzen der Auswahl nicht gelöscht, wohl aber beim Löschen
-der Website-Daten.
+der Website-Daten. Der Testmodus und sein separater Testspielstand werden ebenfalls im Browser gespeichert.
+Beim Zurücksetzen der Auswahl wird nur der jeweils aktive Spielstand gelöscht.
 
 Über das Käfer-Icon kannst du GitHub Issues in einem neuen Tab öffnen. NameSync sendet dabei keine Filter,
 Bewertungen oder Einstellungen an GitHub. Beim Öffnen gelten die Datenschutzhinweise von GitHub.

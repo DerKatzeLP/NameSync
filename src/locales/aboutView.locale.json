@@ -6,6 +6,41 @@
       "catalogTitle": "Quellen des Namenskatalogs",
       "date": "Stand (Berliner Zeit)",
       "description": "Findet gemeinsam einen Vornamen, der euch beiden gefällt.",
+      "faq": {
+        "compare": {
+          "answer": "Bewertet zunächst unabhängig voneinander und tauscht eure Auswahllinks. Öffne auf der Startseite „Auswahlen vergleichen“ und füge beide Links ein. Für den ersten Stand kannst du auch „Meine Auswahl verwenden“ wählen. Der Vergleich zeigt gemeinsame und einseitige Favoriten, Konflikte sowie Namen außerhalb der jeweiligen Filter. Mit „Vergleich teilen“ kannst du das Ergebnis als eigenen Link weitergeben.",
+          "question": "Wie finden wir gemeinsame Favoriten?"
+        },
+        "modes": {
+          "answer": "Bei Swipe bedeutet links „Mag ich“, rechts „Mag ich nicht“; die Buttons tun dasselbe. Im Duel bekommt dein gewählter Name ein Ja und der andere ein Nein. Du kannst auch beide gleich bewerten. In der Arena bewertest du alle angezeigten Namen und bestätigst mit „Weiter“. Die App wechselt automatisch zwischen den verfügbaren Modi. Deren Gewichtung kannst du über das Zahnrad ändern.",
+          "question": "Wie funktionieren Swipe, Duel und Arena?"
+        },
+        "offline": {
+          "answer": "Ja, nachdem die App und der Namenskatalog auf deinem Gerät vollständig für die Offline-Nutzung geladen wurden. Danach kannst du ohne Netz bewerten, fortsetzen und bereits vorhandene Links öffnen oder vergleichen. Für den ersten Aufruf auf einem neuen Gerät brauchst du eine Verbindung.",
+          "question": "Funktioniert NameSync auch ohne Internet?"
+        },
+        "review": {
+          "answer": "Ja. Öffne „Ergebnisse“, suche den Namen und klappe seine Zeile auf. Dort kannst du die Bewertung ändern. „Unentschieden“ entfernt die bisherige Bewertung und lässt den Namen wieder offen.",
+          "question": "Kann ich Bewertungen nachträglich ändern?"
+        },
+        "share": {
+          "answer": "Unter „Ergebnisse“ kannst du deine Auswahl als Link kopieren. Der Link enthält deine Filter und Bewertungen zum Zeitpunkt des Teilens. Spätere Änderungen landen nicht in einem bereits verschickten Link. Wer ihn hat, kann den Stand öffnen und als getrennte Kopie bearbeiten, ohne den eigenen Spielstand zu überschreiben.",
+          "question": "Was steckt in einem Auswahllink?"
+        },
+        "start": {
+          "answer": "Wähle auf der Startseite „Neue Runde“. Lege Kategorie, Namensumfang, Anfangsbuchstaben, Länge und Bindestrich fest. Die Trefferzahl zeigt, wie viele Namen zu deinen Filtern passen. Ohne Treffer lässt sich die Runde nicht starten.",
+          "question": "Wie starte ich die Namenssuche?"
+        },
+        "storage": {
+          "answer": "Deine eigene Auswahl bleibt in demselben Browser gespeichert. Auf der Startseite lädt „Auswahl fortsetzen“ den letzten Stand des aktiven Modus. Über das Zahnrad löschst du nach einem Countdown nur den aktiven Spielstand. Bereits geteilte Links werden dabei nicht ungültig.",
+          "question": "Wie setze ich meine Auswahl fort oder zurück?"
+        },
+        "testMode": {
+          "answer": "Aktiviere über das Zahnrad „Testmodus“ und starte eine neue Runde. Pro Kategorie stehen vor dem Filtern 15 Namen bereit. Du kannst wie gewohnt bewerten, Ergebnisse bearbeiten, Links teilen und Auswahlen vergleichen. Der Testspielstand wird separat gespeichert. Schalte den Modus aus, um zu deinem regulären Stand zurückzukehren. Geteilte Testlinks lassen sich auch bei ausgeschaltetem Testmodus öffnen.",
+          "question": "Wie probiere ich NameSync im Testmodus aus?"
+        }
+      },
+      "faqTitle": "Häufige Fragen",
       "femaleFullSource": "Alle Mädchennamen · vornamen-weltweit.de",
       "femaleSource": "Weibliche Vornamen · Wiktionary-Revision 9853581",
       "invalidDate": "Ungültiges Build-Datum",

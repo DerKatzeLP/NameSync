@@ -9,10 +9,12 @@ test('teilt eine Auswahl, schützt den lokalen Stand und öffnet den Vergleichsl
   await page.getByRole('button', { name: 'Weiter' }).click()
   await page.getByRole('button', { name: 'Keiner' }).click()
   await page.getByRole('checkbox', { name: 'Y', exact: true }).check()
+  await page.getByRole('checkbox', { name: 'Z', exact: true }).check()
   await page.getByRole('button', { name: 'Weiter' }).click()
   await page.getByRole('button', { name: 'Runde starten' }).click()
-  await page.getByRole('button', { name: 'Mag ich', exact: true }).click()
   await page.getByRole('link', { name: 'Ergebnisse' }).click()
+  await page.getByText('Yannick', { exact: true }).click()
+  await page.getByRole('button', { name: 'Mag ich', exact: true }).click()
   const original = await page.getByRole('textbox', { name: 'Auswahl teilen' }).inputValue()
   const selectionUrl = new URL(original)
   expect(selectionUrl.pathname).toBe('/link')
@@ -37,6 +39,21 @@ test('teilt eine Auswahl, schützt den lokalen Stand und öffnet den Vergleichsl
   await page.goto(comparison)
   await page.reload()
   await expect(conflict).toBeVisible()
+
+  const rows = page.getByRole('listitem')
+  await expect(rows).toHaveCount(2)
+  await page.setViewportSize({ width: 390, height: 820 })
+  const mobileFirst = (await rows.nth(0).boundingBox())!
+  const mobileSecond = (await rows.nth(1).boundingBox())!
+  expect(mobileFirst.x).toBeCloseTo(mobileSecond.x)
+  expect(mobileSecond.y).toBeGreaterThan(mobileFirst.y)
+
+  await page.setViewportSize({ width: 1024, height: 820 })
+  const desktopFirst = (await rows.nth(0).boundingBox())!
+  const desktopSecond = (await rows.nth(1).boundingBox())!
+  expect(desktopFirst.y).toBeCloseTo(desktopSecond.y)
+  expect(desktopSecond.x).toBeGreaterThan(desktopFirst.x + desktopFirst.width)
+
   await page.getByRole('combobox', { name: 'Vergleich filtern' }).selectOption('same')
   await expect(page.getByText('Keine Namen gefunden.')).toBeVisible()
 })

@@ -2,6 +2,8 @@ import type { Gender } from '@/selection'
 
 export const appConfig = {
   storageKey: 'namesync.selection.v2',
+  testStorageKey: 'namesync.selection.test.v1',
+  testModeStorageKey: 'namesync.test-mode.v1',
   preferencesStorageKey: 'namesync.preferences.v1',
   catalogVersion: 'names-2',
   issueUrl: 'https://github.com/DerKatzeLP/NameSync/issues',

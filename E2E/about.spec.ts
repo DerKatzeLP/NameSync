@@ -14,8 +14,19 @@ test('zeigt Version und Build-Datum auf der About-Ansicht', async ({ page }) => 
   await expect(date).toHaveAttribute('datetime', '2026-01-15T12:30:45.000Z')
   await expect(date).toContainText('13:30:45')
   const panels = page.locator('main details')
-  await expect(panels).toHaveCount(3)
+  await expect(panels).toHaveCount(11)
   await expect(page.locator('main details[open]')).toHaveCount(0)
+  const faq = page.getByRole('region', { name: 'Häufige Fragen' })
+  const question = faq
+    .locator('summary')
+    .filter({ hasText: 'Wie probiere ich NameSync im Testmodus aus?' })
+  const answer = faq.getByText('Der Testspielstand wird separat gespeichert.', { exact: false })
+  await expect(answer).toBeHidden()
+  await question.focus()
+  await question.press('Enter')
+  await expect(answer).toBeVisible()
+  await question.press('Enter')
+  await expect(answer).toBeHidden()
   for (const [title, content] of [
     ['Quellen des Namenskatalogs', page.getByRole('link', { name: 'CC BY-SA 4.0' })],
     ['Impressum', page.getByRole('heading', { name: 'Anbieter' })],

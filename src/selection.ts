@@ -1,5 +1,5 @@
 export const genders = ['female', 'male', 'unisex'] as const
-export const nameLists = ['common', 'all', '2025'] as const
+export const nameLists = ['common', 'all', '2025', 'test'] as const
 export const lengths = ['short', 'medium', 'long'] as const
 export const hyphenOptions = ['any', 'with', 'without'] as const
 export const ratings = ['yes', 'open', 'no'] as const

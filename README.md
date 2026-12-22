@@ -7,35 +7,78 @@ des Offline-Caches auch ohne Netz. Sie verarbeitet Bewertungen lokal, ohne Konto
 🚧 Der MVP ist umgesetzt, aber noch nicht veröffentlicht. Das [Produktkonzept](NameSync.md) beschreibt die Funktionen
 und den [Post-MVP](NameSync.md#5-post-mvp); die [Roadmap](roadmap.md) hält die offenen Release-Schritte fest.
 
-## 🚀 Lokal starten
+**Schnellnavigation:** [Lokal starten](#lokal-starten) · [NameSync benutzen](#namesync-benutzen) ·
+[Konfiguration](#konfiguration) · [Am Code arbeiten](#am-code-arbeiten) · [Hosting](#statisch-mit-nginx-hosten) ·
+[Rechtstexte](#rechtstexte) · [Tests](#tests-und-release-prüfung) · [Precommit](#lokale-precommit-prüfung)
 
-Die Referenzumgebung ist **Node.js 24.22.1** mit **npm 12.2.3**. Mit nvm (unter Windows z. B. in WSL) im
-Projektverzeichnis:
+## Lokal starten
+
+Führe die Befehle im Projektverzeichnis aus. Auf GitHub kannst du jeden Befehl über das Kopiersymbol
+am Codeblock einzeln kopieren.
+
+### Umgebung einrichten und Entwicklungsserver starten
+
+Die Referenzumgebung ist **Node.js 24.22.1** mit **npm 12.2.3**. Mit nvm (unter Windows z. B. in WSL)
+zuerst die in [`.nvmrc`](.nvmrc) festgelegte Node-Version installieren:
 
 ```sh
 nvm install
+```
+
+Dann die Projektversion für das aktuelle Terminal aktivieren:
+
+```sh
 nvm use
+```
+
+Optional die installierte npm-Version prüfen:
+
+```sh
+npm -v
+```
+
+Abhängigkeiten aus der Lockdatei installieren:
+
+```sh
 npm ci
+```
+
+Entwicklungsserver starten:
+
+```sh
 npm run dev
 ```
 
-[`.nvmrc`](.nvmrc) legt die Node-Version fest; `npm -v` zeigt die installierte npm-Version. Ein Backend, eine
-Datenbank, globale npm-Pakete oder eine `.env` sind zum Starten nicht nötig. Öffne die von Vite ausgegebene Adresse,
-standardmäßig `http://localhost:5173`.
+Öffne die von Vite ausgegebene Adresse, standardmäßig [localhost:5173](http://localhost:5173).
+Ein Backend, eine Datenbank, globale npm-Pakete oder eine `.env` sind zum Starten nicht nötig.
 
-Für einen **produktionsnahen Test**, insbesondere für den Service Worker und den Offline-Cache:
+### Produktionsbuild lokal ansehen
+
+Der Service Worker und der Offline-Cache sind im Entwicklungsserver nicht aktiv. Für eine produktionsnahe
+Vorschau zuerst die Typen prüfen und den Build in `dist/` erstellen:
 
 ```sh
 npm run build
+```
+
+Dann den vorhandenen Build unter [localhost:4173](http://localhost:4173) öffnen:
+
+```sh
 npm run preview
 ```
 
-`build` prüft die Typen und erstellt `dist/`. `preview` öffnet den vorhandenen Build, standardmäßig auf
-`http://localhost:4173`. Im Dev-Server ist der Service Worker nicht aktiv. Für Tests auf einem echten Smartphone
-im selben Netz kannst du Vite mit `npm run dev -- --host 0.0.0.0` starten und die LAN-Adresse des Rechners
-öffnen. Das eignet sich für Layout und Bedienung; für die Offline-PWA ist auf dem Smartphone HTTPS nötig.
+### Auf dem Smartphone testen
 
-## 💛 NameSync benutzen
+Für Layout- und Bedienungstests im selben Netz den Entwicklungsserver mit LAN-Zugriff starten:
+
+```sh
+npm run dev -- --host 0.0.0.0
+```
+
+Öffne auf dem Smartphone die von Vite ausgegebene Netzwerkadresse. Für die Offline-PWA ist auf dem
+Smartphone HTTPS nötig.
+
+## NameSync benutzen
 
 1. **Neue Runde:** Eine aktive Namenskategorie wählen, Anfangsbuchstaben und Namensmerkmale festlegen. Die
    Trefferzahl aktualisiert sich direkt; ohne Treffer lässt sich die Runde nicht starten.
@@ -58,7 +101,13 @@ in einem neuen Tab.
 Nach Einrichtung des Offline-Caches kannst du auf demselben Gerät auch ohne Netz bewerten, fortsetzen und
 vorhandene Links öffnen.
 
-## ⚙️ Konfiguration
+**🧪 Erst ausprobieren:** Aktiviere **Testmodus** über das Zahnrad und starte eine neue Runde. Je Kategorie stehen
+vor dem Filtern 15 Namen bereit. Spielmodi, Ergebnisse, Linktausch und Vergleich funktionieren wie gewohnt.
+Die Testrunde wird separat gespeichert: Schalte den Testmodus aus, um zur regulären Auswahl zurückzukehren.
+„Auswahl zurücksetzen“ löscht nur den gerade aktiven Spielstand.
+Weitere Bedienhinweise findest du über das Info-Symbol unter **„Über NameSync“ → „Häufige Fragen“**.
+
+## Konfiguration
 
 ### Spielregeln und Daten
 
@@ -91,7 +140,7 @@ Optional eine lokale `.env` nach [`.env.example`](.env.example) anlegen, ohne ei
 Nach Änderungen den Dev-Server neu starten oder den Produktionsbuild neu erstellen. Beide Werte sind öffentlich;
 Zugangsdaten gehören nicht in Client-Variablen.
 
-## 🛠️ Am Code arbeiten
+## Am Code arbeiten
 
 NameSync nutzt Vue 3, Vue Router, Pinia, TypeScript und Tailwind CSS. Die wichtigsten Einstiegspunkte:
 
@@ -104,15 +153,43 @@ NameSync nutzt Vue 3, Vue Router, Pinia, TypeScript und Tailwind CSS. Die wichti
 | [`src/locales/`](src/locales/), [`src/i18n.ts`](src/i18n.ts)                                             | Deutsche UI-Texte als `*.locale.json`, gruppiert nach Sprache und Namensraum; ein Namensraum pro Sprache darf nur einmal vorkommen. |
 | [`scripts/pwa-build.ts`](scripts/pwa-build.ts), [`scripts/service-worker.js`](scripts/service-worker.js) | Offline-Cache und Aktualisierung des Produktionsbuilds                                                                              |
 
-`npm run type-check` prüft die Typen, `npm run format` formatiert `src/`. Die Organizer und die übrigen
-Prüfbefehle sind unten beschrieben.
+### Einzelne Entwicklungsbefehle
 
-## 🌐 Statisch mit NGINX hosten
+TypeScript-Typen prüfen:
+
+```sh
+npm run type-check
+```
+
+Quelldateien in `src/` mit Prettier formatieren:
+
+```sh
+npm run format
+```
+
+CSS organisieren:
+
+```sh
+npm run css-organize
+```
+
+Vue-Templates organisieren:
+
+```sh
+npm run tmp-organize
+```
+
+Die Organizer und Prettier können Quelldateien ändern. Prüfe den Diff vor dem Commit. Der Template-Organizer
+hängt `vueFolderPath` direkt an das Projektverzeichnis an: In `config.tmporg.json` deshalb `/src` statt `./src`
+verwenden.
+
+## Statisch mit NGINX hosten
 
 Geplante Produktionsadresse: `https://namesync.david-fischer.dev/`. Die App läuft am Root der Subdomain; ein
 Vite-Unterpfad ist nicht nötig. Für die Veröffentlichung den DNS-Eintrag auf den NGINX-Server zeigen lassen und
-HTTPS für die Subdomain einrichten. Mit `npm run build` bauen und den **Inhalt** von `dist/` in den Document Root
-kopieren. Im HTTPS-Serverblock genügen zusätzlich zur TLS-Konfiguration diese Angaben:
+HTTPS für die Subdomain einrichten. Den [Produktionsbuild erstellen](#produktionsbuild-lokal-ansehen) und den **Inhalt**
+von `dist/` in den Document Root kopieren. Im HTTPS-Serverblock genügen zusätzlich zur TLS-Konfiguration
+diese Angaben:
 
 ```nginx
 server_name namesync.david-fischer.dev;
@@ -128,25 +205,28 @@ Kein Proxy oder Anwendungsserver ist nötig. Die Auswahldaten stehen weiterhin i
 nicht. Geteilte Links verwenden die Adresse, unter der die App geöffnet wurde; lokal erzeugte Links werden nicht
 automatisch zu Produktionslinks.
 
-Für die Offline-PWA braucht der Produktivauftritt HTTPS; lokal genügt `localhost`. Der Service Worker ist nur
-im Produktionsbuild aktiv: `npm run build` und danach `npm run preview`. Nach dem ersten vollständigen Laden bleiben
-App und Katalog für Offline-Aufrufe im Browser verfügbar. Aktualisierungen lassen sich über „Aktualisieren und neu
-laden“ aktivieren; der lokal gespeicherte Auswahlstand bleibt erhalten, eine ungespeicherte Kopie nicht. `sw.js`
-nicht mit `immutable` ausliefern und `dist/` bei einem Deployment vollständig veröffentlichen.
+Für die Offline-PWA braucht der Produktivauftritt HTTPS; für
+die [lokale Produktionsvorschau](#produktionsbuild-lokal-ansehen)
+genügt `localhost`. Nach dem ersten vollständigen Laden bleiben App und Katalog offline verfügbar. Aktualisierungen
+lassen sich über „Aktualisieren und neu laden“ aktivieren. Der lokal gespeicherte Auswahlstand bleibt erhalten,
+eine ungespeicherte Kopie nicht. `sw.js` nicht mit `immutable` ausliefern und `dist/` vollständig veröffentlichen.
 
-### 🚀 Auf dem Raspberry Pi veröffentlichen
+### Auf dem Raspberry Pi veröffentlichen
 
-Bei eingerichtetem NameSync-Container, HTTPS und SSH-Zugang im NameSync-Repo unter Bash (z. B. WSL):
+Voraussetzungen: eingerichteter NameSync-Container, HTTPS und SSH-Zugang. Aktiviere
+die [Projektversion von Node.js](#umgebung-einrichten-und-entwicklungsserver-starten)
+im NameSync-Repo unter Bash (z. B. in WSL). Ersetze bei Bedarf `pi@192.168.178.21` durch deinen SSH-Zugang:
 
 ```sh
-nvm use
 npm run deploy -- pi@192.168.178.21
 ```
 
-[`scripts/deploy.sh`](scripts/deploy.sh) baut lokal mit `npm ci` und `npm run build`, lädt nur den Inhalt von `dist/`
-in ein neues Release unter `~/namesync-webspace/releases/` und schaltet `current` nach vollständigem Upload atomar
-um. Es prüft anschließend `/`, `/ueber`, `/manifest.webmanifest` und `/sw.js` gegen die veröffentlichten Dateien.
+[`scripts/deploy.sh`](scripts/deploy.sh) installiert die Abhängigkeiten und baut die App lokal. Es lädt nur den Inhalt
+von `dist/` in ein neues Release unter `~/namesync-webspace/releases/` und schaltet `current` nach vollständigem Upload
+atomar um. Anschließend prüft es `/`, `/ueber`, `/manifest.webmanifest` und `/sw.js` gegen die veröffentlichten Dateien.
 Das vorherige Release wird ausgegeben und bleibt erhalten; NGINX muss nicht neu geladen werden.
+
+### Vorheriges Release reaktivieren
 
 Ein Rollback auf ein vorhandenes vollständiges Release benötigt keinen Build oder Upload. Ersetze den Beispielnamen
 durch das gewünschte Release:
@@ -158,7 +238,7 @@ npm run deploy -- pi@192.168.178.21 --rollback release.A1b2C3d4
 Schlägt die HTTPS-Prüfung fehl, wurde `current` bereits umgeschaltet; bei Bedarf das vorherige Release reaktivieren.
 Der Bereinigungstimer des Hauptfrontends verwaltet diese Releases nicht.
 
-## 📄 Rechtstexte
+## Rechtstexte
 
 Impressum (`/impressum`) und Datenschutzhinweise (`/datenschutz`) sind außerhalb der Spielrunde im Footer verlinkt.
 Während des Spiels sind beide Entwürfe über das Info-Symbol unter „Über NameSync“ erreichbar. Dort sind die
@@ -168,29 +248,85 @@ Die sichtbaren Texte liegen in [`src/locales/legal.locale.json`](src/locales/leg
 importiert. Vor dem öffentlichen Release die freigegebene Anschrift und einen erreichbaren Kontakt ergänzen,
 den Datenschutztext mit dem Produktivbetrieb abgleichen und erst dann den Entwurfshinweis entfernen.
 
-## 🧪 Tests und Release-Prüfung
+## Tests und Release-Prüfung
 
-`npm test` führt Vitest inklusive Komponenten- und Coverage-Tests aus. Die Mindestwerte in `vitest.config.ts`
-betragen 98 % für Zeilen, 92 % für Zweige, 96 % für Anweisungen und 96 % für Funktionen. Der LCOV-Bericht liegt in
+### Vitest mit Coverage
+
+```sh
+npm test
+```
+
+Der Lauf umfasst die Komponenten-Tests. Die Mindestwerte in [`vitest.config.ts`](vitest.config.ts) betragen
+98 % für Zeilen, 92 % für Zweige, 96 % für Anweisungen und 96 % für Funktionen. Der LCOV-Bericht liegt in
 `coverage/lcov.info`.
 
-`npm run test:e2e:install` stellt den benötigten Chromium-Browser bereit. `npm run test:e2e` prüft den Produktionsbuild
-in der Vorschau; Szenarien und Grenzen stehen in der [Playwright-Übersicht](docs/e2e_overview.md).
-`npm run test:release` führt vor dem Release Typprüfung, Vitest mit Coverage und Playwright aus. Für die Bereitstellung
-danach neu bauen, da Playwright feste Build-Testwerte verwendet.
+### Playwright
 
-## 🧪 Lokale Precommit-Prüfung
+Bei Bedarf zuerst Chromium bereitstellen:
 
-Das Skript benötigt Bash und GNU Coreutils (unter Windows z. B. in WSL). Es ist kein automatischer Git-Hook.
+```sh
+npm run test:e2e:install
+```
 
-| Aufruf                                       | Verhalten                                                                                                                                 |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run robust-precommit`                   | `npm ci`, Organizer, Formatierung, Vitest mit Coverage, Build inklusive Typprüfung und Audit. Kein Chromium-Download und kein Playwright. |
-| `npm run robust-precommit -- --e2e`          | Zusätzlich Chromium bei Bedarf bereitstellen und Playwright ausführen.                                                                    |
-| `npm run robust-precommit -- --update --e2e` | Abhängigkeiten mit `npm update` statt `npm ci` aktualisieren und Playwright ausführen. `--update` allein aktiviert Playwright nicht.      |
+Dann den Produktionsbuild in der Vorschau testen:
 
-`npm ci` nutzt die lokal konfigurierte Registry. `npm run test:audit` verwendet `better-npm-audit` gegen die öffentliche
-npm-Registry; Audit-Fehler werden nicht ignoriert. Die Organizer (`npm run css-organize`, `npm run tmp-organize`) und
-Prettier können Quelldateien ändern. Prüfe den Diff vor dem Commit. Jeder Lauf protokolliert unter `logs/`.
-Der Template-Organizer hängt `vueFolderPath` direkt an das Projektverzeichnis an: in `config.tmporg.json` deshalb
-`/src` statt `./src` verwenden.
+```sh
+npm run test:e2e
+```
+
+Szenarien und Grenzen stehen in der [Playwright-Übersicht](docs/e2e_overview.md).
+
+### Abhängigkeiten auditieren
+
+```sh
+npm run test:audit
+```
+
+Der Befehl verwendet `better-npm-audit` gegen die öffentliche npm-Registry.
+
+### Release prüfen
+
+Nach der Chromium-Installation Typprüfung, Vitest mit Coverage und Playwright gemeinsam ausführen:
+
+```sh
+npm run test:release
+```
+
+Für die Bereitstellung danach neu bauen, da Playwright feste Build-Testwerte verwendet.
+
+## Lokale Precommit-Prüfung
+
+Die Prüfung benötigt Node.js, Bash und GNU Coreutils und ist kein automatischer Git-Hook. Unter Windows kannst du
+sie in WSL oder mit Git for Windows ausführen. Nutze für einen Checkout im WSL-Dateisystem auch Node.js und npm in
+WSL. Bei einem nativen Windows-Aufruf sucht der Node-Starter Git Bash automatisch. Bei einer abweichenden Installation
+setze `GIT_INSTALL_ROOT` auf das Git-Installationsverzeichnis (das `bin/bash.exe` enthält).
+
+**Standard:** Abhängigkeiten aus der Lockdatei installieren, Organizer und Formatierung ausführen und
+Vitest mit Coverage, Build inklusive Typprüfung sowie Audit ausführen. Kein Chromium-Download und kein Playwright.
+
+```sh
+npm run robust-precommit
+```
+
+**Mit Playwright:** Zusätzlich Chromium bei Bedarf bereitstellen und die End-to-End-Tests ausführen.
+
+```sh
+npm run robust-precommit -- --e2e
+```
+
+**Mit Updates:** Abhängigkeiten aktualisieren statt aus der Lockdatei zu installieren. Playwright bleibt aus.
+
+```sh
+npm run robust-precommit -- --update
+```
+
+**Mit Updates und Playwright:** Beide Optionen kombinieren.
+
+```sh
+npm run robust-precommit -- --update --e2e
+```
+
+Installation und Update beziehen Entwicklungsabhängigkeiten ausdrücklich ein und nutzen die lokal konfigurierte
+Registry. Der [Audit](#abhängigkeiten-auditieren) läuft gegen die öffentliche npm-Registry. Fehler brechen die
+Prüfsequenz nicht vorzeitig ab; nach dem vollständigen Bericht liefert der Aufruf jedoch einen Fehlercode. Jeder Lauf
+protokolliert unter `logs/`. Organizer und Prettier können Quelldateien ändern: Prüfe den Diff vor dem Commit.

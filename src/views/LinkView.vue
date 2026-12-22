@@ -76,10 +76,10 @@
         </select>
       </label>
       <p v-if="rows.length === 0" role="status">{{ t('app.noResults') }}</p>
-      <ul v-else class="space-y-2">
+      <ul v-else class="grid grid-cols-1 gap-2 md:grid-cols-2">
         <AppCard
           v-for="row in rows"
-          class="p-4"
+          class="min-w-0 p-4 wrap-anywhere"
           :key="row.entry.id"
           :tone="row.group === 'favorite' ? 'leaf' : 'paper'"
           as="li"

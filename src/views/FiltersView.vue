@@ -6,10 +6,10 @@
       {{ t('app.step', { step }) }}
     </p>
     <progress
-      class="block h-2 w-full accent-garden"
-      max="3"
       :value="step"
       aria-labelledby="filter-step"
+      class="block h-2 w-full accent-garden"
+      max="3"
     />
   </div>
   <AppCard>
@@ -19,23 +19,24 @@
         <div class="flex flex-wrap gap-3">
           <ChoiceTile v-for="gender in enabledGenders" :key="gender">
             <input
-              @change="selectGender(gender)"
-              type="radio"
-              name="gender"
               :checked="draft?.gender === gender"
+              name="gender"
+              type="radio"
+              @change="selectGender(gender)"
             />
             {{ t(`app.genders.${gender}`) }}
           </ChoiceTile>
         </div>
-        <fieldset class="mt-4">
+        <p v-if="testRound" class="mt-4 text-sm text-garden">{{ t('settings.testModeActive') }}</p>
+        <fieldset v-else class="mt-4">
           <legend class="mb-2 font-semibold">{{ t('app.nameList') }}</legend>
           <div class="flex flex-wrap gap-3">
-            <ChoiceTile v-for="nameList in nameLists" :key="nameList">
+            <ChoiceTile v-for="nameList in regularLists" :key="nameList">
               <input
-                @change="selectNameList(nameList)"
-                type="radio"
-                name="nameList"
                 :checked="selectedNameList === nameList"
+                name="nameList"
+                type="radio"
+                @change="selectNameList(nameList)"
               />
               {{ t(`app.nameLists.${nameList}`) }}
             </ChoiceTile>
@@ -54,7 +55,7 @@
         </div>
         <div class="grid grid-cols-[repeat(auto-fill,2.75rem)] gap-2">
           <ChoiceTile v-for="letter in letters" :key="letter" compact>
-            <input v-model="draft.letters" type="checkbox" :value="letter" /> {{ letter }}
+            <input v-model="draft.letters" :value="letter" type="checkbox" /> {{ letter }}
           </ChoiceTile>
         </div>
       </fieldset>
@@ -65,9 +66,9 @@
             <ChoiceTile v-for="length in lengths" :key="length">
               <input
                 v-model="draft.lengths"
-                type="checkbox"
                 :aria-describedby="`length-hint-${length}`"
                 :value="length"
+                type="checkbox"
               />
               {{ t(`app.lengths.${length}`) }}
             </ChoiceTile>
@@ -97,9 +98,9 @@
       <div class="flex flex-wrap gap-3">
         <AppButton @click="back">{{ t('app.back') }}</AppButton>
         <AppButton
-          type="submit"
           :disabled="!draft || (step === 3 && hitCount === 0)"
           tone="primary"
+          type="submit"
         >
           {{ t(step < 3 ? 'app.next' : editing ? 'app.apply' : 'app.startRound') }}
         </AppButton>
@@ -129,6 +130,7 @@ import {
   type NameList,
   nameLists,
 } from '@/selection'
+import { usePreferencesStore } from '@/stores/preferences'
 import { useSelectionStore } from '@/stores/selection'
 
 const props = defineProps<{ editing: boolean; copy?: boolean }>()
@@ -137,12 +139,16 @@ const store = useSelectionStore()
 const router = useRouter()
 const step = ref(1)
 const saved = props.editing ? store.selection?.filters : undefined
-const selectedNameList = ref<NameList>(saved?.nameList ?? 'common')
+const testRound = saved ? saved.nameList === 'test' : usePreferencesStore().testMode
+const regularLists = nameLists.filter((list) => list !== 'test')
+const selectedNameList = ref<NameList>(saved?.nameList ?? (testRound ? 'test' : 'common'))
 const draft = ref<Filters | undefined>(
   saved ? { ...saved, letters: [...saved.letters], lengths: [...saved.lengths] } : undefined,
 )
 const play = props.copy ? 'copy-play' : 'play'
-const enabledGenders = genders.filter(isGenderEnabled)
+const enabledGenders = genders.filter(
+  (gender) => isGenderEnabled(gender) && (!testRound || gender !== 'unisex'),
+)
 
 const letters = computed(() =>
   draft.value ? filterLetters(catalog, draft.value.gender, draft.value.nameList) : [],

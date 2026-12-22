@@ -103,6 +103,22 @@ describe('Lokaler Auswahlstand', () => {
     })
   })
 
+  it('nimmt einen falsch einsortierten Teststand weder beim Laden noch beim Starten an', () => {
+    const store = useSelectionStore()
+    const filters = makeFilters(catalog, 'male', 'test')
+    expect(() => store.configure(filters, false)).toThrow('Wrong selection slot')
+    localStorage.setItem(
+      appConfig.storageKey,
+      JSON.stringify({
+        catalog: appConfig.catalogVersion,
+        selection: { filters, votes: {} },
+      }),
+    )
+    store.restore()
+    expect(store.ownSelection).toBeNull()
+    expect(store.storageError).toBe('restoreError')
+  })
+
   it('speichert einen Durchgang einmal und lehnt unbekannte, doppelte oder erledigte Namen ohne Teilwertung ab', () => {
     const store = useSelectionStore()
     const yes = { id: 'male:Yannick', value: 'yes' } as const

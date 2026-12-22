@@ -1,4 +1,5 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -o pipefail
 
 # Farben für Ausgabe
 RED='\033[0;31m'
@@ -41,11 +42,11 @@ done
 
 if $UPDATE_MODE; then
     STEP_LABELS=("npm-update")
-    STEP_COMMANDS=("npm update --save --no-audit")
+    STEP_COMMANDS=("npm update --save --include=dev --no-audit")
     STEP_TIMEOUTS=(600)
 else
     STEP_LABELS=("npm-ci")
-    STEP_COMMANDS=("npm ci --no-audit")
+    STEP_COMMANDS=("npm ci --include=dev --no-audit")
     STEP_TIMEOUTS=(300)
 fi
 
@@ -118,7 +119,7 @@ for idx in "${!STEP_LABELS[@]}"; do
 
     # Befehl ausführen, ANSI bereinigen, in Logfile schreiben
     STEP_START=$(date +%s%N)
-    timeout --kill-after=5s "$step_timeout" bash -c "$cmd" 2>&1 |
+    timeout --kill-after=10s "$step_timeout" bash -c "$cmd" 2>&1 |
         sed 's/\x1b\[[0-9;]*[mGKHFJABCDsu]//g' > "$LOG_FILE"
     step_status=("${PIPESTATUS[@]}")
     cmd_exit_code=${step_status[0]}

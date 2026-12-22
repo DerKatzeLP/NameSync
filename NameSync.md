@@ -20,21 +20,28 @@ gespeicherten Filter wiederhergestellt.
 
 1. **Geschlecht:** Genau eine aktive Kategorie auswählen: im MVP männlich oder weiblich. Unisex ist per Feature-Flag
    deaktiviert.
-2. **Anfangsbuchstaben:** A–Z, Ä, Ö, Ü und ẞ stehen auch ohne Treffer im Katalog zur Auswahl. Weitere Initialen aus
+2. **Namensumfang:** „Gängige Namen“, „Alle Namen“ oder „2025 (Rostock)“ wählen. „Alle Namen“ meint den vollständigen
+   importierten Katalog, nicht alle existierenden Vornamen. Die Auswahl 2025 ist regional, keine bundesweite Rangliste.
+3. **Anfangsbuchstaben:** A–Z, Ä, Ö, Ü und ẞ stehen auch ohne Treffer im Katalog zur Auswahl. Weitere Initialen aus
    dem Katalog werden ergänzt. Buchstaben lassen sich einzeln oder über „Alle“ und „Keiner“ auswählen.
-   „Émile“ steht unter É, nicht unter E.
-3. **Besonderheiten:** Nach Namenslänge und Bindestrich filtern. Weitere Merkmale wie „klassisch“, „modern“ oder
-   „selten“ gehören nicht zum MVP.
+   Ein Name mit É beginnt für den Filter nicht mit E.
+4. **Besonderheiten:** Nach Namenslänge und Bindestrich filtern. Die Auswahl 2025 ist eine Namensliste und kein
+   allgemeiner Filter nach Modernität oder Seltenheit.
 
 Vor dem Start zeigt der Assistent die Trefferzahl. Bei null Treffern kann die Runde nicht starten; die Filter bleiben
 bearbeitbar. Filteränderungen löschen keine vorhandenen Bewertungen.
+
+**Testmodus:** Über das Zahnrad aktivierbar. Eine Testrunde verwendet je 15 männliche oder weibliche Namen vor dem
+Filtern. Die normalen Spiel- und Vergleichsfunktionen bleiben verfügbar. Der Browser speichert den Testspielstand
+getrennt; das Umschalten lädt den anderen Stand. Auswahllinks tragen die Testliste mit und lassen sich auch ohne
+aktivierten Testmodus öffnen.
 
 ### Namenskatalog
 
 Die [Namenslisten](src/catalog/SOURCES.md) werden mit der App ausgeliefert und stehen nach Einrichtung des
 Offline-Caches
 auch ohne Netz bereit. Jeder Katalogeintrag erhält eine stabile ID; unterschiedliche Schreibweisen wie „Luca“
-und „Luka“ bleiben getrennt bewertbar. Herkunft, Sprache und Jahrgang werden im MVP nicht berücksichtigt. Eigene Namen
+und „Luka“ bleiben getrennt bewertbar. Herkunft und Sprache werden im MVP nicht als Filter angeboten. Eigene Namen
 lassen sich noch nicht ergänzen.
 
 | Länge  | Buchstaben | Typische Silbenzahl | Beispiele                                   |
@@ -89,8 +96,9 @@ bewertet beziehungsweise offen sind.
 ### Auswahlstand öffnen und fortsetzen
 
 Pinia verwaltet den laufenden Zustand; der letzte eigene Auswahlstand bleibt im Browser-`localStorage` erhalten. Ein
-geteilter Auswahllink stellt die Geschlechtskategorie, Anfangsbuchstaben, Besonderheiten sowie alle Ja-/Nein-Bewertungen
-wieder her. Der Link muss die zufällige Reihenfolge nicht reproduzieren. Beim Öffnen eines fremden Links bietet die App
+geteilter Auswahllink stellt die Geschlechtskategorie, den Namensumfang, Anfangsbuchstaben, Besonderheiten sowie alle
+Ja-/Nein-Bewertungen wieder her. Der Link muss die zufällige Reihenfolge nicht reproduzieren. Beim Öffnen eines fremden
+Links bietet die App
 eine getrennte Kopie an und überschreibt den gespeicherten eigenen Stand nicht automatisch.
 
 Links sind eigenständige Momentaufnahmen, keine Live-Synchronisierung. Die App speichert den Stand als versionierte
@@ -136,35 +144,34 @@ Der Countdown beträgt derzeit **5 Sekunden** (siehe [`app.config.ts`](src/app.c
 
 ## 5. Post-MVP
 
-### 🎮 Weitere Einstellungen für Spielmodi
+Die folgenden Punkte sind Vorschläge, keine zugesagten Funktionen. Mobile First, Offline-Nutzung und lokale
+Datenverarbeitung bleiben die Leitplanken. Die [Roadmap](roadmap.md) hält Meilensteine und Freigabestatus fest;
+dieser Abschnitt sammelt die konkreten Verbesserungen und offenen Produktentscheidungen.
 
-Die Häufigkeiten sind zentral konfigurierbar. Weitere Einstellungen für die einzelnen Modi folgen später.
+### 📋 Bestand und Dokumentation überarbeiten
 
-### 🤝 Zusammenführen und gemeinsame Shortlist
+| Priorität    | Bereich                      | Konkrete Überarbeitung                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------ | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vor Freigabe | Recht und Betrieb            | Freigegebene Anschrift und erreichbaren Kontakt ergänzen. Datenschutzhinweise mit den tatsächlichen Protokollen am HTTPS-Einstieg und im App-Container abgleichen. Freigegebene Texte in `legal.locale.json` pflegen; die Markdown-Entwürfe als Checklisten für offene Fragen nutzen.                                                                                                                                                                      |
+| Vor Freigabe | Katalog und Weiterverwendung | Für die Vollkataloge fehlen in den [Quellenangaben](src/catalog/SOURCES.md) Aussagen zur Weiterverwendung. Rechte für die Auslieferung klären oder die Listen durch nachvollziehbar lizenzierte Daten ersetzen. CC0 für die Rostocker Vergleichsdaten ist keine Lizenz für die Vollkataloge. Pro Quelle Herkunft, Stand, Auswahlregel und Lizenz pflegen.                                                                                                  |
+| Vor Freigabe | Spielstände und Links        | Für den aktiven Katalog `names-2` dokumentieren, welche Linkformate gelesen und geschrieben werden, und die veraltete Versionsnotiz in der Roadmap ersetzen. Vor Katalogänderungen mit festen Vergleichsdateien prüfen, welche älteren Links und lokalen Stände lesbar bleiben. Linklängen für Einzel- und Vergleichslinks in typischen Messengern testen. Bei nicht mehr unterstützten Links eine klare Fehlermeldung ohne stilles Zurücksetzen vorsehen. |
+| Vor Freigabe | Release und Abnahme          | DNS/HTTPS-Einrichtung, tatsächlich ausgelieferten Build und manuelle Abnahme getrennt dokumentieren. Die Prüfungen auf dem HTTPS-Host und auf echten Mobilgeräten in der Roadmap abhaken: Direktrouten, Linktausch, Installation, Offline-Nutzung sowie Update und Rückfall. Eine bestandene Chromium-Emulation ersetzt den Gerätetest nicht.                                                                                                              |
+| Zeitnah      | Einstieg und Build           | Die README als Einstieg für Nutzung und Entwicklung belassen, wiederkehrende Befehle bündeln und Details verlinken. Dev-Start ohne `.env` vom Produktionsbuild unterscheiden: `prebuild` liest derzeit `.env` und aktualisiert vorhandene `VITE_DATE`-/`VITE_VERSION`-Zeilen. Einen frischen Checkout ohne `.env` ausdrücklich testen und entweder den Build robust machen oder den nötigen Vorbereitungsschritt dokumentieren.                            |
+| Zeitnah      | Automatisierte Tests         | [Playwright-Übersicht](docs/e2e_overview.md) mit den Specs abgleichen: derzeit 15 Szenarien in 11 Dateien und zwei Chromium-Profile; die Vollkatalog-Auswahl und das mobile Swipe-/Duel-Layout fehlen dort als eigene Prüfpunkte. Einen Browser-Test für „2025 (Rostock)“ vom Filter bis zum Linkimport und einen Test mit Touch-Gesten ergänzen. Statische Coverage-Zahlen in der Roadmap datieren oder auf den aktuellen Prüfbericht verweisen.          |
+| Zeitnah      | Design und Bedienbarkeit     | [Designsystem](docs/design.md) als Referenz für Komponenten und Layout pflegen, statt dieselben Regeln in mehreren Dokumenten zu wiederholen. `AppCollapser` und die Regler ergänzen; Fokusführung, Kontraste, Screenreader-Beschriftungen und Touch-Ziele auf schmalen Displays gezielt prüfen.                                                                                                                                                           |
 
-**Frage: Was bedeutet „Zusammenführen“ konkret?** Soll daraus eine editierbare Favoritenliste, ein neuer Spielstand mit
-gemeinsamen Bewertungen oder eine weitere Entscheidungsrunde entstehen? Wie werden Ja/Nein-Konflikte und einseitige
-Favoriten behandelt?
+### 💡 Produktideen nach Nutzen und Aufwand
 
-**Antwort:** Noch offen. Im MVP gibt es nur den Vergleich und seinen teilbaren Link; die Einzelstände bleiben
-unverändert.
+| Reihenfolge      | Feature                                          | Nutzen und erste Ausbaustufe                                                                                                                                                                                                                                                                               |
+| ---------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 · klein        | **Letzte Entscheidung rückgängig machen**        | Eine versehentliche Geste ohne Umweg über die Ergebnisliste korrigieren. Bei Arena und Duel den gesamten zuletzt bestätigten Durchgang zurücknehmen, nicht eine willkürliche Einzelstimme.                                                                                                                 |
+| 2 · mittel       | **Gemeinsame Shortlist**                         | Im Vergleich mit den beidseitigen Favoriten starten und sie gemeinsam priorisieren. Einseitige Favoriten und Konflikte bewusst getrennt behandeln. Die Einzelstände bleiben unverändert; ein teilbarer Shortlist-Stand kann später folgen.                                                                 |
+| 3 · klein–mittel | **Fortschritt und Filter verständlicher machen** | „Bewertet“ und „Offen“ statt eines unbeschrifteten Zahlenpaars anzeigen. Im Vergleich aktive Namenslisten und Filter kurz zusammenfassen und unterscheiden, welcher Filter einen Namen ausschließt.                                                                                                        |
+| 4 · mittel       | **Lokale Sicherung und mehrere Runden**          | Spielstände als Datei exportieren und validiert importieren, bevor Browserdaten gelöscht oder Geräte gewechselt werden. Optional mehrere benannte lokale Runden verwalten, ohne beim Start den bisherigen Stand zu ersetzen.                                                                               |
+| 5 · mittel       | **Eigene Namen und Schreibvarianten**            | Eigene Vorschläge lokal ergänzen und zunächst getrennt vom Katalog bewerten. Für geteilte Stände ein versioniertes Format vorsehen; Schreibvarianten nur nach ausdrücklicher Bestätigung zusammenfassen. Unisex erst mit einer belastbaren Liste freigeben.                                                |
+| 6 · mittel       | **Mehr Kontext beim Entscheiden**                | Eine optionale, offline verfügbare Detailkarte für Herkunft, Bedeutung oder Aussprache ergänzen, sofern geeignete Quellen vorliegen. Vergabezahlen immer mit Jahr und Region beschriften. Optional die volle Namenskombination mit einem Nachnamen ausprobieren, ohne ihn in geteilte Links zu übernehmen. |
+| 7 · klein–mittel | **Spielweise anpassen**                          | Zusätzlich zu den Gewichten einen Modus für eine Runde fixieren oder eine kompaktere Arena anbieten. Wenn die Mindestzahl an offenen Namen unterschritten ist, den Wechsel erklären und mit einem verfügbaren Modus fortfahren.                                                                            |
+| Später · groß    | **Vergleich mit mehr als zwei Personen**         | Zuerst prüfen, ob ein Mehrpersonenvergleich über separate Auswahlstände genügt. Live-Synchronisierung erst planen, wenn Nutzen, Infrastruktur, Datenschutz und Offline-Konflikte geklärt sind; kein Konto und kein Backend als Voraussetzung für bestehende Funktionen.                                    |
 
-### Eigene Namen und zusätzliche Namensinfos
-
-**Frage: Wie lassen sich eigene Namen teilen und vergleichen?**
-
-**Antwort:** Eigene Namen sollen später über einen Link auf anderen Geräten geöffnet und sowohl mit Katalognamen als
-auch mit frei eingetragenen Varianten verglichen werden können. Offen bleibt, nach welchen Regeln Schreibvarianten und
-Dubletten erkannt werden.
-
-**Frage: Welche Zusatzinfos sollen auf Namenskarten erscheinen?**
-
-**Antwort:** Noch offen. Mögliche Erweiterungen sind Aussprache, Herkunft, Bedeutung, Geschlechtskategorie und
-Beliebtheit. Umfang und Datenquellen werden erst nach dem MVP festgelegt.
-
-### Weitere Runden und Zusammenarbeit
-
-**Frage: Soll es Live-Synchronisierung, mehrere parallele Runden oder Vergleiche mit mehr als zwei Personen geben?**
-
-**Antwort:** Diese Erweiterungen sind nicht Teil des MVP. Offen ist, welche davon zuerst umgesetzt werden und wie sie
-mit dem Offline-Betrieb und der lokalen Datenverarbeitung vereinbar sind.
+**Empfohlener Start:** Die Freigabepunkte zuerst abschließen. Danach „Rückgängig“ und die gemeinsame Shortlist
+umsetzen: Beide verbessern den Weg zur Entscheidung, ohne dafür ein Backend einzuführen.

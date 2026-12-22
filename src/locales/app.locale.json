@@ -39,7 +39,8 @@
       "nameLists": {
         "2025": "Modern 2025",
         "all": "Alle Namen",
-        "common": "Gängige Namen"
+        "common": "Gängige Namen",
+        "test": "Testliste"
       },
       "navigation": "Hauptnavigation",
       "newRound": "Neue Runde",
