@@ -30,7 +30,12 @@ export function usePwa() {
   }
 
   async function register() {
-    if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
+    if (
+      !import.meta.env.PROD ||
+      import.meta.env.MODE === 'single' ||
+      !('serviceWorker' in navigator)
+    )
+      return
     container = navigator.serviceWorker
     container.addEventListener('controllerchange', onControllerChange)
     try {

@@ -46,7 +46,7 @@
     </nav>
   </header>
 
-  <PwaStatus />
+  <PwaStatus v-if="pwaEnabled" />
 
   <main class="mx-auto w-full max-w-2xl flex-1 space-y-5 px-5 pb-5 flex flex-col">
     <template v-if="route.name !== 'about' && !route.meta.legal">
@@ -142,6 +142,7 @@ import { usePreferencesStore } from '@/stores/preferences'
 import { useSelectionStore } from '@/stores/selection'
 
 const { t } = useI18n()
+const pwaEnabled = import.meta.env.MODE !== 'single'
 const store = useSelectionStore()
 const preferences = usePreferencesStore()
 const route = useRoute()

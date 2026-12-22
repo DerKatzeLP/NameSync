@@ -69,6 +69,15 @@ Dann die Typen prüfen und den Produktionsbuild in `dist/` erstellen:
 npm run build
 ```
 
+Für eine einzelne HTML-Datei inklusive JavaScript, CSS, Schriftdateien und App-Icon:
+
+```sh
+npm run build:single
+```
+
+Das erstellt zusätzlich `dist/namesync-single.html`. Manifest, Service Worker und PWA-Statusanzeige werden in der
+Single-HTML-Ausgabe nicht eingebunden; die normale PWA-Ausgabe in `dist/` bleibt erhalten.
+
 Dann den vorhandenen Build unter [localhost:4173](http://localhost:4173) öffnen:
 
 ```sh

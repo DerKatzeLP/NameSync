@@ -105,3 +105,11 @@ it('behandelt einen nicht unterstützten Browser und Registrierungsfehler', asyn
   expect(state.offlineReady.value).toBe(false)
   expect(warn).toHaveBeenCalledWith(expect.stringContaining('offline mode'), error)
 })
+
+it('registriert im Single-File-Build keinen Service Worker', async () => {
+  vi.stubEnv('MODE', 'single')
+  const { container } = mockWorker()
+  mountPwa()
+  await Promise.resolve()
+  expect(container.register).not.toHaveBeenCalled()
+})
