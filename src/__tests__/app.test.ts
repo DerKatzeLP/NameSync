@@ -239,7 +239,8 @@ describe('NameSync-Oberfläche', () => {
     await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('play'))
     await click('Mag ich')
     expect(store.rating('male:Yannick')).toBe('yes')
-    expect(root.textContent).toContain('1 / 0')
+    expect(root.textContent).toContain('Bewertet:1')
+    expect(root.textContent).toContain('Offen:0')
     await router.push('/filter/bearbeiten')
     await submit()
     await click('Zurück')
@@ -305,6 +306,33 @@ describe('NameSync-Oberfläche', () => {
     await router.push('/')
     expect(store.isCopy).toBe(false)
     expect(store.ownSelection).toBeNull()
+  })
+
+  it('zeigt im Vergleich den konkreten Grund für Filterausschlüsse', async () => {
+    const left = {
+      filters: { ...makeFilters(catalog, 'male'), letters: ['Y'] },
+      votes: { 'male:Yannick': 'yes' as const },
+    }
+    const right = {
+      filters: { ...left.filters, letters: ['Z'] },
+      votes: { 'male:Yannick': 'no' as const },
+    }
+    await render(`/vergleich${selectionFragment({ kind: 'comparison', left, right })}`)
+    const filter = find<HTMLSelectElement>('select')
+    filter.value = 'all'
+    filter.dispatchEvent(new Event('change', { bubbles: true }))
+    await nextTick()
+    expect(root.querySelector('li')?.textContent).toContain('Ja/Nein-Konflikt')
+    filter.value = 'outside'
+    filter.dispatchEvent(new Event('change', { bubbles: true }))
+    await nextTick()
+    expect(root.querySelector('li')?.textContent).toContain(
+      'Außerhalb der Filter: anderer Anfangsbuchstabe',
+    )
+    filter.value = 'same'
+    filter.dispatchEvent(new Event('change', { bubbles: true }))
+    await nextTick()
+    expect(root.textContent).toContain('Keine Namen gefunden')
   })
 
   it('vergleicht eigene und geteilte Stände und filtert nach fehlenden oder gleichen Bewertungen', async () => {

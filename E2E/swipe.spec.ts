@@ -73,13 +73,27 @@ test('zeigt die Wischrichtung und speichert nur eine ausreichend weite Geste', a
   await expect(card).not.toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
   await page.mouse.up()
   await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
-  await expect(page.getByText('0 / 1', { exact: true })).toBeVisible()
+  await expect(page.getByText('Bewertet:', { exact: true })).toBeVisible()
+  await expect(page.getByText('Offen:', { exact: true })).toBeVisible()
+  await expect(
+    page.locator('dl').filter({ has: page.getByText('Bewertet:', { exact: true }) }),
+  ).toContainText('0')
+  await expect(
+    page.locator('dl').filter({ has: page.getByText('Offen:', { exact: true }) }),
+  ).toContainText('1')
 
   await page.mouse.move(x, y)
   await page.mouse.down()
   await page.mouse.move(x - 90, y, { steps: 6 })
   await expect(card.getByText('Mag ich', { exact: true })).toBeVisible()
   await page.mouse.up()
-  await expect(page.getByText('1 / 0', { exact: true })).toBeVisible()
+  await expect(page.getByText('Bewertet:', { exact: true })).toBeVisible()
+  await expect(page.getByText('Offen:', { exact: true })).toBeVisible()
+  await expect(
+    page.locator('dl').filter({ has: page.getByText('Bewertet:', { exact: true }) }),
+  ).toContainText('1')
+  await expect(
+    page.locator('dl').filter({ has: page.getByText('Offen:', { exact: true }) }),
+  ).toContainText('0')
   await expect(card).toHaveCount(0)
 })

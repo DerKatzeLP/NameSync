@@ -36,7 +36,8 @@ Die Farbfelder sind inline dargestellte Muster; der Hexwert bleibt jeweils als T
   verfügbarer Breite passt das Raster die Spaltenzahl an, nicht die Kachelgröße.
 - Eingaben, Links und Überschriften nutzen `app-field`, `app-link` und `page-title`. Karten bleiben auf schmalen
   Displays einspaltig; Aktionen dürfen umbrechen. Vergleichskarten stehen ab `md` zu zweit nebeneinander.
-  Bewertung ist auch ohne Wischgeste möglich.
+  Die Fortschrittsanzeige benennt „Bewertet“ und „Offen“ ausdrücklich. Im Vergleich zeigt jede Namenskarte zusätzlich,
+  ob und warum der Name außerhalb der Filter einer Person liegt. Bewertung ist auch ohne Wischgeste möglich.
 - Unterhalb von `sm` stehen die Namenskarte und Bewertungsbuttons bei Swipe sowie die Namens- und Bewertungsbuttons
   bei Duel knapp über dem unteren Bildschirmrand. Arena und das Layout auf breiteren Bildschirmen bleiben unverändert.
 - Die Schriftgrößen für `h1` bis `h6` stehen zentral in `main.css`: mobil `text-3xl`, `text-2xl`, `text-xl`, `text-lg`

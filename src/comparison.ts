@@ -1,5 +1,27 @@
 import { isGenderEnabled } from '@/app.config'
-import { matches, type NameEntry, type Rating, type Selection, voteFor } from '@/selection'
+import {
+  type Filters,
+  initial,
+  matches,
+  type NameEntry,
+  nameLength,
+  type Rating,
+  type Selection,
+  voteFor,
+} from '@/selection'
+
+export type FilterExclusion = 'gender' | 'nameList' | 'letter' | 'length' | 'hyphen'
+
+export function filterExclusions(entry: NameEntry, filters: Filters): FilterExclusion[] {
+  const reasons: FilterExclusion[] = []
+  if (entry.gender !== filters.gender) reasons.push('gender')
+  if (!entry.catalogs.includes(filters.nameList)) reasons.push('nameList')
+  if (!filters.letters.includes(initial(entry.name))) reasons.push('letter')
+  if (!filters.lengths.includes(nameLength(entry.name))) reasons.push('length')
+  const hasHyphen = /[-\u2010\u2011]/u.test(entry.name)
+  if (filters.hyphen !== 'any' && hasHyphen !== (filters.hyphen === 'with')) reasons.push('hyphen')
+  return reasons
+}
 
 export const groups = ['favorite', 'oneSided', 'conflict', 'rejected', 'bothOpen'] as const
 export type ComparisonGroup = (typeof groups)[number]

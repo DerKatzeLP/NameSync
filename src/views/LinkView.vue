@@ -5,15 +5,15 @@
       <form class="space-y-3" @submit.prevent="open">
         <label class="block">
           {{ t('links.input') }}
-          <input v-model="input" class="app-field mt-1 block w-full" type="text" required />
+          <input v-model="input" class="app-field mt-1 block w-full" required type="text" />
         </label>
-        <AppButton type="submit" tone="primary">{{ t('links.open') }}</AppButton>
+        <AppButton tone="primary" type="submit">{{ t('links.open') }}</AppButton>
       </form>
     </AppCard>
     <AppCard
       v-if="payload?.kind === 'selection'"
-      class="space-y-3 p-4 sm:p-5"
       as="section"
+      class="space-y-3 p-4 sm:p-5"
       tone="leaf"
     >
       <h2 class="text-xl font-semibold">{{ t('links.imported') }}</h2>
@@ -28,7 +28,7 @@
       </p>
       <p>{{ t('links.copyNotice') }}</p>
       <div class="flex flex-wrap gap-3">
-        <AppButton @click="edit(payload.selection)" tone="primary">
+        <AppButton tone="primary" @click="edit(payload.selection)">
           {{ t('links.editCopy') }}
         </AppButton>
         <AppButton
@@ -47,7 +47,7 @@
       <form class="space-y-3" @submit.prevent="compare">
         <label class="block">
           {{ t('links.firstLink') }}
-          <input v-model="first" class="app-field mt-1 block w-full" type="text" required />
+          <input v-model="first" class="app-field mt-1 block w-full" required type="text" />
         </label>
         <AppButton
           v-if="own"
@@ -57,9 +57,9 @@
         </AppButton>
         <label class="block">
           {{ t('links.secondLink') }}
-          <input v-model="second" class="app-field mt-1 block w-full" type="text" required />
+          <input v-model="second" class="app-field mt-1 block w-full" required type="text" />
         </label>
-        <AppButton type="submit" tone="primary">{{ t('links.compare') }}</AppButton>
+        <AppButton tone="primary" type="submit">{{ t('links.compare') }}</AppButton>
       </form>
     </AppCard>
     <template v-if="payload?.kind === 'comparison'">
@@ -75,28 +75,65 @@
           </option>
         </select>
       </label>
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <AppCard
+          v-for="side in comparisonSides"
+          :key="side.key"
+          :aria-label="t('links.filterSummaryPerson', { person: t(`links.${side.key}`) })"
+          class="min-w-0 p-3"
+          role="group"
+        >
+          <h3 class="font-semibold">{{ t(`links.${side.key}`) }}</h3>
+          <dl class="mt-2 grid gap-1 text-sm">
+            <div class="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-1">
+              <dt class="font-medium">{{ t('links.filters.gender') }}:</dt>
+              <dd class="inline">{{ t(`app.genders.${side.selection.filters.gender}`) }}</dd>
+            </div>
+            <div class="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-1">
+              <dt class="font-medium">{{ t('links.filters.nameList') }}:</dt>
+              <dd>{{ t(`app.nameLists.${side.selection.filters.nameList}`) }}</dd>
+            </div>
+            <div class="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-1">
+              <dt class="font-medium">{{ t('links.filters.letters') }}:</dt>
+              <dd>{{ summarizeLetters(side.selection) }}</dd>
+            </div>
+            <div class="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-1">
+              <dt class="font-medium">{{ t('links.filters.lengths') }}:</dt>
+              <dd>
+                {{
+                  summarize(
+                    side.selection.filters.lengths.map((length: string) =>
+                      t(`app.lengths.${length}`),
+                    ),
+                  )
+                }}
+              </dd>
+            </div>
+            <div class="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-1">
+              <dt class="font-medium">{{ t('links.filters.hyphen') }}:</dt>
+              <dd>{{ t(`app.hyphens.${side.selection.filters.hyphen}`) }}</dd>
+            </div>
+          </dl>
+        </AppCard>
+      </div>
       <p v-if="rows.length === 0" role="status">{{ t('app.noResults') }}</p>
       <ul v-else class="grid grid-cols-1 gap-2 md:grid-cols-2">
         <AppCard
           v-for="row in rows"
-          class="min-w-0 p-4 wrap-anywhere"
           :key="row.entry.id"
           :tone="row.group === 'favorite' ? 'leaf' : 'paper'"
           as="li"
+          class="min-w-0 p-4 wrap-anywhere"
         >
           <p class="font-semibold">{{ row.entry.name }}</p>
           <p class="text-sm text-muted">{{ t(`links.groups.${row.group}`) }}</p>
           <dl class="mt-2 grid grid-cols-2 gap-2">
-            <div
-              v-for="{ side, rating, outside } in [
-                { side: 'first', rating: row.a, outside: row.outsideLeft },
-                { side: 'second', rating: row.b, outside: row.outsideRight },
-              ]"
-              :key="side"
-            >
-              <dt class="font-medium">{{ t(`links.${side}`) }}</dt>
-              <dd v-if="!outside || rating !== 'open'">{{ t(`app.ratings.${rating}`) }}</dd>
-              <dd v-if="outside">{{ t('links.outside') }}</dd>
+            <div v-for="side in comparisonSides" :key="side.key">
+              <dt class="font-medium">{{ t(`links.${side.key}`) }}</dt>
+              <dd>{{ t(`app.ratings.${row[side.rating]}`) }}</dd>
+              <dd v-if="row[side.outside]" class="text-sm text-muted">
+                {{ t('links.outside') }}: {{ filterReason(row.entry, side.selection.filters) }}
+              </dd>
             </div>
           </dl>
         </AppCard>
@@ -113,12 +150,12 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { catalog } from '@/catalog'
-import { compareSelections, type ComparisonGroup, groups } from '@/comparison'
+import { compareSelections, type ComparisonGroup, filterExclusions, groups } from '@/comparison'
 import ShareLink from '@/components/ShareLink.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppCard from '@/components/ui/AppCard.vue'
 import AppNotice from '@/components/ui/AppNotice.vue'
-import type { Selection } from '@/selection'
+import { filterLetters, type Filters, type Selection } from '@/selection'
 import {
   type LinkPayload,
   makeSelectionUrl,
@@ -128,7 +165,7 @@ import {
 } from '@/selectionLink'
 import { useSelectionStore } from '@/stores/selection'
 
-defineProps<{
+const props = defineProps<{
   mode: 'import' | 'compare'
 }>()
 const { t } = useI18n()
@@ -142,6 +179,32 @@ const second = ref('')
 const payload = ref<LinkPayload>()
 const error = ref<SelectionLinkError['reason']>()
 const filter = ref<ComparisonGroup | 'all' | 'same' | 'outside'>('all')
+const comparisonSides = computed(() =>
+  payload.value?.kind === 'comparison'
+    ? ([
+        { key: 'first', selection: payload.value.left, rating: 'a', outside: 'outsideLeft' },
+        { key: 'second', selection: payload.value.right, rating: 'b', outside: 'outsideRight' },
+      ] as const)
+    : [],
+)
+
+function summarize(values: string[]) {
+  return values.length > 0 ? values.join(', ') : t('app.none')
+}
+
+function summarizeLetters(selection: Selection) {
+  const letters = selection.filters.letters
+  const available = filterLetters(catalog, selection.filters.gender, selection.filters.nameList)
+  return letters.length === available.length
+    ? t('app.all')
+    : `${letters.length} ${t('links.selectedLetters')}: ${summarize(letters)}`
+}
+
+function filterReason(entry: (typeof catalog)[number], filters: Filters) {
+  return filterExclusions(entry, filters)
+    .map((reason) => t(`links.filters.excluded.${reason}`))
+    .join(', ')
+}
 
 watch(
   () => route.hash,

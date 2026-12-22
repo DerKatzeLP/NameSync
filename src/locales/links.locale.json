@@ -11,6 +11,23 @@
       "disabledGenderLink": "Dieser Link enthält eine Namenskategorie, die derzeit nicht verfügbar ist.",
       "editCopy": "Getrennte Kopie bearbeiten",
       "filter": "Vergleich filtern",
+      "filters": {
+        "excluded": {
+          "gender": "anderes Geschlecht",
+          "hyphen": "Bindestrichfilter",
+          "length": "Längenfilter",
+          "length": "andere Länge",
+          "letter": "anderer Anfangsbuchstabe",
+          "nameList": "anderer Namensumfang"
+        },
+        "gender": "Geschlecht",
+        "hyphen": "Bindestrich",
+        "lengths": "Länge",
+        "letters": "Anfangsbuchstaben",
+        "nameList": "Namensumfang"
+      },
+      "filterSummary": "Aktive Filter im Vergleich",
+      "filterSummaryPerson": "Filter für {person}",
       "first": "Person 1",
       "firstLink": "Link für Person 1",
       "groups": {
@@ -29,6 +46,7 @@
       "same": "Nur gleich gewählt",
       "second": "Person 2",
       "secondLink": "Link für Person 2",
+      "selectedLetters": "Ausgewählte Buchstaben",
       "selectionUrl": "Auswahl teilen",
       "unsupportedLink": "Die Format- oder Katalogversion dieses Links wird nicht unterstützt.",
       "useOwn": "Meine Auswahl verwenden"

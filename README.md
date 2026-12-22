@@ -103,12 +103,13 @@ Smartphone HTTPS nötig.
    „Mag ich nicht“; alternativ die Buttons antippen. Bei **Duel** gewinnt ein Name, oder du bewertest beide
    gleich. In der **Arena** alle gezeigten Namen mit Ja oder Nein markieren und mit „Weiter“ bestätigen.
 3. **Ergebnisse ansehen oder fortsetzen:** Namen suchen, nach Bewertung filtern und Entscheidungen ändern.
-   „Unentschieden“ macht einen Namen wieder offen. „Auswahl fortsetzen“ lädt den eigenen Stand in demselben
-   Browser. Eine neue Runde ersetzt diesen Stand.
+   Der Fortschritt zählt ausdrücklich „Bewertet“ und „Offen“. „Unentschieden“ macht einen Namen wieder offen.
+   „Auswahl fortsetzen“ lädt den eigenen Stand in demselben Browser. Eine neue Runde ersetzt diesen Stand.
 4. **Teilen und vergleichen:** Den Auswahllink unter „Ergebnisse“ kopieren und der anderen Person senden.
    Über „Link öffnen“ einen fremden Stand laden oder über „Auswahlen vergleichen“ zwei Links gegenüberstellen.
-   Eine getrennte Kopie überschreibt den eigenen Stand nicht; Änderungen daran lassen sich als neuer Link sichern.
-   **„Vergleich teilen“** gibt die gemeinsame Gegenüberstellung weiter, ohne die beiden Einzelstände zu ändern.
+   Der Vergleich zeigt pro Person Namensumfang und Filter; liegt ein Name außerhalb der Auswahl, wird der konkrete
+   Ausschlussgrund genannt. Eine getrennte Kopie überschreibt den eigenen Stand nicht; Änderungen daran lassen sich
+   als neuer Link sichern. **„Vergleich teilen“** gibt die Gegenüberstellung weiter, ohne die Einzelstände zu ändern.
 
 Über das Zahnrad kannst du die Spielmodus-Gewichtung ändern oder den eigenen Stand nach einem Countdown
 zurücksetzen. Ein Regler verteilt das Restgewicht automatisch auf die anderen Modi; zusammen ergeben sie immer

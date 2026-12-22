@@ -2,8 +2,14 @@ import { describe, expect, it } from 'vitest'
 import { catalog, catalogFor } from '@/catalog'
 import femaleModern from '@/catalog/female_modern.json'
 import maleModern from '@/catalog/male_modern.json'
-import { compareSelections } from '@/comparison'
-import { filterLetters, makeFilters, type Selection } from '@/selection'
+import { compareSelections, filterExclusions } from '@/comparison'
+import {
+  filterLetters,
+  type Filters,
+  makeFilters,
+  type NameEntry,
+  type Selection,
+} from '@/selection'
 import { readSelectionLink, selectionFragment } from '@/selectionLink'
 
 const left: Selection = {
@@ -168,6 +174,29 @@ describe('Auswahllinks', () => {
     expect(row(neither)).toMatchObject({ group: 'rejected', same: true })
     expect(row(abstained)).toMatchObject({ group: 'rejected', same: false, b: 'open' })
   })
+})
+
+it('nennt jeden aktiven Ausschlussfilter getrennt und lässt passende Namen ohne Grund', () => {
+  const entry: NameEntry = {
+    id: 'male:Jan-Lukas',
+    name: 'Jan-Lukas',
+    gender: 'male' as const,
+    catalogs: ['all'],
+  }
+  const full: Filters = {
+    ...makeFilters(catalog, 'male', 'all'),
+    letters: ['J'],
+    lengths: ['long'],
+  }
+  expect(filterExclusions(entry, full)).toEqual([])
+  expect(filterExclusions(entry, { ...full, gender: 'female' })).toContain('gender')
+  expect(filterExclusions(entry, { ...full, nameList: 'common' })).toContain('nameList')
+  expect(filterExclusions(entry, { ...full, letters: ['A'] })).toContain('letter')
+  expect(filterExclusions(entry, { ...full, lengths: ['short'] })).toContain('length')
+  expect(filterExclusions(entry, { ...full, hyphen: 'without' })).toContain('hyphen')
+  expect(
+    filterExclusions(entry, { ...full, gender: 'female', nameList: 'common', letters: ['A'] }),
+  ).toEqual(['gender', 'nameList', 'letter'])
 })
 
 it('unterscheidet gemeinsame Favoriten, Konflikte und Bewertungen außerhalb der Filter', () => {

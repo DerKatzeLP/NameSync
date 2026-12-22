@@ -22,7 +22,14 @@ test('setzt eine Testrunde fort und teilt sie als Vergleich', async ({ page }) =
   for (let i = 0; i < 10; i++) await choices.first().click()
   await arena.getByRole('button', { name: 'Weiter' }).click()
   await page.reload()
-  await expect(page.getByText('10 / 5', { exact: true })).toBeVisible()
+  await expect(page.getByText('Bewertet:', { exact: true })).toBeVisible()
+  await expect(page.getByText('Offen:', { exact: true })).toBeVisible()
+  await expect(
+    page.locator('dl').filter({ has: page.getByText('Bewertet:', { exact: true }) }),
+  ).toContainText('10')
+  await expect(
+    page.locator('dl').filter({ has: page.getByText('Offen:', { exact: true }) }),
+  ).toContainText('5')
   await page.getByRole('link', { name: 'Ergebnisse' }).click()
   const link = await page.getByRole('textbox', { name: 'Auswahl teilen' }).inputValue()
   await page.goto(link)

@@ -49,8 +49,10 @@
       "none": "Keiner",
       "noOpen": "Im aktuellen Filter sind keine Namen mehr offen.",
       "noResults": "Keine Namen gefunden.",
+      "open": "Offen",
       "playTitle": "Namen bewerten",
       "progress": "{rated} / {open}",
+      "rated": "Bewertet",
       "ratings": {
         "no": "Mag ich nicht",
         "open": "Unentschieden",

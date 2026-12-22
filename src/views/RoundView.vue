@@ -10,11 +10,16 @@
     <AppButton :to="{ name: copy ? 'copy-filters' : 'edit-filters' }" size="small">{{
       t('app.editFilters')
     }}</AppButton>
-    <p>
-      {{
-        t('app.progress', { rated: store.filtered.length - store.openCount, open: store.openCount })
-      }}
-    </p>
+    <dl aria-live="polite" class="flex flex-wrap justify-center gap-x-4 text-sm">
+      <div class="flex gap-1">
+        <dt>{{ t('app.rated') }}:</dt>
+        <dd>{{ store.filtered.length - store.openCount }}</dd>
+      </div>
+      <div class="flex gap-1">
+        <dt>{{ t('app.open') }}:</dt>
+        <dd>{{ store.openCount }}</dd>
+      </div>
+    </dl>
   </div>
 
   <template v-if="mode === 'play'">

@@ -66,7 +66,14 @@ test('aktiviert ein Worker-Update erst nach Bestätigung und behält den Spielst
     await page.getByRole('button', { name: 'Weiter' }).click()
     await page.getByRole('button', { name: 'Runde starten' }).click()
     await page.getByRole('button', { name: 'Mag ich', exact: true }).click()
-    await expect(page.getByText('1 / 0', { exact: true })).toBeVisible()
+    await expect(page.getByText('Bewertet:', { exact: true })).toBeVisible()
+    await expect(page.getByText('Offen:', { exact: true })).toBeVisible()
+    await expect(
+      page.locator('dl').filter({ has: page.getByText('Bewertet:', { exact: true }) }),
+    ).toContainText('1')
+    await expect(
+      page.locator('dl').filter({ has: page.getByText('Offen:', { exact: true }) }),
+    ).toContainText('0')
 
     nextRevision = true
     await page.evaluate(async () => {
@@ -83,7 +90,14 @@ test('aktiviert ein Worker-Update erst nach Bestätigung und behält den Spielst
       page.waitForEvent('framenavigated', (frame) => frame === page.mainFrame()),
       update.click(),
     ])
-    await expect(page.getByText('1 / 0', { exact: true })).toBeVisible()
+    await expect(page.getByText('Bewertet:', { exact: true })).toBeVisible()
+    await expect(page.getByText('Offen:', { exact: true })).toBeVisible()
+    await expect(
+      page.locator('dl').filter({ has: page.getByText('Bewertet:', { exact: true }) }),
+    ).toContainText('1')
+    await expect(
+      page.locator('dl').filter({ has: page.getByText('Offen:', { exact: true }) }),
+    ).toContainText('0')
     await expect
       .poll(() =>
         page.evaluate(async () =>

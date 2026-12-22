@@ -32,18 +32,38 @@ test('filtert, bewertet, setzt fort und löscht mit Countdown', async ({ page })
   await page.getByRole('button', { name: 'Runde starten' }).click()
   await expect(page.getByText('Yannick', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Mag ich', exact: true }).click()
-  await expect(page.getByText('1 / 0', { exact: true })).toBeVisible()
+  await expect(page.getByText('Bewertet:', { exact: true })).toBeVisible()
+  await expect(
+    page.locator('dl').filter({ has: page.getByText('Bewertet:', { exact: true }) }),
+  ).toContainText('1')
+  await expect(
+    page.locator('dl').filter({ has: page.getByText('Offen:', { exact: true }) }),
+  ).toContainText('0')
 
   await page.reload()
   await expect(page).toHaveURL(/\/runde$/)
-  await expect(page.getByText('1 / 0', { exact: true })).toBeVisible()
+  await expect(page.getByText('Bewertet:', { exact: true })).toBeVisible()
+  await expect(page.getByText('Offen:', { exact: true })).toBeVisible()
+  await expect(
+    page.locator('dl').filter({ has: page.getByText('Bewertet:', { exact: true }) }),
+  ).toContainText('1')
+  await expect(
+    page.locator('dl').filter({ has: page.getByText('Offen:', { exact: true }) }),
+  ).toContainText('0')
   await page.getByRole('link', { name: 'Ergebnisse' }).click()
   await page.getByRole('searchbox', { name: 'Name suchen' }).fill('xyz')
   await expect(page.getByText('Keine Namen gefunden.')).toBeVisible()
   await page.getByRole('searchbox', { name: 'Name suchen' }).fill('Yan')
   await page.getByText('Yannick', { exact: true }).click()
   await page.getByRole('button', { name: 'Unentschieden' }).click()
-  await expect(page.getByText('0 / 1', { exact: true })).toBeVisible()
+  await expect(page.getByText('Bewertet:', { exact: true })).toBeVisible()
+  await expect(page.getByText('Offen:', { exact: true })).toBeVisible()
+  await expect(
+    page.locator('dl').filter({ has: page.getByText('Bewertet:', { exact: true }) }),
+  ).toContainText('0')
+  await expect(
+    page.locator('dl').filter({ has: page.getByText('Offen:', { exact: true }) }),
+  ).toContainText('1')
 
   await page.getByRole('button', { name: 'Einstellungen' }).click()
   await page.getByRole('button', { name: 'Auswahl zurücksetzen' }).click()

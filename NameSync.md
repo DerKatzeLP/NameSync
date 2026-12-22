@@ -85,6 +85,9 @@ Es gibt kein Rundenziel: Der Zwischenstand ist jederzeit erreichbar, und die Aus
 Name hat pro Auswahlstand genau einen Status: **Mag ich**, **Unentschieden** oder **Mag ich nicht**. Unentschieden ist
 keine Ablehnung und wird nicht als Ja oder Nein gespeichert.
 
+Der Fortschritt zeigt ausdrücklich die Anzahl **„Bewertet“** und **„Offen“** für die aktuelle Runde. Filterübersicht und
+Trefferzahl helfen, den gewählten Namensumfang und den aktuellen Stand einzuordnen.
+
 Die Ergebnisliste lässt sich live filtern. Jede Zeile zeigt den Namen und ein Chevron. Beim Aufklappen erscheint
 darunter eine Flexbox über die gesamte Zeilenbreite mit drei beschrifteten Optionen: **Mag ich** (leicht grün),
 **Unentschieden** (leicht gelb) und **Mag ich nicht** (leicht rot). Die Auswahl ändert die Bewertung direkt;
@@ -109,21 +112,38 @@ neuer Link sichern.
 
 ### Zwei Auswahlstände vergleichen
 
-Beide Personen spielen zuerst unabhängig und tauschen danach ihre Auswahllinks. Der Vergleich zeigt die zwei Stände
-nebeneinander und verändert sie nicht:
+Beide Personen wählen zunächst unabhängig ihre Filter und bewerten Namen. Zum Vergleichen werden zwei
+**NameSync-Auswahllinks** benötigt; sie lassen sich auf der Startseite unter **„Auswahlen vergleichen“** eingeben.
+Alternativ kann eine Person ihren eigenen gespeicherten Stand mit einem fremden Link vergleichen. Fremde Links zeigt
+NameSync zunächst als getrennte Kopie. Die Eingabe muss ein gültiges NameSync-Fragment enthalten; zwei einzelne
+Auswahllinks werden für den Vergleich benötigt, kein Vergleichslink.
 
-| Bewertung                             | Darstellung                          |
-| ------------------------------------- | ------------------------------------ |
-| Ja / Ja                               | Gemeinsamer Favorit                  |
-| Ja / Unentschieden                    | Einseitiger Favorit ohne Gegenstimme |
-| Ja / Nein                             | Konflikt                             |
-| Nein / Nein oder Nein / Unentschieden | Ablehnung                            |
-| Unentschieden / Unentschieden         | Beidseitig offen                     |
+Der Vergleich verändert keinen der beiden Einzelstände. Er berücksichtigt gemeinsame Einträge aus dem Katalog sowie
+gespeicherte Ja-/Nein-Bewertungen, auch wenn ein Name außerhalb der aktuellen Filter einer Person liegt. Pro Person wird
+deshalb die Bewertung getrennt von **„Außerhalb der Filter“** angezeigt. Ein ausgeschlossener oder noch nicht bewerteter
+Name gilt nicht automatisch als Nein.
 
-„Außerhalb der Filter“ wird pro Person gesondert ausgewiesen, nicht als Ablehnung oder bloß als „noch nicht bewertet“.
-Die Ansicht lässt sich unter anderem nach **„Nur gleich gewählt“** und **„Außerhalb der Filter“** filtern. Das
-Vergleichsergebnis ist als eigener Link teilbar. Der Vergleichslink öffnet die Gegenüberstellung erneut und erzeugt
-weder einen zusammengeführten Spielstand noch eine gemeinsame Shortlist.
+| Stand von Person 1  | Stand von Person 2            | Anzeige                              |
+| ------------------- | ----------------------------- | ------------------------------------ |
+| Ja                  | Ja                            | Gemeinsamer Favorit                  |
+| Ja                  | Unentschieden/offen           | Einseitiger Favorit ohne Gegenstimme |
+| Ja                  | Nein                          | Konflikt                             |
+| Nein                | Ja                            | Konflikt                             |
+| Nein                | Nein oder Unentschieden/offen | Ablehnung                            |
+| Unentschieden/offen | Unentschieden/offen           | Beidseitig offen                     |
+
+Oberhalb der Liste fasst der Vergleich für jede Person Namenskategorie, Namensumfang, Anfangsbuchstaben, Länge und
+Bindestrichfilter zusammen. Für jeden Namen außerhalb eines Filters erscheint zusätzlich der konkrete Grund, etwa ein
+anderer Anfangsbuchstabe oder Namensumfang. Die Liste kann nach **„Nur gleich gewählt“**, **„Außerhalb der Filter“**
+oder einer Bewertungskategorie gefiltert werden. Namen, die für beide außerhalb der Filter und von beiden noch nicht
+bewertet sind, werden nicht angezeigt. Das
+hält den Vergleich auf Namen fokussiert, die mindestens eine Person sehen, bewertet oder als Favorit markiert hat.
+
+**„Vergleich teilen“** erstellt einen eigenen Link mit beiden vollständigen Auswahlständen, einschließlich Filtern und
+Bewertungen. Er öffnet beim Empfänger dieselbe Gegenüberstellung, ändert aber keine lokalen Einzelstände und erzeugt
+keine gemeinsame Shortlist. Die Linkkodierung ist keine Verschlüsselung: Wer den Link erhält, kann beide enthaltenen
+Stände lesen und weitergeben. Links mit ungültigem Inhalt oder nicht unterstützter Namenslisten-/Katalogversion werden
+mit einer Fehlermeldung abgewiesen.
 
 ### Zurücksetzen
 
@@ -166,7 +186,7 @@ dieser Abschnitt sammelt die konkreten Verbesserungen und offenen Produktentsche
 | ---------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1 · klein        | **Letzte Entscheidung rückgängig machen**        | Eine versehentliche Geste ohne Umweg über die Ergebnisliste korrigieren. Bei Arena und Duel den gesamten zuletzt bestätigten Durchgang zurücknehmen, nicht eine willkürliche Einzelstimme.                                                                                                                 |
 | 2 · mittel       | **Gemeinsame Shortlist**                         | Im Vergleich mit den beidseitigen Favoriten starten und sie gemeinsam priorisieren. Einseitige Favoriten und Konflikte bewusst getrennt behandeln. Die Einzelstände bleiben unverändert; ein teilbarer Shortlist-Stand kann später folgen.                                                                 |
-| 3 · klein–mittel | **Fortschritt und Filter verständlicher machen** | „Bewertet“ und „Offen“ statt eines unbeschrifteten Zahlenpaars anzeigen. Im Vergleich aktive Namenslisten und Filter kurz zusammenfassen und unterscheiden, welcher Filter einen Namen ausschließt.                                                                                                        |
+| ✅ Umgesetzt     | **Fortschritt und Filter verständlicher machen** | Fortschritt ist mit „Bewertet“ und „Offen“ beschriftet. Der Vergleich fasst die aktiven Filter beider Personen zusammen und nennt pro ausgeschlossenem Namen den passenden Filtergrund.                                                                                                                    |
 | 4 · mittel       | **Lokale Sicherung und mehrere Runden**          | Spielstände als Datei exportieren und validiert importieren, bevor Browserdaten gelöscht oder Geräte gewechselt werden. Optional mehrere benannte lokale Runden verwalten, ohne beim Start den bisherigen Stand zu ersetzen.                                                                               |
 | 5 · mittel       | **Eigene Namen und Schreibvarianten**            | Eigene Vorschläge lokal ergänzen und zunächst getrennt vom Katalog bewerten. Für geteilte Stände ein versioniertes Format vorsehen; Schreibvarianten nur nach ausdrücklicher Bestätigung zusammenfassen. Unisex erst mit einer belastbaren Liste freigeben.                                                |
 | 6 · mittel       | **Mehr Kontext beim Entscheiden**                | Eine optionale, offline verfügbare Detailkarte für Herkunft, Bedeutung oder Aussprache ergänzen, sofern geeignete Quellen vorliegen. Vergabezahlen immer mit Jahr und Region beschriften. Optional die volle Namenskombination mit einem Nachnamen ausprobieren, ohne ihn in geteilte Links zu übernehmen. |
