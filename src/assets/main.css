@@ -1,80 +1,92 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-canvas: #fff8ec;
-  --color-paper: #fffefa;
-  --color-ink: #252e29;
-  --color-muted: #526057;
-  --color-line: #d6ded2;
-  --color-control: #78857b;
-  --color-garden: #285c46;
-  --color-garden-dark: #1d4735;
-  --color-leaf: #e1efe2;
-  --color-peach: #ffe1cb;
-  --color-honey: #fff0c0;
-  --color-honey-ink: #62420f;
-  --color-petal: #fbe5e6;
-  --color-berry: #9b3045;
-  --color-berry-dark: #792135;
-  --color-focus: #255d99;
-  --radius-panel: 1.5rem;
-  --shadow-panel: 0 6px 24px -18px rgb(37 46 41 / 40%);
+    --color-canvas: #fff8ec;
+    --color-paper: #fffefa;
+    --color-ink: #252e29;
+    --color-muted: #526057;
+    --color-line: #d6ded2;
+    --color-control: #78857b;
+    --color-garden: #285c46;
+    --color-garden-dark: #1d4735;
+    --color-leaf: #e1efe2;
+    --color-peach: #ffe1cb;
+    --color-honey: #fff0c0;
+    --color-honey-ink: #62420f;
+    --color-petal: #fbe5e6;
+    --color-berry: #9b3045;
+    --color-berry-dark: #792135;
+    --color-focus: #255d99;
+    --radius-panel: 1.5rem;
+    --shadow-panel: 0 12px 14px -10px rgb(37 46 41 / 70%);
+    --text-shadow-heading:
+        0 -1px 0 var(--color-paper), 1px 2px 0 var(--color-peach),
+        0 3px 4px color-mix(in srgb, var(--color-garden) 22%, transparent);
 }
 
 @layer base {
-  html {
-    scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom));
-  }
+    html {
+        scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+    }
 
-  body {
-    @apply bg-canvas text-ink antialiased;
-  }
+    body {
+        @apply bg-canvas text-ink antialiased;
+    }
 
-  h1 {
-    @apply text-3xl sm:text-4xl;
-  }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply leading-tight;
+    }
 
-  h2 {
-    @apply text-2xl sm:text-3xl;
-  }
+    h1 {
+        @apply text-3xl sm:text-4xl;
+    }
 
-  h3 {
-    @apply text-xl;
-  }
+    h2 {
+        @apply text-2xl sm:text-3xl;
+    }
 
-  h4 {
-    @apply text-lg;
-  }
+    h3 {
+        @apply text-xl;
+    }
 
-  h5,
-  h6 {
-    @apply text-base;
-  }
+    h4 {
+        @apply text-lg;
+    }
 
-  a {
-    @apply no-underline;
-  }
+    h5,
+    h6 {
+        @apply text-base;
+    }
 
-  :focus-visible {
-    @apply outline-2 outline-offset-2 outline-focus;
-  }
+    a {
+        @apply no-underline;
+    }
 
-  input[type='checkbox'],
-  input[type='radio'] {
-    @apply accent-garden;
-  }
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-focus;
+    }
+
+    input[type='checkbox'],
+    input[type='radio'] {
+        @apply accent-garden;
+    }
 }
 
 @layer components {
-  .page-title {
-    @apply leading-tight font-extrabold tracking-tight text-ink sm:text-4xl mb-2! text-center;
-  }
+    .page-title {
+        @apply leading-tight font-extrabold tracking-tight text-garden-dark text-shadow-heading sm:text-4xl mb-2! text-center;
+    }
 
-  .app-field {
-    @apply min-h-11 max-w-full rounded-xl border border-control bg-paper px-3 py-2 text-ink;
-  }
+    .app-field {
+        @apply min-h-11 max-w-full rounded-xl border border-control bg-paper px-3 py-2 text-ink;
+    }
 
-  .app-link {
-    @apply inline-flex min-h-11 items-center font-semibold text-garden hover:text-garden-dark;
-  }
+    .app-link {
+        @apply inline-flex min-h-11 items-center font-semibold text-garden hover:text-garden-dark;
+    }
 }

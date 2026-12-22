@@ -121,7 +121,9 @@
         <AppCard
           v-for="row in rows"
           :key="row.entry.id"
-          :tone="row.group === 'favorite' ? 'leaf' : 'paper'"
+          :tone="
+            row.group === 'favorite' ? 'leaf' : row.a === 'no' && row.b === 'no' ? 'petal' : 'paper'
+          "
           as="li"
           class="min-w-0 p-4 wrap-anywhere"
         >

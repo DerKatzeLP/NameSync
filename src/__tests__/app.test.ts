@@ -308,6 +308,21 @@ describe('NameSync-Oberfläche', () => {
     expect(store.ownSelection).toBeNull()
   })
 
+  it('hinterlegt nur beidseitige Ablehnungen rot', async () => {
+    const filters = { ...makeFilters(catalog, 'male'), letters: ['Y', 'Z'] }
+    const left = { filters, votes: { 'male:Yannick': 'no', 'male:Zacharias': 'no' } } as const
+    const right = { filters, votes: { 'male:Yannick': 'no' } } as const
+    await render(`/vergleich${selectionFragment({ kind: 'comparison', left, right })}`)
+
+    const cards = [...root.querySelectorAll('main li')]
+    expect(
+      cards.find((card) => card.textContent?.includes('Yannick'))?.classList.contains('bg-petal'),
+    ).toBe(true)
+    expect(
+      cards.find((card) => card.textContent?.includes('Zacharias'))?.classList.contains('bg-paper'),
+    ).toBe(true)
+  })
+
   it('zeigt im Vergleich den konkreten Grund für Filterausschlüsse', async () => {
     const left = {
       filters: { ...makeFilters(catalog, 'male'), letters: ['Y'] },

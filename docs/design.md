@@ -37,12 +37,16 @@ Die Farbfelder sind inline dargestellte Muster; der Hexwert bleibt jeweils als T
 - Eingaben, Links und Überschriften nutzen `app-field`, `app-link` und `page-title`. Karten bleiben auf schmalen
   Displays einspaltig; Aktionen dürfen umbrechen. Vergleichskarten stehen ab `md` zu zweit nebeneinander.
   Die Fortschrittsanzeige benennt „Bewertet“ und „Offen“ ausdrücklich. Im Vergleich zeigt jede Namenskarte zusätzlich,
-  ob und warum der Name außerhalb der Filter einer Person liegt. Bewertung ist auch ohne Wischgeste möglich.
+  ob und warum der Name außerhalb der Filter einer Person liegt. Gemeinsame Favoriten sind salbeigrün, gemeinsam
+  abgelehnte Namen blütenrot hinterlegt. Bewertung ist auch ohne Wischgeste möglich.
 - Unterhalb von `sm` stehen die Namenskarte und Bewertungsbuttons bei Swipe sowie die Namens- und Bewertungsbuttons
   bei Duel knapp über dem unteren Bildschirmrand. Arena und das Layout auf breiteren Bildschirmen bleiben unverändert.
 - Die Schriftgrößen für `h1` bis `h6` stehen zentral in `main.css`: mobil `text-3xl`, `text-2xl`, `text-xl`, `text-lg`
   und für `h5`/`h6` `text-base`. Ab `sm` wachsen `h1` und `h2` um eine Stufe. `page-title` behält seine eigene
   Größe; kompakte Überschriften wie die Namen in der Arena können die Basisgröße gezielt überschreiben.
+- Seitentitel (`page-title`) stehen in dunklem Salbeigrün (`garden-dark`). Der Textschatten `text-shadow-heading`
+  kombiniert eine helle Papierkante, einen leicht versetzten Apricot-Akzent und weiche salbeigrüne Tiefe.
+  Unterüberschriften und kompakte Kartenbeschriftungen bleiben schattenfrei.
 - Während des Spiels ist der Footer ausgeblendet. Auf anderen Seiten bleibt er am unteren Rand sichtbar und behält
   am Seitenende seinen Platz im Layout. „Über NameSync“ bietet Quellen und Rechtshinweise als eingeklappte Bereiche.
 - Links sind appweit ohne Unterstreichung. Der sichtbare Tastaturfokus bleibt erhalten.
