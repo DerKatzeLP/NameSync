@@ -14,7 +14,7 @@
         :key="topic"
         :title="t(`aboutView.faq.${topic}.question`)"
       >
-        <p>{{ t(`aboutView.faq.${topic}.answer`) }}</p>
+        <p v-html="t(`aboutView.faq.${topic}.answer`)"></p>
       </AppCollapser>
     </section>
 
