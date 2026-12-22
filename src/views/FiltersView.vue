@@ -6,10 +6,10 @@
       {{ t('app.step', { step }) }}
     </p>
     <progress
-      :value="step"
-      aria-labelledby="filter-step"
       class="block h-2 w-full accent-garden"
       max="3"
+      :value="step"
+      aria-labelledby="filter-step"
     />
   </div>
   <AppCard>
@@ -19,10 +19,10 @@
         <div class="flex flex-wrap gap-3">
           <ChoiceTile v-for="gender in enabledGenders" :key="gender">
             <input
-              :checked="draft?.gender === gender"
-              name="gender"
-              type="radio"
               @change="selectGender(gender)"
+              type="radio"
+              name="gender"
+              :checked="draft?.gender === gender"
             />
             {{ t(`app.genders.${gender}`) }}
           </ChoiceTile>
@@ -33,10 +33,10 @@
           <div class="flex flex-wrap gap-3">
             <ChoiceTile v-for="nameList in regularLists" :key="nameList">
               <input
-                :checked="selectedNameList === nameList"
-                name="nameList"
-                type="radio"
                 @change="selectNameList(nameList)"
+                type="radio"
+                name="nameList"
+                :checked="selectedNameList === nameList"
               />
               {{ t(`app.nameLists.${nameList}`) }}
             </ChoiceTile>
@@ -55,7 +55,7 @@
         </div>
         <div class="grid grid-cols-[repeat(auto-fill,2.75rem)] gap-2">
           <ChoiceTile v-for="letter in letters" :key="letter" compact>
-            <input v-model="draft.letters" :value="letter" type="checkbox" /> {{ letter }}
+            <input v-model="draft.letters" type="checkbox" :value="letter" /> {{ letter }}
           </ChoiceTile>
         </div>
       </fieldset>
@@ -66,9 +66,9 @@
             <ChoiceTile v-for="length in lengths" :key="length">
               <input
                 v-model="draft.lengths"
+                type="checkbox"
                 :aria-describedby="`length-hint-${length}`"
                 :value="length"
-                type="checkbox"
               />
               {{ t(`app.lengths.${length}`) }}
             </ChoiceTile>
@@ -98,9 +98,9 @@
       <div class="flex flex-wrap gap-3">
         <AppButton @click="back">{{ t('app.back') }}</AppButton>
         <AppButton
+          type="submit"
           :disabled="!draft || (step === 3 && hitCount === 0)"
           tone="primary"
-          type="submit"
         >
           {{ t(step < 3 ? 'app.next' : editing ? 'app.apply' : 'app.startRound') }}
         </AppButton>

@@ -1,7 +1,7 @@
 <template>
-  <AppCard as="section" class="space-y-4 p-5 sm:p-8" tone="peach">
+  <AppCard class="space-y-4 p-5 sm:p-8" as="section" tone="peach">
     <span class="inline-grid size-12 place-items-center rounded-full bg-paper text-garden">
-      <i aria-hidden="true" class="pi pi-heart text-xl"></i>
+      <i class="pi pi-heart text-xl" aria-hidden="true"></i>
     </span>
     <h2 class="page-title">{{ t('app.title') }}</h2>
     <p class="max-w-prose text-lg">{{ t('app.intro') }}</p>

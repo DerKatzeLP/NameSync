@@ -38,7 +38,7 @@
   },
   "devDependencies": {
     "@derkatzelp/cssorganizer": "^2.1.1",
-    "@derkatzelp/vuetemplateorganizer": "^1.4.0",
+    "@derkatzelp/vuetemplateorganizer": "^1.4.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@tsconfig/node24": "^24.0.6",
