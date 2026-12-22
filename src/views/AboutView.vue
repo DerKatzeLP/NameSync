@@ -14,7 +14,17 @@
         :key="topic"
         :title="t(`aboutView.faq.${topic}.question`)"
       >
-        <p v-html="t(`aboutView.faq.${topic}.answer`)"></p>
+        <I18nT
+          v-for="(paragraph, index) in tm(`aboutView.faq.${topic}.paragraphs`)"
+          :key="index"
+          :keypath="`aboutView.faq.${topic}.paragraphs.${index}.text`"
+          tag="p"
+          scope="global"
+        >
+          <template v-if="paragraph.emphasis" #emphasis>
+            <strong>{{ t(`aboutView.faq.${topic}.paragraphs.${index}.emphasis`) }}</strong>
+          </template>
+        </I18nT>
       </AppCollapser>
     </section>
 
@@ -85,13 +95,13 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n } from 'vue-i18n'
+import { I18nT, useI18n } from 'vue-i18n'
 import LegalContent from '@/components/LegalContent.vue'
 import AppCard from '@/components/ui/AppCard.vue'
 import AppCollapser from '@/components/ui/AppCollapser.vue'
 import { getBuildDate } from '@/buildMetadata'
 
-const { t } = useI18n()
+const { t, tm } = useI18n()
 const faqTopics = [
   'start',
   'testMode',

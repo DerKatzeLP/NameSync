@@ -8,35 +8,115 @@
       "description": "Findet gemeinsam einen Vornamen, der euch beiden gefällt.",
       "faq": {
         "compare": {
-          "answer": "Bewertet unabhängig voneinander und tauscht eure Auswahllinks. Öffne auf der Startseite <strong>„Auswahlen vergleichen“</strong> und füge beide Links ein. Für den ersten Stand kannst du auch „Meine Auswahl verwenden“ wählen.<br><br>Der Vergleich zeigt gemeinsame und einseitige Favoriten, Konflikte sowie Namen außerhalb der jeweiligen Filter. Über <strong>„Vergleich teilen“</strong> gibst du die Gegenüberstellung als eigenen Link weiter.",
+          "paragraphs": [
+            {
+              "emphasis": "„Auswahlen vergleichen“",
+              "text": "Bewertet unabhängig voneinander und tauscht eure Auswahllinks. Öffne auf der Startseite {emphasis} und füge beide Links ein. Für den ersten Stand kannst du auch „Meine Auswahl verwenden“ wählen."
+            },
+            {
+              "emphasis": "„Vergleich teilen“",
+              "text": "Der Vergleich zeigt gemeinsame und einseitige Favoriten, Konflikte sowie Namen außerhalb der jeweiligen Filter. Über {emphasis} gibst du die Gegenüberstellung als eigenen Link weiter."
+            }
+          ],
           "question": "Wie finden wir gemeinsame Favoriten?"
         },
         "modes": {
-          "answer": "<strong>Swipe:</strong> Nach links wischen bedeutet „Mag ich“, nach rechts „Mag ich nicht“. Die Buttons tun dasselbe.<br><br><strong>Duel:</strong> Dein gewählter Name bekommt ein Ja, der andere ein Nein. Alternativ bewertest du beide gleich.<br><br><strong>Arena:</strong> Bewerte alle angezeigten Namen und bestätige mit „Weiter“.<br><br>Die App wechselt automatisch zwischen den verfügbaren Modi. Ihre Gewichtung kannst du über das Zahnrad ändern.",
+          "paragraphs": [
+            {
+              "emphasis": "Swipe:",
+              "text": "{emphasis} Nach links wischen bedeutet „Mag ich“, nach rechts „Mag ich nicht“. Die Buttons tun dasselbe."
+            },
+            {
+              "emphasis": "Duel:",
+              "text": "{emphasis} Dein gewählter Name bekommt ein Ja, der andere ein Nein. Alternativ bewertest du beide gleich."
+            },
+            {
+              "emphasis": "Arena:",
+              "text": "{emphasis} Bewerte alle angezeigten Namen und bestätige mit „Weiter“."
+            },
+            {
+              "text": "Die App wechselt automatisch zwischen den verfügbaren Modi. Ihre Gewichtung kannst du über das Zahnrad ändern."
+            }
+          ],
           "question": "Wie funktionieren Swipe, Duel und Arena?"
         },
         "offline": {
-          "answer": "Ja. Für den ersten Aufruf auf einem neuen Gerät brauchst du eine Internetverbindung, damit die App und der Namenskatalog vollständig geladen werden.<br><br><strong>Danach</strong> kannst du offline bewerten, deine Auswahl fortsetzen und vorhandene Links öffnen oder vergleichen.",
+          "paragraphs": [
+            {
+              "text": "Ja. Für den ersten Aufruf auf einem neuen Gerät brauchst du eine Internetverbindung, damit die App und der Namenskatalog vollständig geladen werden."
+            },
+            {
+              "emphasis": "Danach",
+              "text": "{emphasis} kannst du offline bewerten, deine Auswahl fortsetzen und vorhandene Links öffnen oder vergleichen."
+            }
+          ],
           "question": "Funktioniert NameSync auch ohne Internet?"
         },
         "review": {
-          "answer": "Öffne <strong>„Ergebnisse“</strong>, suche den Namen und klappe seine Zeile auf. Dort kannst du die Bewertung ändern.<br><br><strong>„Unentschieden“</strong> entfernt die bisherige Bewertung. Der Name ist dann wieder offen.",
+          "paragraphs": [
+            {
+              "emphasis": "„Ergebnisse“",
+              "text": "Öffne {emphasis}, suche den Namen und klappe seine Zeile auf. Dort kannst du die Bewertung ändern."
+            },
+            {
+              "emphasis": "„Unentschieden“",
+              "text": "{emphasis} entfernt die bisherige Bewertung. Der Name ist dann wieder offen."
+            }
+          ],
           "question": "Kann ich Bewertungen nachträglich ändern?"
         },
         "share": {
-          "answer": "Unter <strong>„Ergebnisse“</strong> kannst du deine Auswahl als Link kopieren. Der Link enthält deine Filter und Bewertungen zum Zeitpunkt des Teilens. Spätere Änderungen landen nicht in einem bereits verschickten Link.<br><br>Wer den Link hat, kann den Stand öffnen und als <strong>getrennte Kopie</strong> bearbeiten, ohne den eigenen Spielstand zu überschreiben.",
+          "paragraphs": [
+            {
+              "emphasis": "„Ergebnisse“",
+              "text": "Unter {emphasis} kannst du deine Auswahl als Link kopieren. Der Link enthält deine Filter und Bewertungen zum Zeitpunkt des Teilens. Spätere Änderungen landen nicht in einem bereits verschickten Link."
+            },
+            {
+              "emphasis": "getrennte Kopie",
+              "text": "Wer den Link hat, kann den Stand öffnen und als {emphasis} bearbeiten, ohne den eigenen Spielstand zu überschreiben."
+            }
+          ],
           "question": "Was steckt in einem Auswahllink?"
         },
         "start": {
-          "answer": "Wähle auf der Startseite <strong>„Neue Runde“</strong>. Lege Kategorie, Namensumfang, Anfangsbuchstaben, Länge und Bindestrich fest.<br><br>Die <strong>Trefferzahl</strong> zeigt, wie viele Namen zu deinen Filtern passen. Ohne Treffer lässt sich die Runde nicht starten.",
+          "paragraphs": [
+            {
+              "emphasis": "„Neue Runde“",
+              "text": "Wähle auf der Startseite {emphasis}. Lege Kategorie, Namensumfang, Anfangsbuchstaben, Länge und Bindestrich fest."
+            },
+            {
+              "emphasis": "Trefferzahl",
+              "text": "Die {emphasis} zeigt, wie viele Namen zu deinen Filtern passen. Ohne Treffer lässt sich die Runde nicht starten."
+            }
+          ],
           "question": "Wie starte ich die Namenssuche?"
         },
         "storage": {
-          "answer": "<strong>Fortsetzen:</strong> Deine Auswahl bleibt im selben Browser gespeichert. „Auswahl fortsetzen“ lädt den letzten Stand des aktiven Modus.<br><br><strong>Zurücksetzen:</strong> Über das Zahnrad löschst du nach einem Countdown nur den aktiven Spielstand. Bereits geteilte Links bleiben gültig.",
+          "paragraphs": [
+            {
+              "emphasis": "Fortsetzen:",
+              "text": "{emphasis} Deine Auswahl bleibt im selben Browser gespeichert. „Auswahl fortsetzen“ lädt den letzten Stand des aktiven Modus."
+            },
+            {
+              "emphasis": "Zurücksetzen:",
+              "text": "{emphasis} Über das Zahnrad löschst du nach einem Countdown nur den aktiven Spielstand. Bereits geteilte Links bleiben gültig."
+            }
+          ],
           "question": "Wie setze ich meine Auswahl fort oder zurück?"
         },
         "testMode": {
-          "answer": "Aktiviere über das Zahnrad <strong>„Testmodus“</strong> und starte eine neue Runde. Vor dem Filtern stehen <strong>15 Namen pro Kategorie</strong> bereit. Du kannst wie gewohnt bewerten, Ergebnisse bearbeiten, Links teilen und Auswahlen vergleichen.<br><br>Der Testspielstand wird separat gespeichert. Schalte den Modus aus, um zu deinem regulären Stand zurückzukehren.<br><br>Geteilte Testlinks lassen sich auch bei ausgeschaltetem Testmodus öffnen.",
+          "paragraphs": [
+            {
+              "emphasis": "„Testmodus“",
+              "text": "Aktiviere über das Zahnrad {emphasis} und starte eine neue Runde. Vor dem Filtern stehen 15 Namen pro Kategorie bereit. Du kannst wie gewohnt bewerten, Ergebnisse bearbeiten, Links teilen und Auswahlen vergleichen."
+            },
+            {
+              "text": "Der Testspielstand wird separat gespeichert. Schalte den Modus aus, um zu deinem regulären Stand zurückzukehren."
+            },
+            {
+              "text": "Geteilte Testlinks lassen sich auch bei ausgeschaltetem Testmodus öffnen."
+            }
+          ],
           "question": "Wie probiere ich NameSync im Testmodus aus?"
         }
       },

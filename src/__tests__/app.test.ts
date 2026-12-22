@@ -346,6 +346,20 @@ describe('NameSync-Oberfläche', () => {
     expect(find<HTMLDialogElement>('dialog').open).toBe(false)
   })
 
+  it('rendert die FAQ als getrennte Absätze mit Hervorhebungen ohne HTML-Warnung', async () => {
+    const warn = vi.spyOn(console, 'warn')
+    await render('/ueber')
+    const faq = find('section[aria-labelledby=faq-title]')
+    const panel = [...faq.querySelectorAll('details')].find((item) =>
+      item.querySelector('summary')?.textContent?.includes('Testmodus'),
+    )!
+    const paragraphs = panel.querySelectorAll('p')
+    expect(paragraphs).toHaveLength(3)
+    expect(paragraphs[0]?.querySelector('strong')?.textContent).toBe('„Testmodus“')
+    expect(paragraphs[1]?.textContent).toContain('Der Testspielstand wird separat gespeichert.')
+    expect(warn.mock.calls.flat().join(' ')).not.toContain('[intlify]')
+  })
+
   it('zeigt fehlende und ungültige Build-Daten ohne Platzhalter-Schlüssel', async () => {
     await render('/ueber')
     expect(root.textContent?.match(/Nicht angegeben/g)).toHaveLength(2)

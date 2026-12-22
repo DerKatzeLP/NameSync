@@ -1,7 +1,7 @@
 import { createI18n } from 'vue-i18n'
 
 interface MessageTree {
-  [key: string]: string | MessageTree
+  [key: string]: string | MessageTree | MessageTree[]
 }
 
 type LocaleFile = Record<string, Record<string, MessageTree>>
