@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "cleanup": ["dist", "coverage", "playwright-report", "test-results"],
+  "prettier": { "targets": ["src"], "samples": ["src/App.vue", "src/main.ts"] },
+  "prepare": [
+    {
+      "id": "tmp-organize",
+      "script": "tmp-organize",
+      "needs": ["@derkatzelp/vuetemplateorganizer"]
+    },
+    { "id": "css-organize", "script": "css-organize", "needs": ["@derkatzelp/cssorganizer"] },
+    { "id": "build-prepare", "script": "prebuild" },
+    {
+      "id": "playwright-setup",
+      "script": "test:e2e:install",
+      "needs": ["@playwright/test"],
+      "timeout": 600,
+      "e2e": true
+    }
+  ],
+  "verify": [
+    { "id": "test", "script": "test", "needs": ["vitest", "@vitest/coverage-v8"] },
+    { "id": "type-check", "script": "type-check", "needs": ["vue-tsc", "typescript"] },
+    {
+      "id": "test-e2e",
+      "script": "test:e2e",
+      "needs": ["@playwright/test"],
+      "timeout": 600,
+      "e2e": true
+    },
+    { "id": "build", "script": "build-only", "needs": ["vite"] },
+    { "id": "npm-audit", "script": "test:audit", "needs": ["better-npm-audit"], "timeout": 120 }
+  ]
+}

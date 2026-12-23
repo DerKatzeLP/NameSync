@@ -323,37 +323,21 @@ Für die Bereitstellung danach neu bauen, da Playwright feste Build-Testwerte ve
 
 ## Lokale Precommit-Prüfung
 
-Die Prüfung benötigt Node.js, Bash und GNU Coreutils und ist kein automatischer Git-Hook. Unter Windows kannst du
-sie in WSL oder mit Git for Windows ausführen. Nutze für einen Checkout im WSL-Dateisystem auch Node.js und npm in
-WSL. Bei einem nativen Windows-Aufruf sucht der Node-Starter Git Bash automatisch. Bei einer abweichenden Installation
-setze `GIT_INSTALL_ROOT` auf das Git-Installationsverzeichnis (das `bin/bash.exe` enthält).
+Der Node-Runner verwendet [`robust-precommit.config.json`](robust-precommit.config.json) und braucht kein Bash.
+Für einen WSL-Checkout Node und npm in WSL starten. Der Standardlauf verwendet bereits installierte Pakete,
+räumt konfigurierte Build- und Testartefakte auf und führt Organizer sowie Build-Vorbereitung vor Prettier aus.
+Danach folgen Unit-Tests mit Coverage, Typprüfung, Build und [Audit](#abhängigkeiten-auditieren).
 
-**Standard:** Abhängigkeiten aus der Lockdatei installieren, Organizer und Formatierung ausführen und
-Vitest mit Coverage, Build inklusive Typprüfung sowie Audit ausführen. Kein Chromium-Download und kein Playwright.
+| Befehl                        | Verhalten                                                                                 |
+| ----------------------------- | ----------------------------------------------------------------------------------------- |
+| `npm run preCommit`           | Standardlauf ohne Playwright                                                              |
+| `npm run preCommitU`          | Update innerhalb deklarierter Versionsbereiche mit `--prefer-online`, ohne Cache-Löschung |
+| `npm run preCommit -- --e2e`  | Zusätzlich Chromium bereitstellen und Playwright ausführen                                |
+| `npm run preCommitU -- --e2e` | Paketupdates und Playwright kombinieren                                                   |
 
-```sh
-npm run robust-precommit
-```
-
-**Mit Playwright:** Zusätzlich Chromium bei Bedarf bereitstellen und die End-to-End-Tests ausführen.
-
-```sh
-npm run robust-precommit -- --e2e
-```
-
-**Mit Updates:** Abhängigkeiten aktualisieren statt aus der Lockdatei zu installieren. Playwright bleibt aus.
-
-```sh
-npm run robust-precommit -- --update
-```
-
-**Mit Updates und Playwright:** Beide Optionen kombinieren.
-
-```sh
-npm run robust-precommit -- --update --e2e
-```
-
-Installation und Update beziehen Entwicklungsabhängigkeiten ausdrücklich ein und nutzen die lokal konfigurierte
-Registry. Der [Audit](#abhängigkeiten-auditieren) läuft gegen die öffentliche npm-Registry. Fehler brechen die
-Prüfsequenz nicht vorzeitig ab; nach dem vollständigen Bericht liefert der Aufruf jedoch einen Fehlercode. Jeder Lauf
-protokolliert unter `logs/`. Organizer und Prettier können Quelldateien ändern: Prüfe den Diff vor dem Commit.
+Die bisherigen `robust-precommit`-Aufrufe bleiben verfügbar. Mit `--doctor` prüfst du lokale Tools und Prettier;
+das Projekt verwendet kein ESLint. `--install-missing` kann fehlende deklarierte Pakete aus der Lockdatei
+wiederherstellen, `--dry-run` zeigt den Ablauf. `--check` prüft ohne Organizer und Build-Vorbereitung; mit `--e2e`
+muss Chromium für diesen Modus bereits installiert sein. Schrittlogs und `prettier.log` liegen unter
+`logs/robust-precommit-<UTC-Zeitstempel>-<Suffix>/`. Die Konsole zeigt eine Abschlusstabelle; bei Bedarf lässt sich
+mit `FORCE_COLOR=1` Farbe in der IDE aktivieren. Prüfe den Diff vor dem Commit.
