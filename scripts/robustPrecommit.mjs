@@ -400,6 +400,114 @@ const stepCommand = (step) =>
 const skip = (id, reason) => recordStep('ÜBERSPRUNGEN', id, { reason })
 const failStep = (id, reason) => recordStep('FEHLER', id, { reason })
 
+function changeType(before, after) {
+  if (before == null) return 'Neu'
+  if (after == null) return 'Entfernt'
+  const version = /^v?(\d+)\.(\d+)\.(\d+)(?:-([^+]+))?(?:\+.+)?$/u
+  const oldVersion = version.exec(before)
+  const newVersion = version.exec(after)
+  if (!oldVersion || !newVersion) return 'Änderung'
+  const index = [1, 2, 3].find((part) => oldVersion[part] !== newVersion[part])
+  const type = index ? ['Major', 'Minor', 'Patch'][index - 1] : ''
+  const prerelease = oldVersion[4] || newVersion[4]
+  return [type, prerelease ? 'Prerelease' : ''].filter(Boolean).join(' · ') || 'Änderung'
+}
+
+function manifestRanges(content) {
+  const manifest = content === null ? {} : JSON.parse(content)
+  const ranges = new Map()
+  for (const section of [
+    'dependencies',
+    'devDependencies',
+    'optionalDependencies',
+    'peerDependencies',
+  ])
+    for (const [name, range] of Object.entries(manifest[section] ?? {}))
+      ranges.set(`${section}\0${name}`, range)
+  return ranges
+}
+
+function lockVersions(content) {
+  const lock = content === null ? {} : JSON.parse(content)
+  const versions = new Map()
+  if (object(lock.packages)) {
+    for (const [path, entry] of Object.entries(lock.packages))
+      if (path && typeof entry?.version === 'string')
+        versions.set(path.replace(/^node_modules\//u, ''), entry.version)
+  } else {
+    function collect(dependencies, prefix = '') {
+      for (const [name, entry] of Object.entries(dependencies ?? {})) {
+        const path = `${prefix}${name}`
+        if (typeof entry?.version === 'string') versions.set(path, entry.version)
+        collect(entry?.dependencies, `${path}/node_modules/`)
+      }
+    }
+    collect(lock.dependencies)
+  }
+  return versions
+}
+
+function differences(before, after) {
+  return [...new Set([...before.keys(), ...after.keys()])]
+    .sort()
+    .filter((key) => before.get(key) !== after.get(key))
+}
+
+function printUpdateChanges(initial, current, files) {
+  const changed = files.filter((file) => initial.get(file) !== current.get(file))
+  console.log(`Update-Dateien (in diesem Lauf): ${changed.join(', ') || 'unverändert'}`)
+  const beforeRanges = manifestRanges(initial.get('package.json'))
+  const afterRanges = manifestRanges(current.get('package.json'))
+  const rangeChanges = differences(beforeRanges, afterRanges)
+  const changedNames = new Set(rangeChanges.map((key) => key.split('\0')[1]))
+  if (rangeChanges.length) {
+    console.log('  Geänderte Versionsbereiche in package.json:')
+    for (const key of rangeChanges) {
+      const [section, name] = key.split('\0')
+      console.log(
+        `    ${name} (${section}): ${beforeRanges.get(key) ?? 'nicht vorhanden'} → ${afterRanges.get(key) ?? 'nicht vorhanden'}`,
+      )
+    }
+  }
+  for (const file of ['package-lock.json', 'npm-shrinkwrap.json']) {
+    if (!changed.includes(file)) continue
+    const before = lockVersions(initial.get(file))
+    const after = lockVersions(current.get(file))
+    const changes = differences(before, after)
+    if (!changes.length) continue
+    console.log(`  Aufgelöste Versionen in ${file}:`)
+    for (const name of changes) {
+      const oldVersion = before.get(name)
+      const newVersion = after.get(name)
+      const scope = changedNames.has(name) ? 'Manifest + Lockfile' : 'Nur Lockfile'
+      console.log(
+        `    [${scope} · ${changeType(oldVersion, newVersion)}] ${name}: ${oldVersion ?? 'nicht vorhanden'} → ${newVersion ?? 'nicht vorhanden'}`,
+      )
+    }
+  }
+}
+
+function printOutdated(data) {
+  const lines = []
+  for (const [name, item] of Object.entries(data)) {
+    const current = item.current
+    const seen = new Set([current])
+    for (const [target, label] of [
+      [item.wanted, 'innerhalb des deklarierten Bereichs'],
+      [item.latest, 'Registry-Tag latest'],
+    ]) {
+      if (seen.has(target)) continue
+      seen.add(target)
+      lines.push(
+        `  [${changeType(current, target)}] ${name}: ${current ?? 'nicht installiert'} → ${target} (${label})`,
+      )
+    }
+  }
+  console.log('Verfügbare Updates (nicht angewendet):')
+  if (lines.length) console.log(lines.join('\n'))
+  else console.log('  Keine')
+}
+
 async function main() {
   if (has('help') || flags.has('-h')) {
     console.log(
@@ -548,10 +656,12 @@ async function main() {
   }
   if (has('update') && !interrupted) {
     const lockfiles = [
-      'package.json',
-      'package-lock.json',
-      'npm-shrinkwrap.json',
-      ...(config.updateFiles ?? []).map(repoPath),
+      ...new Set([
+        'package.json',
+        'package-lock.json',
+        'npm-shrinkwrap.json',
+        ...(config.updateFiles ?? []).map(repoPath),
+      ]),
     ]
     const dirty = git('status', '--short', '--', ...lockfiles)
     if (dirty.stdout?.trim())
@@ -576,11 +686,10 @@ async function main() {
     } else {
       updateOk = (await run('npm-update', updateCommand(), { timeout: 900 })).ok
     }
-    const changed = lockfiles.filter(
-      (file) =>
-        initial.get(file) !== (existsSync(at(file)) ? readFileSync(at(file), 'utf8') : null),
+    const current = new Map(
+      lockfiles.map((file) => [file, existsSync(at(file)) ? readFileSync(at(file), 'utf8') : null]),
     )
-    console.log(`Update-Dateien: ${changed.join(', ') || 'unverändert'}`)
+    printUpdateChanges(initial, current, lockfiles)
     manifest = read(at('package.json'))
     if (!interrupted) {
       const outdated = await run(
@@ -588,13 +697,13 @@ async function main() {
         npm('outdated', '--json', '--include=dev', '--prefer-online'),
         {
           accept: ({ code, stdout }) => {
-            if (code === 0) return true
+            if (code === 0 && !stdout.trim()) return true
             try {
               const data = JSON.parse(stdout)
               return (
-                code === 1 &&
+                (code === 0 || code === 1) &&
                 object(data) &&
-                Object.keys(data).length > 0 &&
+                (code === 0 || Object.keys(data).length > 0) &&
                 Object.values(data).every(
                   (item) => typeof item?.wanted === 'string' && typeof item.latest === 'string',
                 )
@@ -606,11 +715,8 @@ async function main() {
         },
       )
       if (outdated.ok && outdated.stdout.trim()) {
-        for (const [name, item] of Object.entries(JSON.parse(outdated.stdout)))
-          console.log(
-            `  ${name}: ${item.current ?? 'nicht installiert'} → ${item.wanted} (innerhalb Bereich), ${item.latest} (Registry-Tag latest)`,
-          )
-      }
+        printOutdated(JSON.parse(outdated.stdout))
+      } else if (outdated.ok) printOutdated({})
     }
     if (!updateOk || interrupted) return
   }

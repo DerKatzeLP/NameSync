@@ -341,3 +341,9 @@ wiederherstellen, `--dry-run` zeigt den Ablauf. `--check` prüft ohne Organizer 
 muss Chromium für diesen Modus bereits installiert sein. Schrittlogs und `prettier.log` liegen unter
 `logs/robust-precommit-<UTC-Zeitstempel>-<Suffix>/`. Die Konsole zeigt eine Abschlusstabelle; bei Bedarf lässt sich
 mit `FORCE_COLOR=1` Farbe in der IDE aktivieren. Prüfe den Diff vor dem Commit.
+
+Der Update-Lauf vergleicht Manifest und npm-Lockfiles direkt vor und nach dem Update. Er zeigt geänderte
+Versionsbereiche und aufgelöste Versionen getrennt; bereits vorhandene Änderungen zählen nicht als Änderungen
+dieses Laufs. Anschließend meldet `npm outdated` separat verfügbare, nicht angewendete Ziele innerhalb des
+deklarierten Bereichs und über das Registry-Tag `latest`.
+Den Regressionstest für diese Ausgabe startest du mit `npm run test:precommit`.

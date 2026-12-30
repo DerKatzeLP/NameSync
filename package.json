@@ -23,6 +23,7 @@
     "test:audit": "better-npm-audit audit --registry https://registry.npmjs.org",
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install --only-shell chromium",
+    "test:precommit": "node --test scripts/robustPrecommit.test.mjs",
     "test:release": "run-s type-check test test:e2e",
     "test:unit": "vitest",
     "tmp-organize": "tmp-organizer",
